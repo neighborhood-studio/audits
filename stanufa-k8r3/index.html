@@ -30,6 +30,9 @@ a{color:inherit}
 .pan.brand{background:var(--brand)}.pan.grey{background:var(--panel)}
 .lab{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
 .h{font-weight:600;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+.brk{display:block;text-wrap:balance}
+@media (max-width:700px){.brk{display:inline}.brk:not(:last-child)::after{content:" "}}
+p,li{text-wrap:pretty}
 .t1{font-size:clamp(40px,5.2vw,84px)}
 .t2{font-size:clamp(30px,3vw,48px)}
 .t3{font-size:clamp(22px,1.9vw,28px);letter-spacing:-.018em;line-height:1.12}
@@ -129,7 +132,7 @@ td.q{font-weight:600}
 td.bad{color:var(--acc);font-weight:500}
 /* вывод и сроки */
 .cols p{font-size:14.5px;margin:12px 0 0}
-.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:28px}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:28px}
 .stage{background:#f4f3f0;border-radius:18px;padding:22px}
 .stage .lab{color:var(--acc)}
 .stage h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:16px 0 8px}
@@ -233,7 +236,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 .er p{margin:0;color:#4a4945}
 .er span{justify-self:start;font-size:13px;font-weight:500;padding:6px 12px;border-radius:30px;background:#eceef7;color:var(--brand)}
 .er.eh{padding:14px 0}.er.eh b,.er.eh p,.er.eh span{font-size:12px;font-weight:500;color:var(--mute);background:none;padding:0;letter-spacing:.04em;text-transform:uppercase}
-#sum .rec{display:block;background:var(--brand);color:#fff}#sum .rec .lab{color:#fff;opacity:.75}.rec h3{max-width:30ch}
+#sum .rec{display:block;background:var(--brand);color:#fff}#sum .rec .lab{color:#fff;opacity:.75}.rec h3{max-width:none}
 .concl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:36px}
 .cc{background:#f4f3f0;border-radius:20px;padding:clamp(22px,2.4vw,34px)}
 .cc b{display:block;font-size:clamp(19px,1.6vw,23px);font-weight:600;letter-spacing:-.015em;line-height:1.22;margin-bottom:12px}
@@ -471,17 +474,17 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 <body>
 <header class="wrap hero"><div class="mods">
   <div class="card c4">
-    <div class="cohead"><div class="logo"><img src="logo.svg" alt="Группа компаний «СТАН»" width="790" height="444"></div><span class="codesc">Кровельные и фасадные материалы, Уфа</span></div>
+    <div class="cohead"><div class="logo"><img src="img/logo.svg" alt="Группа компаний «СТАН»" width="790" height="444"></div><span class="codesc">Кровельные и фасадные материалы, Уфа</span></div>
     <div class="sep"></div>
     <span class="scope-top">Аудит главной страницы глазами нового покупателя<small>Десктопная и мобильная версии, проверено 8&nbsp;декабря 2026</small></span>
-    <h1 class="h">На stanufa.ru видно прайс-лист, но не видно, почему покупать у вас</h1>
+    <h1 class="h"><span class="brk">На stanufa.ru видно прайс-лист,</span><span class="brk">но не видно, почему покупать у вас</span></h1>
     <p class="lead muted">Постоянный клиент найдёт здесь цену и телефон. Новый покупатель из поиска или рекламы не поймёт, чем вы лучше, и не найдёт, где оставить заявку.</p>
-    <div class="sign"><img src="author-studio.jpg" alt="" width="96" height="96"><span><b>Михаил Тимофеев</b>веб-дизайнер</span></div>
+    <div class="sign"><img src="img/author-studio.jpg" alt="" width="96" height="96"><span><b>Михаил Тимофеев</b>веб-дизайнер</span></div>
   </div>
   <div class="pan brand c8">
     <div class="stage-v">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="site-hero.jpg" alt="Первый экран stanufa.ru на компьютере" width="1440" height="760"></div>
-      <div class="phone"><div class="scr"><img src="m1.jpg" alt="Первый экран stanufa.ru на телефоне" width="780" height="1688"></div></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/site-hero.jpg" alt="Первый экран stanufa.ru на компьютере" width="1440" height="760"></div>
+      <div class="phone"><div class="scr"><img src="img/m1.jpg" alt="Первый экран stanufa.ru на телефоне" width="780" height="1688"></div></div>
     </div>
   </div>
 </div></header>
@@ -521,7 +524,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="4"><b>4</b> Металл комбинатов</a></div></div>
       <p class="why">Новый человек видит только прайс-лист и сравнивает вас по цене.</p>
     </div>
-    <div class="shotc"><figure class="shot"><img src="home-all.jpg" alt="Главная целиком: заголовок, лозунг, 16 карточек товаров и кнопка «Дополнительная информация»" width="1440" height="1500"><span class="pin" style="left:28.5%;top:3.2%">1</span><span class="pin" style="left:76.5%;top:6.4%">2</span><span class="pin" style="left:49%;top:91.8%">3</span></figure></div>
+    <div class="shotc"><figure class="shot"><img src="img/home-all.jpg" alt="Главная целиком: заголовок, лозунг, 16 карточек товаров и кнопка «Дополнительная информация»" width="1440" height="1500"><span class="pin" style="left:28.5%;top:3.2%">1</span><span class="pin" style="left:76.5%;top:6.4%">2</span><span class="pin" style="left:49%;top:91.8%">3</span></figure></div>
   </article>
 
   <article class="block" id="f2">
@@ -532,7 +535,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="2"><b>2</b> Расчёт без менеджера</a></div></div>
       <p class="why">Человек из рекламы не находит кнопку и уходит. Клик оплачен, заявки нет.</p>
     </div>
-    <div class="shotc"><figure class="shot"><img src="cat.jpg" alt="Раздел «Профнастил»: карточки с ценами и «цена по запросу», кнопки заявки нет" width="1440" height="760"><span class="pin" style="left:17.3%;top:34.5%">1</span><span class="pin" style="left:25%;top:63%">3</span></figure></div>
+    <div class="shotc"><figure class="shot"><img src="img/cat.jpg" alt="Раздел «Профнастил»: карточки с ценами и «цена по запросу», кнопки заявки нет" width="1440" height="760"><span class="pin" style="left:17.3%;top:34.5%">1</span><span class="pin" style="left:25%;top:63%">3</span></figure></div>
   </article>
 
   <article class="block" id="f3">
@@ -543,7 +546,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="1"><b>1</b> Весь дом одним заказом</a></div></div>
       <p class="why">Делить сайт на три не нужно. Достаточно, чтобы каждая страница говорила со своим покупателем. Тогда рекламу можно вести на нужную страницу.</p>
     </div>
-    <div class="shotc"><figure class="shot"><img src="about-why.jpg" alt="«О компании»: «Работаем и с частными, и с промышленными объектами»" width="1440" height="760"><span class="pin" style="left:50%;top:28%">1</span></figure></div>
+    <div class="shotc"><figure class="shot"><img src="img/about-why.jpg" alt="«О компании»: «Работаем и с частными, и с промышленными объектами»" width="1440" height="760"><span class="pin" style="left:50%;top:28%">1</span></figure></div>
   </article>
 
   <article class="block" id="f4">
@@ -555,7 +558,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="3"><b>3</b> Опыт и свой цех</a></div></div>
       <p class="why">Новому покупателю доказательства нужны сразу, иначе он выберет того, кто их показал.</p>
     </div>
-    <div class="shotc"><figure class="shot"><img src="about.jpg" alt="Страница «О компании»: 20+ лет, ISO, опт, контроль от рулона до объекта, видео цеха" width="1440" height="940"><span class="pin" style="left:21.8%;top:60%">2</span></figure></div>
+    <div class="shotc"><figure class="shot"><img src="img/about.jpg" alt="Страница «О компании»: 20+ лет, ISO, опт, контроль от рулона до объекта, видео цеха" width="1440" height="940"><span class="pin" style="left:21.8%;top:60%">2</span></figure></div>
   </article>
 
   <section class="ideas" id="concept">
@@ -566,23 +569,23 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
     </div>
     <div class="ktabs" role="tablist" aria-label="Концепты"><button role="tab" data-k="1" aria-selected="false"><b>1</b><span>Весь дом одним заказом</span></button><button role="tab" data-k="2" aria-selected="false"><b>2</b><span>Расчёт без менеджера</span></button><button role="tab" data-k="3" aria-selected="false"><b>3</b><span>Опыт и свой цех</span></button><button role="tab" data-k="4" aria-selected="false"><b>4</b><span>Металл комбинатов</span></button></div>
 <div class="kp" id="k-1" role="tabpanel" hidden>
-<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 1 на компьютере, можно листать"><img src="k-A2-d.jpg" alt="Концепт 1 «Весь дом одним заказом» на компьютере: Кровля, фасад и забор для вашего дома — одним заказом"></div></div>
-<div class="phone" style="--sb:#67768d;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 1 на телефоне, можно листать"><img src="k-A2-m.jpg" alt="Концепт 1 на телефоне"></div></div></div></div>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 1 на компьютере, можно листать"><img src="img/k-A2-d.jpg" alt="Концепт 1 «Весь дом одним заказом» на компьютере: Кровля, фасад и забор для вашего дома — одним заказом"></div></div>
+<div class="phone" style="--sb:#67768d;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 1 на телефоне, можно листать"><img src="img/k-A2-m.jpg" alt="Концепт 1 на телефоне"></div></div></div></div>
 <div class="kinfo"><div><span class="lab">Заголовок</span><h3>Кровля, фасад и забор для вашего дома — одним заказом</h3></div><div><span class="lab">Что в концепте</span><ul><li>Говорит с владельцем частного дома</li><li>Смета на весь дом с доставкой</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f3">03 · Один текст для всех</a></div></div></div>
 </div>
 <div class="kp" id="k-2" role="tabpanel" hidden>
-<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 2 на компьютере, можно листать"><img src="k-A1-d.jpg" alt="Концепт 2 «Расчёт без менеджера» на компьютере: Посчитайте кровлю и фасад, не дожидаясь менеджера"></div></div>
-<div class="phone" style="--sb:#dde9f7;--sbt:#0b0b0c"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 2 на телефоне, можно листать"><img src="k-A1-m.jpg" alt="Концепт 2 на телефоне"></div></div></div></div>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 2 на компьютере, можно листать"><img src="img/k-A1-d.jpg" alt="Концепт 2 «Расчёт без менеджера» на компьютере: Посчитайте кровлю и фасад, не дожидаясь менеджера"></div></div>
+<div class="phone" style="--sb:#dde9f7;--sbt:#0b0b0c"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 2 на телефоне, можно листать"><img src="img/k-A1-m.jpg" alt="Концепт 2 на телефоне"></div></div></div></div>
 <div class="kinfo"><div><span class="lab">Заголовок</span><h3>Посчитайте кровлю и фасад, не дожидаясь менеджера</h3></div><div><span class="lab">Что в концепте</span><ul><li>Калькулятор на первом экране</li><li>Под заголовком — металл комбинатов, ISO, 20+ лет</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f2">02 · Нет кнопки заявки</a></div></div></div>
 </div>
 <div class="kp" id="k-3" role="tabpanel" hidden>
-<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 3 на компьютере, можно листать"><img src="k-B2-d.jpg" alt="Концепт 3 «Опыт и свой цех» на компьютере: Больше 20 лет делаем металл для крыш Уфы"></div></div>
-<div class="phone" style="--sb:#638db3;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 3 на телефоне, можно листать"><img src="k-B2-m.jpg" alt="Концепт 3 на телефоне"></div></div></div></div>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 3 на компьютере, можно листать"><img src="img/k-B2-d.jpg" alt="Концепт 3 «Опыт и свой цех» на компьютере: Больше 20 лет делаем металл для крыш Уфы"></div></div>
+<div class="phone" style="--sb:#638db3;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 3 на телефоне, можно листать"><img src="img/k-B2-m.jpg" alt="Концепт 3 на телефоне"></div></div></div></div>
 <div class="kinfo"><div><span class="lab">Заголовок</span><h3>Больше 20 лет делаем металл для крыш Уфы</h3></div><div><span class="lab">Что в концепте</span><ul><li>Свой цех, ISO и 3 этапа контроля</li><li>Карточка «Пришлите размеры крыши»</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f4">04 · Нет доказательств</a></div></div></div>
 </div>
 <div class="kp" id="k-4" role="tabpanel" hidden>
-<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 4 на компьютере, можно листать"><img src="k-B1-d.jpg" alt="Концепт 4 «Металл комбинатов» на компьютере: Металл ММК, «Северстали» и НЛМК — без посредников"></div></div>
-<div class="phone" style="--sb:#4f7cad;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 4 на телефоне, можно листать"><img src="k-B1-m.jpg" alt="Концепт 4 на телефоне"></div></div></div></div>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 4 на компьютере, можно листать"><img src="img/k-B1-d.jpg" alt="Концепт 4 «Металл комбинатов» на компьютере: Металл ММК, «Северстали» и НЛМК — без посредников"></div></div>
+<div class="phone" style="--sb:#4f7cad;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 4 на телефоне, можно листать"><img src="img/k-B1-m.jpg" alt="Концепт 4 на телефоне"></div></div></div></div>
 <div class="kinfo"><div><span class="lab">Заголовок</span><h3>Металл ММК, «Северстали» и НЛМК — без посредников</h3></div><div><span class="lab">Что в концепте</span><ul><li>Скрытый довод стал заголовком</li><li>Выноски на фото: размер, толщина, контроль</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f1">01 · Металл спрятан</a></div></div></div>
 </div>
     <p class="icap">Концепты, а не готовый дизайн. Цифры и формулировки уточним вместе</p>
@@ -590,7 +593,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 
   <section class="card c12" id="sum">
     <span class="lab">Выводы</span>
-    <div class="rec"><span class="lab">Итог</span><h3>У «СТАН» прямые поставки металла, свой цех и 20+ лет в Уфе. Главная показывает только прайс-лист</h3></div>
+    <div class="rec"><span class="lab">Итог</span><h3><span class="brk">«СТАН» — сильная компания</span><span class="brk">с прямыми поставками металла.</span><span class="brk">А главная показывает только прайс.</span><span class="brk">Постоянным клиентам этого хватает, новым — нет.</span></h3></div>
     <p class="scope-note">Это разбор главной. Остальные страницы разбираю на первом этапе проекта.</p>
   </section>
 
@@ -600,14 +603,14 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <h2 class="h t1 c7">Что даст новый сайт</h2>
       <p class="c5" style="margin:0">Сайт приводит новых покупателей, а не только обслуживает постоянных</p>
     </div>
-    <div class="gts g3c"><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23l8-8 5 5 11-11"/><path d="M20 9h8v8"/></svg></i><p class="g1">Реклама, которая окупается</p><p class="g3">Человек из рекламы сразу видит предложение и кнопку заявки</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.5 6.5-6.5 2.5 2.5-6.5z"/></svg></i><p class="g1">Тексты под каждого покупателя</p><p class="g3">Частнику — расчёт на дом, стройке — объёмы и сроки, дилеру — условия опта</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l3.2-9.6A2 2 0 0 1 10.1 7h11.8a2 2 0 0 1 1.9 1.4L27 18"/><path d="M5 18v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6h-6.5l-1.5 3h-6l-1.5-3z"/></svg></i><p class="g1">Заявки на расчёт</p><p class="g3">Вместо «цены по запросу» — «пришлите размеры, посчитаем»</p></div></div>
+    <div class="gts g3c"><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23l8-8 5 5 11-11"/><path d="M20 9h8v8"/></svg></i><p class="g1">Реклама, которая окупается</p><p class="g3">Человек из рекламы сразу видит предложение и кнопку заявки</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.5 6.5-6.5 2.5 2.5-6.5z"/></svg></i><p class="g1">Сайт говорит на языке покупателя</p><p class="g3">Частнику — расчёт на дом, стройке — объёмы и сроки, дилеру — условия опта</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l3.2-9.6A2 2 0 0 1 10.1 7h11.8a2 2 0 0 1 1.9 1.4L27 18"/><path d="M5 18v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6h-6.5l-1.5 3h-6l-1.5-3z"/></svg></i><p class="g1">Заявки на расчёт</p><p class="g3">Вместо «цены по запросу» — «пришлите размеры, посчитаем»</p></div></div>
     <div class="gkey"><span class="lab">Главная цель</span><p>Новые покупатели из поиска и рекламы</p></div>
   </section>
 
   <section class="card c12" id="start">
     <span class="lab">Как я работаю</span>
     <div class="mods" style="margin-top:14px;align-items:end">
-      <h2 class="h t1 c7">От брифа к запуску</h2>
+      <h2 class="h t1 c7">От брифа до готового дизайна</h2>
       <p class="muted c5" style="margin:0">На каждом этапе вы видите результат.</p>
     </div>
     <div class="plan">
@@ -616,29 +619,28 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="stage"><span class="lab">5 рабочих дней</span><h3>Структура</h3><p>Карта сайта, прототип главной, тексты</p></div>
       <div class="stage"><span class="lab">3 рабочих дня</span><h3>Концепты</h3><p>Два-три варианта первого экрана, выбираем направление</p></div>
       <div class="stage"><span class="lab">1 неделя</span><h3>Дизайн</h3><p>Главная и ключевые страницы для компьютера и телефона</p></div>
-      <div class="stage"><span class="lab">около недели</span><h3>Вёрстка</h3><p>Сайт, формы, запуск</p></div>
     </div>
-    <div class="ptotal"><b>4–5 недель</b><span class="muted">ориентировочно, точный срок зависит от объёма</span></div>
+    <div class="ptotal"><b>3–4 недели</b><span class="muted">до готового дизайна. Срок вёрстки назову по итогу проекта</span></div>
   </section>
 
   <section class="card cta c12" id="contact">
     <span class="lab">Связаться</span>
-    <h2 class="h">Качество вы уже контролируете от рулона до объекта. Пусть сайт продаёт так же надёжно</h2>
+    <h2 class="h"><span class="brk">Вы контролируете качество</span><span class="brk">на каждом этапе производства.</span><span class="brk">Пусть сайт продаёт так же надёжно</span></h2>
     <ol class="steps">
       <li><b>Созвон на 30 минут</b>Пройдём по разбору, отвечу на ваши вопросы</li>
       <li><b>Покажу, с чего начать</b>Какие ошибки сильнее всего мешают сайту продавать и что даст результат быстрее всего</li>
       <li><b>Пришлю предложение</b>Этапы, сроки и стоимость. Решение за вами</li>
     </ol>
   </section>
-  <section class="card author c12" id="author"><div class="au-media"><i class="au-ext"></i><img src="author-studio.jpg" alt="Михаил Тимофеев"></div><div class="au-top"><p class="au-h">Михаил Тимофеев</p><p class="au-sub">Веб-дизайнер</p><div class="au-row"><div class="au-big"><b>7</b><span>лет в веб-дизайне</span></div><ul class="au-q"><li><b>Погружаюсь в процессы</b><span>Сначала разбираюсь в вашем бизнесе, потом рисую</span></li><li><b>Заинтересован в результате</b><span>Мне важно, чтобы сайт работал и приносил заявки</span></li><li><b>Работаю по этапам</b><span>Так сроки не срываются</span></li></ul></div></div><div class="au-tx"><p class="au-bd">С такого разбора начинается каждый мой проект: сначала нахожу, где сайт теряет людей, потом предлагаю решения</p><div class="au-ct"><a class="au-pill au-solid" href="https://t.me/wauhau" target="_blank" rel="noopener">Telegram <small>@wauhau</small></a><a class="au-pill au-ghost" href="mailto:wauhau1@mail.ru">Почта <small>wauhau1@mail.ru</small></a></div></div></section>
+  <section class="card author c12" id="author"><div class="au-media"><i class="au-ext"></i><img src="img/author-studio.jpg" alt="Михаил Тимофеев"></div><div class="au-top"><p class="au-h">Михаил Тимофеев</p><p class="au-sub">Веб-дизайнер</p><div class="au-row"><div class="au-big"><b>7</b><span>лет в веб-дизайне</span></div><ul class="au-q"><li><b>Погружаюсь в процессы</b><span>Сначала разбираюсь в вашем бизнесе, потом рисую</span></li><li><b>Заинтересован в результате</b><span>Мне важно, чтобы сайт работал и приносил заявки</span></li><li><b>Работаю по этапам</b><span>Так сроки не срываются</span></li></ul></div></div><div class="au-tx"><p class="au-bd">С такого разбора начинается каждый мой проект: сначала нахожу, где сайт теряет людей, потом предлагаю решения</p><div class="au-ct"><a class="au-pill au-solid" href="https://t.me/wauhau" target="_blank" rel="noopener">Telegram <small>@wauhau</small></a><a class="au-pill au-ghost" href="mailto:wauhau1@mail.ru">Почта <small>wauhau1@mail.ru</small></a></div></div></section>
 
 </div></main>
 
 <script>
-{const W=/(?<=^|[\s(«"—])([А-Яа-яЁёA-Za-z]{1,3})[ \t\r\n]+(?=\S)/g;
+{const W=/(^|[\s(«"—\u00A0])([А-Яа-яЁёA-Za-z]{1,3}|\d+[+%]?)[ \t\r\n]+(?=\S)/g;
 const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});
-for(let n;(n=tw.nextNode());){n.nodeValue=n.nodeValue.replace(W,"$1 ")}
-document.querySelectorAll("p,li,td,h1,h2,h3").forEach(e=>{e.innerHTML=e.innerHTML.replace(/ (—)/g," $1")})}
+for(let n;(n=tw.nextNode());){let v=n.nodeValue,o;do{o=v;v=v.replace(W,"$1$2\u00A0")}while(v!==o);n.nodeValue=v.replace(/[ \t\r\n]+(—)/g,"\u00A0$1")}
+document.querySelectorAll("h1,h2,h3,.lab,.brk,.g1,.ktabs span,.kf").forEach(e=>{const t=[...e.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim()).pop();if(t)t.nodeValue=t.nodeValue.replace(/ (\S{1,6})\s*$/,"\u00A0$1")})}
 </script>
 <script>{const m=document.querySelector(".au-media");if(m){const im=m.querySelector("img"),ex=m.querySelector(".au-ext");const go=()=>{const c=document.createElement("canvas");c.width=1;c.height=48;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,24,im.naturalHeight,0,0,1,48);ex.style.backgroundImage=`url(${c.toDataURL()})`};im.complete?go():im.addEventListener("load",go)}}</script>
 <script>{const tabs=[...document.querySelectorAll('.ktabs button')];const show=k=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.querySelectorAll('.kp').forEach(p=>{p.hidden=p.id!=='k-'+k;p.querySelectorAll('.kscroll').forEach(x=>x.scrollTop=0)})};tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.k)}})});document.querySelectorAll('.kgo').forEach(a=>a.addEventListener('click',()=>show(a.dataset.k)));show('1')}</script>
