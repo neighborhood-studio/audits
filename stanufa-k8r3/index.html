@@ -31,6 +31,7 @@ a{color:inherit}
 .lab{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
 .h{font-weight:600;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
 .brk{display:block;text-wrap:balance}
+@media (min-width:1001px){.mods>h2.t1+p{justify-self:end;align-self:end;text-align:right;margin:0;text-wrap:balance}}
 @media (max-width:700px){.brk{display:inline}.brk:not(:last-child)::after{content:" "}}
 p,li{text-wrap:pretty}
 .t1{font-size:clamp(40px,5.2vw,84px)}
@@ -132,7 +133,7 @@ td.q{font-weight:600}
 td.bad{color:var(--acc);font-weight:500}
 /* вывод и сроки */
 .cols p{font-size:14.5px;margin:12px 0 0}
-.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:28px}
+.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:28px}
 .stage{background:#f4f3f0;border-radius:18px;padding:22px}
 .stage .lab{color:var(--acc)}
 .stage h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:16px 0 8px}
@@ -499,7 +500,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
     <span class="lab">Коротко</span>
     <div class="mods" style="margin-top:22px;align-items:end">
       <h2 class="h t1 c7">Три вывода</h2>
-      <p class="big-p c5" style="margin:0">Постоянным клиентам сайта хватает. Для новых покупателей его нужно перестроить.</p>
+      <p class="big-p c5" style="margin:0">Постоянным клиентам сайта хватает. Для новых покупателей его нужно перестроить</p>
     </div>
     <div class="flow three">
       <div><b>Предложение</b>Главная — прайс-лист. Чем вы лучше, не сказано</div>
@@ -593,7 +594,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 
   <section class="card c12" id="sum">
     <span class="lab">Выводы</span>
-    <div class="rec"><span class="lab">Итог</span><h3><span class="brk">«СТАН» — сильная компания</span><span class="brk">с прямыми поставками металла.</span><span class="brk">А главная показывает только прайс.</span><span class="brk">Постоянным клиентам этого хватает, новым — нет.</span></h3></div>
+    <div class="rec"><span class="lab">Итог</span><h3><span class="brk">«СТАН» — сильная компания</span><span class="brk">с прямыми поставками металла.</span><span class="brk">А главная показывает только прайс.</span><span class="brk">Постоянным клиентам этого хватает, новым — нет</span></h3></div>
     <p class="scope-note">Это разбор главной. Остальные страницы разбираю на первом этапе проекта.</p>
   </section>
 
@@ -610,8 +611,8 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
   <section class="card c12" id="start">
     <span class="lab">Как я работаю</span>
     <div class="mods" style="margin-top:14px;align-items:end">
-      <h2 class="h t1 c7">От брифа до готового дизайна</h2>
-      <p class="muted c5" style="margin:0">На каждом этапе вы видите результат.</p>
+      <h2 class="h t1 c7">От брифа к запуску</h2>
+      <p class="muted c5" style="margin:0">На каждом этапе вы видите результат</p>
     </div>
     <div class="plan">
       <div class="stage"><span class="lab">2 рабочих дня</span><h3>Бриф</h3><p>Изучаю ваш бизнес: продукт, покупателей, опт и цели сайта</p></div>
@@ -619,13 +620,14 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="stage"><span class="lab">5 рабочих дней</span><h3>Структура</h3><p>Карта сайта, прототип главной, тексты</p></div>
       <div class="stage"><span class="lab">3 рабочих дня</span><h3>Концепты</h3><p>Два-три варианта первого экрана, выбираем направление</p></div>
       <div class="stage"><span class="lab">1 неделя</span><h3>Дизайн</h3><p>Главная и ключевые страницы для компьютера и телефона</p></div>
+      <div class="stage"><span class="lab">по объёму сайта</span><h3>Вёрстка</h3><p>Сайт, формы, запуск. Срок зависит от объёма сайта</p></div>
     </div>
-    <div class="ptotal"><b>3–4 недели</b><span class="muted">до готового дизайна. Срок вёрстки назову по итогу проекта</span></div>
+    <div class="ptotal"><b>3–4 недели</b><span class="muted">до готового дизайна, срок вёрстки зависит от объёма сайта</span></div>
   </section>
 
   <section class="card cta c12" id="contact">
     <span class="lab">Связаться</span>
-    <h2 class="h"><span class="brk">Вы контролируете качество</span><span class="brk">на каждом этапе производства.</span><span class="brk">Пусть сайт продаёт так же надёжно</span></h2>
+    <h2 class="h"><span class="brk">Вы отвечаете за качество</span><span class="brk">каждой поставки.</span><span class="brk">Пусть сайт продаёт так же надёжно</span></h2>
     <ol class="steps">
       <li><b>Созвон на 30 минут</b>Пройдём по разбору, отвечу на ваши вопросы</li>
       <li><b>Покажу, с чего начать</b>Какие ошибки сильнее всего мешают сайту продавать и что даст результат быстрее всего</li>
