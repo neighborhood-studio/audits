@@ -33,6 +33,7 @@ a{color:inherit}
 .brk{display:block;text-wrap:balance}
 @media (min-width:1001px){.mods>h2.t1+p{justify-self:end;align-self:end;text-align:right;margin:0;text-wrap:balance}}
 @media (max-width:700px){.brk{display:inline}.brk:not(:last-child)::after{content:" "}}
+@media (max-width:700px){.scope-top .brk,.hero h1 .brk,.flow .brk{display:block}.scope-top .brk::after,.hero h1 .brk::after,.flow .brk::after{content:none}}
 p,li{text-wrap:pretty}
 .t1{font-size:clamp(40px,5.2vw,84px)}
 .t2{font-size:clamp(30px,3vw,48px)}
@@ -47,7 +48,7 @@ p,li{text-wrap:pretty}
 .logo{background:#f6f3ee;border-radius:18px;padding:18px 20px;width:min(190px,48%)}
 .logo img{display:block;width:100%;height:auto}
 .coname{font-size:clamp(30px,2.6vw,40px);margin-top:clamp(28px,4vw,64px)}
-.hero h1{font-size:clamp(32px,2.9vw,46px);margin-top:36px;line-height:1.08}
+.hero h1{font-size:clamp(30px,2.45vw,35px);margin-top:36px;line-height:1.08}
 .hero .lead{font-size:16px;line-height:1.7;margin-top:28px}
 .score{display:flex;align-items:baseline;gap:14px;margin-top:auto;padding-top:28px}
 .score b{font-size:clamp(64px,6vw,96px);font-weight:600;letter-spacing:-.06em;line-height:.9;color:var(--acc)}
@@ -477,8 +478,8 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
   <div class="card c4">
     <div class="cohead"><div class="logo"><img src="logo.svg" alt="Группа компаний «СТАН»" width="790" height="444"></div><span class="codesc">Кровельные и фасадные материалы, Уфа</span></div>
     <div class="sep"></div>
-    <span class="scope-top">Аудит главной страницы глазами нового покупателя<small>Десктопная и мобильная версии, проверено 8&nbsp;декабря 2026</small></span>
-    <h1 class="h"><span class="brk">На stanufa.ru видно прайс-лист,</span><span class="brk">но не видно, почему покупать у вас</span></h1>
+    <span class="scope-top"><span><span class="brk">Аудит главной страницы</span><span class="brk">глазами нового покупателя</span></span><small><span class="brk">Десктопная и мобильная версии,</span><span class="brk">проверено 8&nbsp;декабря 2026</span></small></span>
+    <h1 class="h"><span class="brk">Видно прайс-лист,</span><span class="brk">но не видно,</span><span class="brk">почему покупать у вас</span></h1>
     <p class="lead muted">Постоянный клиент найдёт здесь цену и телефон. Новый покупатель из поиска или рекламы не поймёт, чем вы лучше, и не найдёт, где оставить заявку.</p>
     <div class="sign"><img src="author-studio.jpg" alt="" width="96" height="96"><span><b>Михаил Тимофеев</b>веб-дизайнер</span></div>
   </div>
@@ -500,11 +501,11 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
     <span class="lab">Коротко</span>
     <div class="mods" style="margin-top:22px;align-items:end">
       <h2 class="h t1 c7">Три вывода</h2>
-      <p class="big-p c5" style="margin:0">Постоянным клиентам сайта хватает. Для новых покупателей его нужно перестроить</p>
+      <p class="big-p c5" style="margin:0">Новый покупатель должен с первого экрана понять, почему выбрать «СТАН»</p>
     </div>
     <div class="flow three">
-      <div><b>Предложение</b>Главная — прайс-лист. Чем вы лучше, не сказано</div>
-      <div class="bad"><b>Заявка</b>На главной нет кнопки заявки. Рекламу вести некуда</div>
+      <div><b>Предложение</b><span><span class="brk">Главная — прайс-лист.</span><span class="brk">Чем вы лучше, не сказано</span></span></div>
+      <div class="bad"><b>Заявка</b><span><span class="brk">На главной нет кнопки заявки.</span><span class="brk">Рекламу вести некуда</span></span></div>
       <div><b>Доверие</b>Сильные факты о компании спрятаны</div>
     </div>
   </section>
@@ -541,13 +542,13 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 
   <article class="block" id="f3">
     <div class="txt">
-      <div class="bnum"><span class="lab">03 · Покупатели</span><span class="lost">Тексты страниц</span></div>
-      <h3>Частник, строитель и дилер читают один и тот же текст</h3>
-      <ul class="notes"><li><span>1</span>На странице «О компании» сказано: вы работаете с частными и промышленными объектами и оптом.</li><li><span>2</span>Владельцу дома нужен расчёт на крышу, строителю — объёмы и сроки, дилеру — условия. На главной для всех одно: 16 карточек металла.</li><li><span>3</span>Про «персональные дилерские цены» — одна фраза в скрытом тексте. Страницы для дилеров нет.</li></ul>
+      <div class="bnum"><span class="lab">03 · Выгоды</span><span class="lost">Преимущества</span></div>
+      <h3>Почему с вами удобно работать, написано только на странице «О компании»</h3>
+      <ul class="notes"><li><span>1</span>На странице «О компании» есть блок «Почему с нами удобно работать в долгую»: качество, комплектация под задачу, свои технологии, скорость поставки.</li><li><span>2</span>Это ровно то, что сравнивает новый покупатель: подберут ли всё под мой объект и как быстро привезут.</li><li><span>3</span>На главной этих причин нет, там только 16 карточек металла с ценами.</li></ul>
       <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="1"><b>1</b> Весь дом одним заказом</a></div></div>
-      <p class="why">Делить сайт на три не нужно. Достаточно, чтобы каждая страница говорила со своим покупателем. Тогда рекламу можно вести на нужную страницу.</p>
+      <p class="why">Кто не дошёл до «О компании», сравнивает вас только по цене.</p>
     </div>
-    <div class="shotc"><figure class="shot"><img src="about-why.jpg" alt="«О компании»: «Работаем и с частными, и с промышленными объектами»" width="1440" height="760"><span class="pin" style="left:50%;top:28%">1</span></figure></div>
+    <div class="shotc"><figure class="shot"><img src="about-why.jpg" alt="«О компании»: блок «Почему с нами удобно работать в долгую» — качество, комплектация, технологии, скорость поставки" width="1440" height="760"><span class="pin" style="left:79.5%;top:8%">1</span></figure></div>
   </article>
 
   <article class="block" id="f4">
@@ -589,7 +590,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 <div class="phone" style="--sb:#4f7cad;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 4 на телефоне, можно листать"><img src="k-B1-m.jpg" alt="Концепт 4 на телефоне"></div></div></div></div>
 <div class="kinfo"><div><span class="lab">Заголовок</span><h3>Металл ММК, «Северстали» и НЛМК — без посредников</h3></div><div><span class="lab">Что в концепте</span><ul><li>Скрытый довод стал заголовком</li><li>Выноски на фото: размер, толщина, контроль</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f1">01 · Металл спрятан</a></div></div></div>
 </div>
-    <p class="icap">Концепты, а не готовый дизайн. Цифры и формулировки уточним вместе</p>
+    <p class="icap">Это не готовый дизайн: цифры и формулировки уточняются в процессе глубокой работы</p>
   </section>
 
   <section class="card c12" id="sum">
@@ -622,7 +623,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
       <div class="stage"><span class="lab">1 неделя</span><h3>Дизайн</h3><p>Главная и ключевые страницы для компьютера и телефона</p></div>
       <div class="stage"><span class="lab">по объёму сайта</span><h3>Вёрстка</h3><p>Сайт, формы, запуск. Срок зависит от объёма сайта</p></div>
     </div>
-    <div class="ptotal"><b>3–4 недели</b><span class="muted">до готового дизайна, срок вёрстки зависит от объёма сайта</span></div>
+    <div class="ptotal"><b>4–5 недель</b><span class="muted">от брифа до запуска, срок вёрстки зависит от объёма сайта</span></div>
   </section>
 
   <section class="card cta c12" id="contact">
