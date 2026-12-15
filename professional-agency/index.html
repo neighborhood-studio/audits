@@ -820,6 +820,17 @@ window.__pre = (ready) => {
     ov.setAttribute('d', 'M0 -206 A160 206 0 1 1 0 206 A160 206 0 1 1 0 -206');
     ov.setAttribute('fill', 'none'); ov.setAttribute('stroke', INK); ov.setAttribute('stroke-width', '3.4'); ov.setAttribute('stroke-linecap', 'round');
     el.replaceWith(ov);
+    // подпись ровно под печатью по центру, зазор 15 px (на большой печати пропорционально), вся композиция по центру экрана
+    {
+      const sg = document.getElementById('preSig');
+      const box = els => els.reduce((a, e) => { const r = e.getBoundingClientRect(); return [Math.min(a[0], r.left), Math.min(a[1], r.top), Math.max(a[2], r.right), Math.max(a[3], r.bottom)]; }, [1e9, 1e9, -1e9, -1e9]);
+      const o = ov.getBoundingClientRect(), g = box([...sg.querySelectorAll('path:not(#sigWipe)')]);
+      const gap = Math.max(15, o.height * .068);
+      const dx = (o.left + o.width / 2) - (g[0] + g[2]) / 2, dy = (o.bottom + gap) - g[1];
+      const cs = getComputedStyle(sg); sg.style.left = (parseFloat(cs.left) + dx) + 'px'; sg.style.top = (parseFloat(cs.top) + dy) + 'px'; // у svg нет offsetLeft
+      const bottom = g[3] + dy, mid = (o.top + bottom) / 2;
+      stage.style.top = Math.round(innerHeight / 2 - mid) + 'px';
+    }
     const line = (n, w) => { const L = n.getTotalLength(); n.style.strokeDasharray = L + ' ' + L; n.style.strokeDashoffset = L; n.style.stroke = INK; n.style.strokeWidth = w; n.style.strokeLinecap = 'round'; n.style.strokeLinejoin = 'round'; return L; };
     const draw = (n, w, dur, delay, ease) => { const L = line(n, w); return anim(n, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], dur, delay, ease); };
     const filled = [...seal.querySelectorAll('g > *')];
