@@ -327,6 +327,10 @@
   /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
   #mcat{display:none}
   html.lphn #fit{display:none!important}
+  html.lphn .crd .ic-ear,html.lphn .crd .ic-wheat,html.lphn .crd .ic-hop,html.lphn .crd .ic-pct,html.lphn .crd .ic-bob,html.lphn .crd .ic-grow{animation:none!important}
+  html.lphn #love *{will-change:auto!important}
+  html.lphn .crd .bd-pad{filter:none}
+  html.lphn #love .org{display:none}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:168px 0 40px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
   #mcat .mbg{position:absolute;left:-8%;right:-8%;top:33%;height:34%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
@@ -1175,7 +1179,9 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   if(!thr||!card||!vid) return;
   const A=.64, B=2.06,   /* ролик — только хвост после падения (с 6,9 с исходника): 1,4 МБ вместо 5,6 */ XF=.5, FPS=20, N=199, TE=N/FPS, PV0=1+.83/1.9; let PV=PV0;   // ролик до конца (9,95 с); идёт и после закрепления, пока карточки не уйдут за край окна
   if(reduce){ vid.classList.add('on'); vid.addEventListener('loadeddata',()=>{ vid.currentTime=vid.duration-.05; },{once:true}); return; }
-  if(PHN){ vid.loop=true; return; }   // телефон: без закрепления и покадровой прокрутки — ролик в карточке идёт по кругу
+  if(PHN){ vid.loop=true; vid.muted=true; vid.autoplay=true; vid.classList.add('on'); vid.play().catch(()=>{});
+    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) vid.play().catch(()=>{}); else vid.pause(); }),{rootMargin:'200px 0px'}).observe(vid.closest('.crd'));
+    return; }   // телефон: без закрепления и покадровой прокрутки — ролик в карточке идёт по кругу
   love.classList.add('scn'); thm.append(vid); vid.preload='auto';
   const v2=vid.cloneNode(); v2.className='lv2'; v2.preload='auto'; thm.append(v2);
   const cvs=document.createElement('canvas'); cvs.width=1280; cvs.height=720; thm.append(cvs); const g=cvs.getContext('2d');
