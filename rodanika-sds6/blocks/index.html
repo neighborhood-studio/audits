@@ -1111,7 +1111,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   const ORD=(()=>{ const o=[], seen=new Set(); for(const st of [16,8,4,2,1]) for(let k=0;k<=N;k+=st) if(!seen.has(k)){ seen.add(k); o.push(k); } return o; })();   // сначала редкие кадры по всему падению, потом промежутки
   const FD=PH?'img/throw-m/':'img/throw/';   // на телефоне и планшете кадры легче (960 px)
   const load=()=>{ if(loaded) return; loaded=true; let i=0; const next=()=>{ if(i>=ORD.length) return; const k=ORD[i++], im=new Image(); im.decoding='async';
-      im.onload=()=>{ fr[k]=im; if(Math.abs(k-lastK)<17) draw(lastT); next(); }; im.onerror=next; im.src=FD+'t'+String(k).padStart(3,'0')+'.webp'; };
+      im.onload=()=>{ fr[k]=im; if(Math.abs(k-lastK)<17) draw(lastT); next(); }; const nm='t'+String(k).padStart(3,'0')+'.webp'; im.onerror=()=>{ if(im.src.includes('throw-m/')) im.src='img/throw/'+nm; else next(); }; im.src=FD+nm; };   // нет лёгких кадров — берём полные
     for(let j=0;j<8;j++) next(); };
   let lastK=-9, lastT=-1;
   function draw(tm){ lastT=tm; const f=Math.min(N,tm*FPS), k=Math.floor(f), a=f-k; lastK=k;
