@@ -303,7 +303,7 @@
   #seam svg{display:block;width:100%;height:100%;transform:scaleY(-1)}
   /* телефон: блок 2 в своей сетке 462 px — заголовок на весь экран, ролик во всю ширину, карточки столбиком */
   html.lph #love{height:calc((var(--lh,856px) + var(--pin,0px))*var(--kl))}
-  html.lph #love .cv{width:462px;height:var(--lh,856px);transform:scale(var(--kl))}
+  html.lph #love .cv{width:var(--lw,462px);height:var(--lh,856px);transform:scale(var(--kl))}
   html.lph #love .st{left:20px;top:64px;width:422px;font-size:50px;line-height:1.06;letter-spacing:-.025em}
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
@@ -960,12 +960,12 @@ document.fonts.ready.then(()=>{ setLine('mz'); envFx=true; });
 (()=>{
 const love=document.getElementById('love'), st=document.getElementById('loveSt'), box=document.createElement('div');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, embedded=parent!==window;
-const PH=innerWidth<720, LW=PH?462:1440, LK=()=>document.documentElement.clientWidth/LW;   // телефон: своя сетка блока шириной 462
+const PVH=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(), PH=innerWidth<720||(innerWidth<1100&&PVH>innerWidth*1.15), LW=PH?(innerWidth<720?462:620):1440, CX=(LW-422)/2, LK=()=>document.documentElement.clientWidth/LW;   // телефон: своя сетка блока шириной 462
 const setKL=()=>document.documentElement.style.setProperty('--kl',LK()); setKL(); addEventListener('resize',setKL);
-if(PH){ document.documentElement.classList.add('lph');
+if(PH){ document.documentElement.classList.add('lph'); document.documentElement.style.setProperty('--lw',LW+'px'); st.style.width=(LW-40)+'px';
   st.querySelectorAll('br').forEach(b=>b.before(' '));
   const ck=love.querySelector('.crd.ck'), r=422/500; ck.style.width='422px'; ck.style.height=(593.03*r).toFixed(2)+'px'; ck.style.setProperty('--s',(.804598*r).toFixed(6)); ck.dataset.ps=r;
-  love.querySelectorAll('.crd').forEach(el=>el.style.left='20px');
+  love.querySelectorAll('.crd').forEach(el=>el.style.left=CX+'px');
   // столбик: заголовок → «100% натуральные» (в неё садится ролик) → квас → семья
   const lay=()=>{ const y=64+st.offsetHeight+90, c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
     c1.style.top=y+'px'; ck.style.top=(y+593.03+28)+'px'; c3.style.top=(y+593.03+28+593.03*r+28)+'px';
@@ -1135,7 +1135,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   R0=PH?0:24, R1=32*.563218, DY=130*.563218, FADE=260*.563218;
   const P1=.7, M1=.7, C0=.3, C1=.72; let M0=0;   /* M0 — первые 50 px закрепления ролик стоит во всю ширину, потом сжимается */       // падение и уменьшение вместе (с ~100 px); карточки — когда ролик сжат на треть
   const K=LK, VH=()=>embedded?(vh||innerHeight):innerHeight;
-  const full=()=>{ if(PH){ CR={x:20,y:parseFloat(card.style.top),w:422,h:593.03}; CY=CR.y+CR.h/2; const h=Math.min(640,(VH()-PT-PB)/K()); return {x:0,y:CY-h/2,w:462,h}; }
+  const full=()=>{ if(PH){ CR={x:CX,y:parseFloat(card.style.top),w:422,h:593.03}; CY=CR.y+CR.h/2; const h=Math.min(LW>500?760:640,(VH()-PT-PB)/K()); return {x:0,y:CY-h/2,w:LW,h}; }
     const h=Math.min(1332*9/16,(VH()-PT-PB)/K()), w=h*16/9; return {x:(1440-w)/2,y:CY-h/2,w,h}; };
   const side=[...love.querySelectorAll('.crd.ck,.crd.cf')], extras=[...card.querySelectorAll('.tx,.cardsvg')];
   const SX=side.map(el=>759-(parseFloat(el.style.left)+parseFloat(el.style.width)/2));
