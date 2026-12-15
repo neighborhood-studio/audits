@@ -220,7 +220,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797356368" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797357000" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -246,7 +246,7 @@
     title.setAttribute('aria-label',title.textContent.replace(/\s+/g,' ')); }
   let blocksOn=false;
   function loadBlocks(){ if(blocksOn) return; blocksOn=true; const f=document.getElementById('blocksFrame'); f.src=f.dataset.src; }
-  if(reduce) loadBlocks(); else { setTimeout(loadBlocks,7000); addEventListener('scroll',()=>{ if(scrollY>innerHeight*.3) loadBlocks(); },{passive:true}); }
+  if(reduce) loadBlocks(); else { setTimeout(loadBlocks,9500); addEventListener('scroll',()=>{ if(scrollY>innerHeight*1.2) loadBlocks(); },{passive:true}); }   // блоки ниже грузятся после пролёта птиц — не мешают им
   function introStart(){ if(iT0!==null||reduce) return; iT0=performance.now(); }
   { const im=new Image(); im.src='img/scene.jpg';
     Promise.all([im.decode().catch(()=>{}), ...[...document.querySelectorAll('#stage img')].map(i=>i.decode().catch(()=>{})), document.fonts?document.fonts.ready:0]).then(()=>introStart());
@@ -264,7 +264,7 @@
     gI=k((iT-0.35)/3.4);                                                                // трава заходит с краёв кадра и встаёт
     if(!titleGo&&iT>1.0){ titleGo=true; title.classList.add('go'); }
     if(!topGo&&iT>2.7){ topGo=true; topEl.classList.add('go'); document.body.classList.remove('intro'); }
-    if(iT>5.0){ iDone=true; loadBlocks(); gI=1; riseY=0; camZ=1; veil.style.display='none'; sun.style.display='none'; }
+    if(iT>5.0){ iDone=true; setTimeout(loadBlocks,3200); gI=1; riseY=0; camZ=1; veil.style.display='none'; sun.style.display='none'; }
   }
 
 
@@ -617,15 +617,17 @@ void main(){vec2 q=vec2(1.-uv.x,uv.y);float a=0.;float l=0.;float ws=0.;
   addEventListener('resize',()=>sendScroll(true)); blocksFrame.addEventListener('load',()=>sendScroll(true));
   let last=performance.now();
   function tick(now){
+    requestAnimationFrame(tick);   // следующий кадр заказан заранее: ошибка в кадре не останавливает сцену
+    try{
     const dt=Math.min(0.05,(now-last)/1000); last=now; DT=dt; band(); intro(now);
     cur+=(target-cur)*(1-Math.exp(-dt/0.05));  // почти вплотную за прокруткой: сцена не догоняет и не дёргается
     const y=scrollY, inHero=y<heroH;             // ниже первого блока сцену не перерисовываем
     if(inHero||!iDone||Math.abs(target-cur)>0.0005){
       applyScroll(cur);
       // трава часть сцены: после закрепления уезжает вместе с ней, без отдельного сдвига
-      const t=now/1000; drawGrass(reduce?0:t); drawBirds(reduce?4:t);
+      const t=now/1000; drawGrass(reduce?0:t); try{ drawBirds(reduce?4:t); }catch(_){}
     }
-    requestAnimationFrame(tick);
+    }catch(err){ if(!tick.err){ tick.err=1; console.warn('scene',err); } }
   }
   const birdsEl=document.getElementById('birds'), topBar=document.querySelector('.top');
   let lastY=scrollY;
