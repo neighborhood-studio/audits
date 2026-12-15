@@ -308,12 +308,11 @@
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
   /* телефон: заголовок мельче и по левому краю, без рассыпания; бейдж кваса выше на треть вниз */
-  html.lphn #love .st{top:130px;font-size:42px;line-height:1.12;letter-spacing:-.02em;text-align:left}
+  html.lphn #love .st{top:130px;font-size:40px;line-height:1.12;letter-spacing:-.035em;text-align:left}
   html.lphn #love .st br{display:inline}
   html.lphn #love .st .pill.big{font-size:2.1em;margin:.62em 0 .06em;vertical-align:0}   /* крупная пилюля над первой строкой */   /* сверху место под ленту, заехавшую на блок */
   html.lphn .crd .bd-pad.kv{scale:1.02 1.2}
   html.lphn .crd .body .tx{font-size:calc(19px / var(--s,1))}
-  html.lphn .crd .body .tx br{display:none}
   html.lphn .crd .body .tq{top:auto;bottom:64px;left:11%;right:11%;white-space:normal}
   html.lphn .crd .body .tl,html.lphn .crd .body .tf{right:48px;white-space:normal}
   html.lphn .crd .vbox.lv{--lvy:250px!important;--lvf:430px!important}
@@ -1015,6 +1014,7 @@ const setKL=()=>document.documentElement.style.setProperty('--kl',LK()); setKL()
 const PHN=innerWidth<720;
 if(PHN){ document.documentElement.classList.add('lphn');   // телефон: пилюля над строкой, «Делаем напитки,» одной строкой, лист перед «совестью»
   const ps=[...st.querySelectorAll('.pill')], P=f=>ps.find(p=>(p.getAttribute('style')||'').includes(f)).outerHTML.replace('class="pill','class="pill'+(f==='pop-grp2'?' big':''));
+  love.querySelectorAll('.crd .tx br').forEach(b=>b.replaceWith(' '));   // в карточках строки переносятся сами по ширине
   st.innerHTML=P('pop-grp2')+'<br>Делаем напитки,<br>которые с\u00a0чистой<br>'+P('pill5-leaf')+' совестью<br>даём своим родителям и\u00a0детям'+P('pop-kid2'); }
 if(PH){ document.documentElement.classList.add('lph'); document.documentElement.style.setProperty('--lw',LW+'px'); st.style.width=(LW-40)+'px';
   st.querySelectorAll('br').forEach(b=>b.before(' '));
