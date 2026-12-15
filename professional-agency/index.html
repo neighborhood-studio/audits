@@ -635,6 +635,7 @@ html.pre-on{overflow:hidden}
   .vr-num{margin:40px 0}
   .vr-cap{margin-top:0;align-self:end}
 }
+@media (max-width:600px){ .vr{padding-top:105px} }
 @media (prefers-reduced-motion: reduce){
   .vr-row::before{transform:none}
   .vr-top>*{opacity:1;transform:none;transition:none}
@@ -938,6 +939,8 @@ window.__pre = (ready) => {
   };
   addEventListener('resize', run); addEventListener('load', run); document.fonts && document.fonts.ready.then(run); setTimeout(run, 300);
 })();
+// макет: ссылки-заглушки («#») никуда не ведут и не прыгают наверх страницы
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) e.preventDefault(); });
 // телефон и вертикальный планшет: заголовок гаснет при скролле, «Чем поможем» и карточки зажигаются
 (() => {
   const mq = matchMedia('(max-width:900px)'), hero = document.getElementById('hero'), svc = document.querySelector('.hero .svc');
