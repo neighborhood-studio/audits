@@ -532,6 +532,21 @@ h1 .l3{font-style:italic;color:#BEB8B1}
 @media (max-width:600px) and (prefers-reduced-motion: reduce){
   .svc-head,.svc-card,.svc-bar,.ctas .btn{filter:none!important;transform:none!important;transition:none!important}
 }
+
+/* ===== r25: телефон, повёрнутый горизонтально — раскладка вертикального планшета, но по высоте экрана ===== */
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px){
+  .top{padding:10px 22px}
+  .logo-seal{height:66px}
+  .burger{margin-top:0}
+  html.menu-open .burger{top:12px}
+  .hero{--below:0px}
+  h1{min-height:0!important;padding-top:96px;font-size:5.4vw}
+  .side p{margin-top:16px;font-size:16px}
+  .hero-in{padding-bottom:90px}
+  .hero.hero .svc{margin-top:64px}
+  .svc-card{min-height:220px}
+  .pre-stage{height:min(62svh,220px)}
+}
 </style>
 <style>
 /* ---------- Прелоадер: печать рисуется пером, ставится подпись, печать уезжает в шапку ---------- */
@@ -1145,12 +1160,21 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
       if (!done) raf = requestAnimationFrame(follow);
     };
     const drop = () => { done = true; cancelAnimationFrame(raf); wrap.remove(); R.classList.remove('film-tall'); };
+    // iPhone не грузит видео заранее, пока его не запустили: запускаем сразу и ставим на паузу на первом кадре
+    let live = false, shown = false;
+    v.play().then(() => { if (!live) { v.pause(); v.currentTime = 0; } }).catch(drop);
+    const show = () => {
+      if (shown || done) return; shown = true; clearTimeout(guard);
+      wrap.classList.add('on'); if (tall) R.classList.add('film-tall');
+    };
+    let guard = 0;
+    v.addEventListener('playing', () => { if (live) show(); });
     const start = () => {
-      if (v.readyState < 2) { drop(); return; } // не успел загрузиться — остаётся фото
+      if (done) return; live = true;
       if (!tall) follow();
-      v.play().then(() => {
-        wrap.classList.add('on'); if (tall) R.classList.add('film-tall');
-      }).catch(drop);
+      try { v.currentTime = 0; } catch (e) {}
+      v.play().then(() => { if (!v.paused) show(); }).catch(drop);
+      guard = setTimeout(() => { if (!shown) drop(); }, 1600); // не пошёл быстро — остаётся фото
     };
     if (!tall) v.addEventListener('timeupdate', () => {
       if (v.duration && v.currentTime > v.duration - .95 && !wrap.classList.contains('out')) {
