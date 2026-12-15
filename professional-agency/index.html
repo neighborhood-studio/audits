@@ -290,7 +290,7 @@ h1 .l3{font-style:italic;color:#BEB8B1}
 
 /* ===== Телефон: логотип по центру, бургер справа, заголовок выше ===== */
 .burger,.mnav{display:none}
-@media (max-width:600px){
+@media (max-width:900px){
   .top{grid-template-columns:1fr auto 1fr;padding:16px 22px}
   .logo{order:0;grid-column:2;justify-self:center}
   .logo-seal{height:92px}
@@ -320,12 +320,61 @@ h1 .l3{font-style:italic;color:#BEB8B1}
   html.menu-open .mnav-list li:nth-child(4){transition-delay:.12s} html.menu-open .mnav-list li:nth-child(5){transition-delay:.16s}
   html.menu-open .mnav-svc li{transition-delay:.2s} html.menu-open .mnav-foot > *{transition-delay:.26s}
 
+}
+@media (max-width:600px){
   /* заголовок выше, подзаголовок сразу под ним, ниже строка услуг */
   h1{order:1;min-height:calc(100svh - 110px - 84px);padding-bottom:0}
   .side p{order:2;margin:14px 0 0;min-height:70px;font-size:16px;line-height:1.45;max-width:none;color:rgba(247,243,234,.82)}
   .svc-quick{order:3;height:96px;padding-top:14px;box-sizing:content-box}
   .svc{order:4;margin-top:clamp(72px,10svh,110px)}
   .ctas{order:5}
+}
+
+/* ===== r14: планшеты и телефон — заголовок крупнее и выше, подзаголовок и кнопка на первом экране ===== */
+@media (max-width:900px){
+  /* бургер: верх первой полоски на уровне верха печати */
+  .burger{margin-top:var(--bt,0px);justify-content:flex-start;padding-top:0;height:40px}
+  html.menu-open .burger{top:calc(16px + var(--bt,0px));right:22px}
+}
+/* планшеты (вертикальный и горизонтальный) */
+@media (max-width:1180px) and (min-width:601px){
+  h1{min-height:calc(100svh - var(--below));padding-bottom:0}
+  .side p{order:2;margin:24px 0 0;min-height:0;max-width:none;font-size:clamp(18px,2.2vw,21px);line-height:1.55}
+  .side p br{display:inline}
+  .ctas{display:contents}
+  .ctas .btn-main{order:3;align-self:flex-start;margin-top:32px}
+  .svc-quick{order:4;height:auto;margin-top:30px}
+  .svc-quick ul{padding-bottom:0}
+  .svc{order:5;margin-top:clamp(96px,14svh,150px)}
+  .ctas .btn-line{order:6;align-self:flex-start;margin-top:clamp(48px,7svh,72px)}
+}
+/* горизонтальный планшет */
+@media (max-width:1180px) and (min-width:901px){
+  .hero{--below:322px}
+  h1{font-size:clamp(40px,5.5vw,64px);line-height:1.08;max-width:560px}
+  h1 span{white-space:normal}
+  h1 .l2{padding-left:0}
+}
+/* вертикальный планшет */
+@media (max-width:900px) and (min-width:601px){
+  .hero{--below:262px}
+  .side p{margin-top:20px}
+  .ctas .btn-main{margin-top:26px}
+  .svc-quick{margin-top:24px;margin-bottom:40px}
+  .top{padding:28px 40px}
+  .logo-seal{height:136px}
+  html.menu-open .burger{top:calc(28px + var(--bt,0px));right:40px}
+  .mnav-in{padding:190px 40px 48px}
+  .mnav-list a{font-size:40px}
+  h1{font-size:clamp(40px,6.4vw,56px);line-height:1.08}
+}
+/* телефон */
+@media (max-width:600px){
+  h1{font-size:clamp(30px,9.6vw,40px);line-height:1.1;min-height:calc(100svh - 196px);padding-bottom:0}
+  .side p{margin:22px 0 0;min-height:0;font-size:clamp(14px,4.1vw,17px);line-height:1.6}
+  .side p br{display:inline}
+  .svc-quick{height:auto;padding-top:30px;margin-bottom:56px}
+  .svc-quick ul{padding-bottom:0}
 }
 </style>
 <style>
@@ -429,7 +478,7 @@ h1 .ln > b{display:block;font-weight:inherit;transform:translate3d(0,112%,0) rot
 /* планшеты и телефон: фото только на первом экране, Илья не под текстом */
 @media (max-width:1180px){
   .hero .hero-media,.hero .hero-dim{bottom:auto;height:100svh}
-  .hero .hero-media > img{top:-10%;height:110%;object-position:30% 30%}
+  .hero .hero-media > img{top:0;height:100%;object-position:30% 30%}
 }
 /* вертикальный планшет и телефон: кадр шире экрана, Илья по центру, вокруг толпа, низ уходит в тёмный */
 @media (max-width:900px){
@@ -444,6 +493,20 @@ html.hero-tall .hero .hero-media > img{top:0;left:0;right:0;bottom:0;width:100%;
   -webkit-mask-image:none;mask-image:none;transform:scale(1);transform-origin:51% 34.5%;filter:brightness(.7)}
 html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.16);filter:brightness(1);
   transition:transform 6s cubic-bezier(.33,0,.15,1) .2s,filter 2.4s cubic-bezier(.3,.6,.2,1)}
+/* горизонтальный планшет: Илья справа, текст слева */
+@media (max-width:1180px) and (min-width:901px){
+  .hero .hero-media > img{object-position:0% 30%}
+}
+/* телефон: Илья чуть выше, больше воздуха над заголовком */
+@media (max-width:600px){
+  html.hero-tall .hero .hero-media > img{transform-origin:51% 45%}
+  html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.12)}
+}
+/* вертикальный планшет: Илья ниже и мельче */
+@media (min-width:601px){
+  html.hero-tall .hero .hero-media > img{object-position:51% 18%;transform-origin:51% 40%}
+  html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.05)}
+}
 @media (prefers-reduced-motion: reduce){
   .hero .hero-media > img,.hero h1 .ln > b,.hero .side p,.hero .ctas .btn,.hero .top{transform:none!important;filter:none!important;opacity:1!important;transition:opacity .4s!important}
 }
@@ -627,6 +690,20 @@ window.__pre = (ready) => {
   btn.addEventListener('click', () => set(!root.classList.contains('menu-open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); } });
+})();
+</script>
+
+<script>
+(() => {
+  const seal = document.querySelector('.logo-seal'), btn = document.querySelector('.burger'); if (!seal || !btn) return;
+  const fit = () => {
+    if (getComputedStyle(btn).display === 'none') return;
+    btn.style.setProperty('--bt', '0px');
+    const d = seal.getBoundingClientRect().top - btn.querySelector('i').getBoundingClientRect().top;
+    document.documentElement.style.setProperty('--bt', Math.round(d) + 'px');
+    btn.style.removeProperty('--bt');
+  };
+  addEventListener('resize', fit); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit); fit();
 })();
 </script>
 
