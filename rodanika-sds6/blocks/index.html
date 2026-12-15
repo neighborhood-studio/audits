@@ -1179,7 +1179,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   window.rodSceneInfo=()=>{ const k=K(), r=love.getBoundingClientRect(); F=full();
     EX=Math.round(VH()*(PH?2.2:3)); M0=50*k/EX; PV=PV0-100/EX;   /* ролик в средней карточке доигрывает на 100 px прокрутки раньше */ return {vy:r.top+scrollY+F.y*k, pt:Math.round((VH()-F.h*k)/2), extra:EX}; };   // ролик по центру окна
   addEventListener('resize',()=>{ F=full(); apply(shown); });
-  apply(shown); if(!embedded){ load(); } else { const go=()=>setTimeout(load,400); document.readyState==='complete'?go():addEventListener('load',go,{once:true}); }
+  apply(shown); if(!embedded){ load(); } else setTimeout(load,300);   // кадры падения — сразу, не ждём картинок каталога и прокрутки
 })();
 addEventListener('message',e=>{ const d=e.data; if(d&&d.rodScroll!=null){ frTop=d.rodScroll; vh=d.vh||vh; kick(); } });
 addEventListener('resize',kick);
