@@ -691,7 +691,7 @@ const pick=b=>{const l=b.dataset.l;hero.dataset.line=l;bs.forEach(x=>x.setAttrib
 bs.forEach(b=>b.addEventListener('click',()=>pick(b)));
 const cur=()=>bs.find(b=>b.getAttribute('aria-pressed')==='true');
 run.style.transition='none';place(cur());requestAnimationFrame(()=>run.style.transition='');
-document.fonts&&document.fonts.ready.then(()=>place(cur()));})();
+document.fonts&&document.fonts.ready.then(()=>place(cur())); setTimeout(()=>place(cur()),1000);})();
 /* тексты — со страниц каталога rodanika.ru; bg — номер фона, c — цвет краёв фона, t — цвет света сверху */
 const LINES={
  kvas:{name:'Квас',vol:'1 л',h:640,bb:5,fx:-15,fy:-15,a0:8.3,a1:-12,bx:-112,by:-58,bs:.8,es:.92,items:[
@@ -975,7 +975,7 @@ if(PH){ document.documentElement.classList.add('lph'); document.documentElement.
   const lay=()=>{ const y=64+st.offsetHeight+90, c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
     c1.style.top=y+'px'; ck.style.top=(y+593.03+28)+'px'; c3.style.top=(y+593.03+28+593.03*r+28)+'px';
     love.style.setProperty('--lh',(y+593.03*2+593.03*r+56+90)+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
-  lay(); document.fonts&&document.fonts.ready.then(lay); addEventListener('load',lay); }
+  lay(); document.fonts&&document.fonts.ready.then(lay); setTimeout(lay,1000); addEventListener('load',lay); }
 // слова фразы — по одному, чтобы появлялись лесенкой
 // слова -> буквы в масках: --li строка, --ri случайный порядок внутри слова; картинки — по очереди после букв
 let li=0, pi=0; st.setAttribute('aria-label',st.textContent.replace(/\s+/g,' ').trim());
