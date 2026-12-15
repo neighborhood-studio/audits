@@ -247,7 +247,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797365327" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797365405" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -321,7 +321,7 @@
   }
   let DT=1/60;
   function applyScroll(p){
-    if(MOB){ title.style.setProperty('--ty',ty0+'px'); ZK=1; place(A0+riseY,S0); return; }
+    if(MOB){ title.style.setProperty('--ty',ty0+'px'); haze.style.opacity='0'; ZK=1; place(A0+riseY,S0); return; }
     const e=ease(clamp(p/0.7,0,1));
     sy+=(scrollY-sy)*(1-Math.exp(-DT/0.04)); if(Math.abs(scrollY-sy)<0.3) sy=scrollY;
     title.style.setProperty('--ty',(ty0-sy*0.45)+'px');
@@ -399,13 +399,13 @@
   /* телефон: бейджи и кнопка — одной группой под напитками; полоса «За что любят» — широкая змейка */
   let mobEl=null, mobBand=false, mobDirty=true;
   function mobLayout(){
-    mobDirty=true; ZK=1; place(A0,S0); title.style.setProperty('--ty',ty0+'px');
+    mobDirty=true; ZK=1; haze.style.opacity='0'; place(A0,S0); title.style.setProperty('--ty',ty0+'px');
     if(!mobEl){ mobEl=document.createElement('div'); mobEl.className='mob'; const row=document.createElement('div'); row.className='row';
       [1,0,2].forEach(i=>{ const b=badges[i]; b.style.opacity='1'; b.style.transform='none'; row.appendChild(b); });
       mobEl.append(row, ui.querySelector('.cta')); stickEl.appendChild(mobEl); }
     const st=stickEl.getBoundingClientRect().top, bot=Math.max(...[...document.querySelectorAll('#stage .lbl')].map(l=>l.getBoundingClientRect().bottom))-st;
     const top=Math.round(bot+44); mobEl.style.top=top+'px';
-    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+150*k+22);
+    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+205*k);   // лента слева выше всего — кнопка остаётся над ней
     hero.style.setProperty('--fh',FH+'px'); hero.style.setProperty('--H',FH+'px');
     { const f=$('fadeout'); f.style.top=Math.round(bot-40)+'px'; f.style.height=Math.max(0,FH-bot+40)+'px'; }
     heroH=hero.offsetHeight;
