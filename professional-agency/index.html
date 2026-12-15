@@ -1178,9 +1178,8 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
     };
     place(); addEventListener('resize', place); img.complete || img.addEventListener('load', place);
     let raf = 0, done = false;
-    const follow = () => { // на десктопе ролик повторяет въезд фото: масштаб и яркость
-      const cs = getComputedStyle(img);
-      wrap.style.transform = cs.transform; wrap.style.transformOrigin = cs.transformOrigin; wrap.style.filter = cs.filter;
+    const follow = () => { // камера в ролике сама опускается к Илье, поэтому с фото берём только яркость
+      wrap.style.filter = getComputedStyle(img).filter;
       if (!done) raf = requestAnimationFrame(follow);
     };
     const drop = () => { done = true; cancelAnimationFrame(raf); wrap.remove(); R.classList.remove('film-tall'); };
