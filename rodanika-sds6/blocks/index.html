@@ -98,6 +98,7 @@
   .facts span{display:block;font-weight:700;font-size:11.5px;line-height:1.1;color:rgba(255,247,238,.92);margin-top:3px;max-width:104px}
   .facts .sug b,#mcat .mfacts .sug b{display:flex;align-items:center;height:22px;color:#FFE2BF}   /* значок — на строке значений, подпись — на строке подписей */
   .facts .sug span,#mcat .mfacts .sug span{white-space:nowrap}
+  .facts .sug,#mcat .mfacts .sug{margin-left:5px}
   #mcat .mfacts .sug b{height:1.2em}
   .nosug{width:20px;height:20px;flex:none}
   .cta{height:43px;display:grid;place-items:center;border-radius:14.6px;background:var(--bg);
@@ -312,7 +313,7 @@
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
   /* телефон: заголовок мельче и по левому краю, без рассыпания; бейдж кваса выше на треть вниз */
-  html.lphn #love .st{top:92px;font-size:40px;line-height:1.12;letter-spacing:-.035em;text-align:left}
+  html.lphn #love .st{top:67px;font-size:40px;line-height:1.12;letter-spacing:-.035em;text-align:left}
   html.lphn #love .st br{display:inline}
   html.lphn #love .st .pill.big{font-size:1.3em;margin:.5em 0 .1em;vertical-align:0}   /* крупная пилюля над первой строкой */   /* сверху место под ленту, заехавшую на блок */
   html.lphn .crd .bd-pad.kv{scale:1.02 1.2}
@@ -328,7 +329,7 @@
   html.lphn #fit{display:none!important}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:168px 0 40px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
-  #mcat .mbg{position:absolute;left:-8%;right:-8%;top:38%;height:34%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
+  #mcat .mbg{position:absolute;left:-8%;right:-8%;top:33%;height:34%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
@@ -343,8 +344,8 @@
   #mcat .mtabs button{position:relative;z-index:1}
   #mcat .mtabs button[aria-pressed="true"]{color:var(--md,#3a0a12)}
   #mcat .mst{position:relative;flex:1;min-height:0;margin-top:6px}
-  #mcat .mst img.can{top:14%;height:74%}   /* банка ниже ростом, чем бутылки кваса и лимонада */
-  #mcat .mst img{position:absolute;left:50%;top:10%;height:90%;transform-origin:50% 70%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
+  #mcat .mst img.can{top:9%;height:76%}   /* банка ниже ростом, чем бутылки кваса и лимонада */
+  #mcat .mst img{position:absolute;left:50%;top:3%;height:88%;transform-origin:50% 70%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
   #mcat .minfo{position:relative;margin:4px 20px 0;min-height:88px;text-shadow:0 1px 10px rgb(var(--mt,60 20 10)/.5)}
   #mcat h3{font-weight:700;font-size:23px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
   #mcat .minfo p{margin-top:5px;font-weight:600;font-size:13.5px;text-wrap:balance;line-height:1.3;color:rgba(255,243,226,.92)}
@@ -353,12 +354,12 @@
   #mcat .mfacts span{display:block;margin-top:2px;font-weight:600;font-size:11.5px;line-height:1.15;color:rgba(255,247,238,.85)}
   #mcat .mcta{position:relative;display:flex;align-items:center;justify-content:center;height:50px;margin:22px 20px 0;border-radius:16px;background:var(--mp,#FFE2B8);color:var(--md,#3a0a12);font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s ease}
   #mcat .mcta:active{transform:scale(.97)}
-  #mcat .mpick{position:relative;display:flex;gap:8px;margin-top:26px;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 20px}
+  #mcat .mpick{position:relative;display:flex;gap:8px;margin-top:22px;padding:4px 20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 20px}
   #mcat .mpick::-webkit-scrollbar{display:none}
   #mcat .mpick button{flex:none;transition:background-color .25s,box-shadow .25s;width:42px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .2s,box-shadow .2s}
   #mcat .mpick button[aria-pressed="true"]{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,243,226,.85)}
   #mcat .mpick img{max-height:38px;max-width:30px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-  #mcat .mpick .lb img{width:44px;height:52px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #mcat .mpick .lb img{width:36px;height:44px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 </style>
 <style id="embed">#hero{display:none!important}#loveH{display:none!important}.note{display:none!important}html,body{overflow:hidden!important}</style>
 <script>(()=>{const send=()=>{if(!document.body)return;const h=Math.floor(Math.max(0,...[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect().bottom+scrollY)));parent.postMessage({rodH:h},'*')};addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);setInterval(send,1500)})()</script>
@@ -1316,17 +1317,9 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     // смена вкуса плавнее: новая бутылка выплывает сбоку, старая уходит с затуханием; при смене линейки — поднимается снизу, как на компьютере
     if(it.img.startsWith('m-')) im.classList.add('can');
     if(!red){ if(fromLine) im.animate([{opacity:0,translate:'0 70px',scale:'.94'},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:180,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
-      else if(!it.img.startsWith('m-')){ im.animate([{opacity:0,translate:`${dir*70}px 18px`,rotate:`${dir*5}deg`,scale:'.94'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],{duration:640,easing:'cubic-bezier(.2,.9,.25,1)'});
+      else { im.animate([{opacity:0,translate:`${dir*70}px 18px`,rotate:`${dir*5}deg`,scale:'.94'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],{duration:640,easing:'cubic-bezier(.2,.9,.25,1)'});
         old.forEach(o=>o.animate([{opacity:1},{opacity:0,translate:`${-dir*70}px 12px`,rotate:`${-dir*5}deg`,scale:'.94'}],{duration:420,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished.then(()=>o.remove())); }
-      else { const E='cubic-bezier(.5,0,.25,1)', s=-dir;   // рокировка: новая выезжает из-за текущей вбок, на середине ложится сверху и встаёт в центр; текущая уходит под неё
-        im.animate([{translate:`${s*28}px 14px`,rotate:`${s*4}deg`,scale:'.86',filter:'blur(1px) brightness(.85)',zIndex:1,opacity:.9},
-          {translate:`${s*120}px 22px`,rotate:`${s*7}deg`,scale:'.92',filter:'blur(1px) brightness(.9)',zIndex:1,opacity:1,offset:.45},
-          {translate:`${s*120}px 22px`,rotate:`${s*7}deg`,scale:'.92',filter:'blur(1px) brightness(.9)',zIndex:3,opacity:1,offset:.46},
-          {translate:'0 0',rotate:'0deg',scale:'1',filter:'none',zIndex:3,opacity:1}],{duration:1000,easing:E});
-        old.forEach(o=>o.animate([{translate:'0 0',rotate:'0deg',scale:'1',zIndex:2,opacity:1},
-          {translate:`${-s*50}px 12px`,rotate:`${-s*3}deg`,scale:'.95',zIndex:2,opacity:1,offset:.45},
-          {translate:`${-s*50}px 12px`,rotate:`${-s*3}deg`,scale:'.95',zIndex:0,opacity:1,offset:.46},
-          {translate:`${-s*24}px 16px`,rotate:`${-s*4}deg`,scale:'.86',filter:'blur(1px) brightness(.85)',zIndex:0,opacity:0}],{duration:1000,easing:E,fill:'forwards'}).finished.then(()=>o.remove())); }
+
       const inf=sec.querySelector('.minfo'); inf.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:420,delay:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}); }
     else old.forEach(o=>o.remove());
     h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); balance(dp);
