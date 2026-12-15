@@ -1045,7 +1045,7 @@ if(PH){ document.documentElement.classList.add('lph'); document.documentElement.
   if(PHN){ love.querySelector('.crd.cl').style.height=H1+'px'; ck.style.height=H2+'px'; love.querySelector('.crd.cf').style.height=H3+'px'; }
   const lay=()=>{ const y=T0+st.offsetHeight+(PHN?56:90), c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
     c1.style.top=y+'px'; ck.style.top=(y+H1+G)+'px'; c3.style.top=(y+H1+G+H2+G)+'px';
-    love.style.setProperty('--lh',(y+H1+H2+H3+G*2+(PHN?150:90))+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
+    love.style.setProperty('--lh',(y+H1+H2+H3+G*2+(PHN?130:90))+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
   lay(); document.fonts&&document.fonts.ready.then(lay); setTimeout(lay,1000); addEventListener('load',lay); }
 // слова фразы — по одному, чтобы появлялись лесенкой
 // слова -> буквы в масках: --li строка, --ri случайный порядок внутри слова; картинки — по очереди после букв
@@ -1371,6 +1371,10 @@ if(embedded) parent.postMessage({rodWant:1},'*');
  let goal=0, cur=0, raf=0, started=false;
  const loop=()=>{ cur+=(goal-cur)*.08; draw(cur); raf=Math.abs(goal-cur)>.3?requestAnimationFrame(loop):0; };
  window.rodWave=y=>{ goal=y; if(!started){ started=true; cur=y; draw(y); } if(!raf) raf=requestAnimationFrame(loop); };
+ // телефон: прокрутка сюда не приходит — волна катится сама, крупнее и длиннее, и только пока шов на экране
+ if(innerWidth<720){ A[0]=22; A[1]=26; K[0]*=.55; K[1]*=.45; let on=false, t0=performance.now();
+   const run=now=>{ if(!on) return; draw((now-t0)*.25); requestAnimationFrame(run); };
+   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){ on=true; requestAnimationFrame(run); } on=v; },{rootMargin:'120px 0px'}).observe(document.getElementById('seam')); }
 })();
 </script>
 </body>
