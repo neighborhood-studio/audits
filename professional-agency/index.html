@@ -704,6 +704,15 @@ html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.16);filter:brig
   html.hero-tall .hero .hero-media > img{object-position:51% 40%;transform-origin:51% 40%}
   html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.26)}
 }
+
+/* ---------- ролик первого экрана ---------- */
+.hero-film{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+.hero-film video{position:absolute;display:block;max-width:none}
+.hero-film.on{opacity:1}
+.hero-film.out{opacity:0;transition:opacity .9s cubic-bezier(.3,.6,.2,1)}
+html.hero-tall .hero-film{transition:opacity 1.2s cubic-bezier(.3,.6,.2,1)}
+html.hero-tall .hero-film video{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%)}
+html.film-tall .hero .hero-media > img{opacity:0;transition:opacity 1s}
 @media (prefers-reduced-motion: reduce){
   .hero .hero-media > img,.hero h1 .ln > b,.hero .side p,.hero .ctas .btn,.hero .top{transform:none!important;filter:none!important;opacity:1!important;transition:opacity .4s!important}
 }
@@ -1097,6 +1106,59 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   const inner = hero.querySelector('.hero-in');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+
+
+  // ролик: Илья входит в толпу и поднимает взгляд. Десктоп: точно поверх фото и перетекает в него.
+  // Телефон и вертикальный планшет: кадр по Илье, останавливается на последнем кадре.
+  (() => {
+    const c = navigator.connection;
+    if (reduce || (c && (c.saveData || /(^|-)2g/.test(c.effectiveType || '')))) return;
+    const R = document.documentElement, tall = R.classList.contains('hero-tall');
+    const FACE = [755, 172], RECT = { x: 0, y: 30, w: 2880, h: 1620 }; // где кадр ролика лежит на фото hero-3
+    const wrap = document.createElement('div'); wrap.className = 'hero-film';
+    const v = document.createElement('video');
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.src = 'img/hero-film.mp4';
+    wrap.appendChild(v); media.appendChild(wrap);
+    const place = () => {
+      const W = media.clientWidth, H = media.clientHeight; let x, y, w, h;
+      if (tall) {
+        const s = W / (W <= 600 ? 600 : 760); w = 1280 * s; h = 720 * s;
+        x = W / 2 - FACE[0] * s; y = Math.max(0, H * .3 - FACE[1] * s);
+      } else {
+        const nw = img.naturalWidth || 2880, nh = img.naturalHeight || 1680, sc = Math.max(W / nw, H / nh);
+        const op = getComputedStyle(img).objectPosition.split(' ').map(t => parseFloat(t) / 100);
+        const ox = (W - nw * sc) * op[0], oy = (H - nh * sc) * op[1];
+        x = ox + RECT.x * sc; y = oy + RECT.y * sc; w = RECT.w * sc; h = RECT.h * sc;
+      }
+      Object.assign(v.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    };
+    place(); addEventListener('resize', place); img.complete || img.addEventListener('load', place);
+    let raf = 0, done = false;
+    const follow = () => { // на десктопе ролик повторяет въезд фото: масштаб и яркость
+      const cs = getComputedStyle(img);
+      wrap.style.transform = cs.transform; wrap.style.transformOrigin = cs.transformOrigin; wrap.style.filter = cs.filter;
+      if (!done) raf = requestAnimationFrame(follow);
+    };
+    const drop = () => { done = true; cancelAnimationFrame(raf); wrap.remove(); R.classList.remove('film-tall'); };
+    const start = () => {
+      if (v.readyState < 2) { drop(); return; } // не успел загрузиться — остаётся фото
+      if (!tall) follow();
+      v.play().then(() => {
+        wrap.classList.add('on'); if (tall) R.classList.add('film-tall');
+      }).catch(drop);
+    };
+    if (!tall) v.addEventListener('timeupdate', () => {
+      if (v.duration && v.currentTime > v.duration - .95 && !wrap.classList.contains('out')) {
+        wrap.classList.add('out'); setTimeout(drop, 1000);
+      }
+    });
+    v.addEventListener('error', drop);
+    const go = () => setTimeout(start, 60);
+    if (hero.classList.contains('is-live')) go();
+    else new MutationObserver((m, o) => { if (hero.classList.contains('is-live')) { o.disconnect(); go(); } }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   // ?skip — без прелоадера, сразу въезд (для проверки)
   if (new URLSearchParams(location.search).has('skip')) {
