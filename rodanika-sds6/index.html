@@ -129,7 +129,7 @@
   .after{min-height:60vh;background:#5a1426;color:#f5e8cf;display:grid;place-items:center;font:600 18px/1.4 'Noto Sans',sans-serif;text-align:center;padding:40px}
 
   .mob,#sext{display:none}
-  #sext{position:absolute;left:0;top:0;width:1472px;height:1320px;transform-origin:0 0;background:url(img/scene.jpg) 0 0/100% 100% no-repeat;filter:brightness(.8)}
+  #sext{position:absolute;left:0;top:0;width:1472px;height:1320px;transform-origin:0 0;background:url(img/scene.jpg) 0 0/100% 100% no-repeat}
   @media (max-width:719px){
     /* телефон: шапка — логотип по центру, справа бургер без подложки, соцсети и контакты убраны */
     .top{grid-template-columns:44px 1fr 44px;align-items:center;padding:12px 14px}
@@ -161,10 +161,11 @@
     .mob .bd small{font-size:13px;line-height:1.2}
     .mob .bd{transform:rotate(calc(var(--r,0deg)*.35))}
     .band svg{bottom:calc(-150px*var(--bk,1))}   /* лента уходит наискосок вниз — на второй блок */
-    .mob .cta{height:58px;padding:0 34px;font-size:18px}
+    .mob .cta{width:min(300px,80vw);justify-content:center;height:58px;padding:0;margin-top:10px;font-size:18px}
     .band svg{overflow:hidden}
     .bandTxt{font-size:29px;letter-spacing:0}
     .blocks{margin-top:0}
+    #blocksFrame{position:relative;top:0!important}
   }
 </style>
 </head>
@@ -255,7 +256,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797370387" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797371122" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -354,7 +355,7 @@
   function layout(){vw=innerWidth; vh=innerHeight; GH=vh; const desk=vw>=720, port=desk&&vh>vw*1.15;   // планшеты — как компьютер; вертикальный — фото меньше, вокруг воздух
     const tab=desk&&vw<1400&&vh>=vw*0.68, tk=tab?clamp((1400-vw)/400,0,1):0;   // планшет: заголовок крупнее, напитки на старте ближе
     Z0=tab?(port?1.2:1.12):1;
-    const fs=desk?(port?vw*0.086:Math.min(86*vw/1440*(1+0.18*tk),vh*(0.096+0.008*tk))):vw*0.085;
+    const fs=desk?(port?vw*0.086:Math.min(86*vw/1440*(1+0.18*tk),vh*(0.096+0.008*tk))):vw*0.085+1;
     title.style.setProperty('--fs',fs+'px');
     const tH=title.offsetHeight;
     ty0=desk?Math.max(112,vh*0.12+12):Math.max(94,vh*.11+10);
@@ -385,7 +386,7 @@
       ty0=Math.max(ty0, cb+24-inkTop);                                  // заголовок не прилипает к телефону и почте
       const cap=A0+716*S0+(gY(98)-752)*Ss*Z0, need=ty0+inkTop+inkH+28;  // крышка кваса не наезжает на заголовок
       if(cap<need) A0+=need-cap; }
-    if(MOB){ ty0=Math.round(74*vw/390); A0-=Math.round(40*vw/390); }   // телефон: заголовок и кадр выше, между ними место для птиц
+    if(MOB){ ty0=Math.round(84*vw/390); A0-=Math.round(40*vw/390); }   // телефон: заголовок и кадр выше, между ними место для птиц
     // плашки в финальном кадре: слева от лимонада, справа от кваса на уровне жидкости, справа от банки
     { const r=Ss/S, bs=BP/(150*S), h=75*bs, px=x=>720+(gX(x)-736)*r, py=y=>716+(gY(y)-752)*r, g=46/S, hw=badges.map(b=>(b.offsetWidth||190)/2);
       // центр плашки: доставка (шире) справа от кваса у крышки, 15 000 слева от лимонада, 21 день справа от банки — крайние симметрично
@@ -419,10 +420,10 @@
     { let ex=$('sext'); if(!ex){ ex=document.createElement('div'); ex.id='sext'; ex.setAttribute('aria-hidden','true'); stage.after(ex); }
       const sz=Ss, tx=vw/2-736*sz, ty=A0+716*S0-752*sz;
       ex.style.transform=`translate(${tx}px,${ty+(1370+1320)*sz-2}px) scale(${sz},${-sz})`; }
-    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+205*k);   // от кнопки до ленты столько же воздуха, сколько от ленты до блока 2   // лента слева выше всего — кнопка остаётся над ней
+    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+230*k);   // от кнопки до ленты столько же воздуха, сколько от ленты до блока 2   // лента слева выше всего — кнопка остаётся над ней
     document.querySelector('.band').style.setProperty('--bk',k);
     hero.style.setProperty('--fh',FH+'px'); hero.style.setProperty('--H',FH+'px');
-    { const f=$('fadeout'); f.style.top=Math.round(bot-40)+'px'; f.style.height=Math.max(0,FH-bot+40)+'px'; }
+    $('fadeout').style.display='none';   // без тёмной полупрозрачной подложки
     heroH=hero.offsetHeight;
     if(!mobBand){ mobBand=true;
       // змейка: слева над фото, наискосок вниз — дальше идёт уже по второму блоку
@@ -446,7 +447,7 @@
     }
   }
   function buildGrass(){
-    blades=[]; const W=vw, H=vh;
+    blades=[]; const W=vw, H=MOB?vh*0.7:vh;   // телефон: трава ниже
     const add=(o)=>blades.push(Object.assign({ph:rnd(0,6.28),sp:rnd(0.75,1.25),tone:(Math.random()*4)|0,ear:0,layer:1,gd:rnd(0,0.42)},o));
     // по краям: тонкие стебли, камыши, метёлки дикой травы, широкие листья
     for(let i=0,n=Math.round(W/2.4);i<n;i++){
@@ -620,8 +621,8 @@
     if(reduce) return;
     if(!iDone&&iT<birdsAt){ if(!flockV.paused) flockV.pause(); fStarted=false; return; }
     if(!fStarted){ fStarted=true; flockV.currentTime=0; flockV.style.visibility='visible'; flockV.play().catch(()=>{}); }
-    if(!fWait&&(flockV.ended||flockV.currentTime>=F_END)){ fWait=true; flockV.pause();
-      setTimeout(()=>{ flockV.currentTime=0; flockV.play().catch(()=>{}); fWait=false; },F_PAUSE); }
+    if(!fWait&&(flockV.ended||flockV.currentTime>=F_END)){ fWait=true; flockV.pause(); flockV.style.visibility='hidden';
+      setTimeout(()=>{ flockV.currentTime=0; flockV.play().then(()=>{ flockV.style.visibility='visible'; }).catch(()=>{}); fWait=false; },F_PAUSE); }
   }
   flockPos();
 
