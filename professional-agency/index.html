@@ -636,6 +636,9 @@ html.pre-on{overflow:hidden}
   .vr-cap{margin-top:0;align-self:end}
 }
 @media (max-width:600px){ .vr{padding-top:105px} }
+@media (max-width:900px){ .vr-row{grid-template-rows:auto auto auto} .vr-num{margin:var(--nt,56px) 0 var(--nb,56px)} .vr-cap{align-self:start} }
+@media (max-width:600px){ .vr-row{--nt:75px;--nb:67px} }
+@media (max-width:900px) and (min-width:601px){ .vr-row{--nt:87px;--nb:69px} }
 @media (max-width:900px){ .vr-row:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(20,35,58,.3);transform-origin:0 50%;transform:scaleX(var(--ln,0))} }
 @media (max-width:900px) and (prefers-reduced-motion: reduce){ .vr-row:last-child::after{transform:none} }
 @media (prefers-reduced-motion: reduce){
