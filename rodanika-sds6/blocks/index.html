@@ -333,7 +333,7 @@
   html.lphn #love .org{display:none}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:168px 0 40px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
-  #mcat .mbg{position:absolute;left:-8%;right:-8%;top:33%;height:34%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
+  #mcat .mbg{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
@@ -348,9 +348,10 @@
   #mcat .mtabs button{position:relative;z-index:1}
   #mcat .mtabs button[aria-pressed="true"]{color:var(--md,#3a0a12)}
   #mcat .mst{position:relative;flex:1;min-height:0;margin-top:6px}
-  #mcat .mst img.can{top:9%;height:76%}   /* банка ниже ростом, чем бутылки кваса и лимонада */
-  #mcat .mst img{position:absolute;left:50%;top:3%;height:88%;transform-origin:50% 70%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
-  #mcat .minfo{position:relative;margin:4px 20px 0;min-height:88px;text-shadow:0 1px 10px rgb(var(--mt,60 20 10)/.5)}
+  #mcat .mst img.can{top:11%;height:78%}
+  #mcat .mst img.tilt{rotate:-3deg}   /* манго-маракуйя на снимке стоит с наклоном — выпрямляем */   /* банка ниже ростом, чем бутылки кваса и лимонада */
+  #mcat .mst img{position:absolute;left:50%;top:5%;height:90%;transform-origin:50% 70%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
+  #mcat .minfo{position:relative;margin:4px 20px 0;min-height:132px;text-shadow:0 1px 10px rgb(var(--mt,60 20 10)/.5)}
   #mcat h3{font-weight:700;font-size:23px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
   #mcat .minfo p{margin-top:5px;font-weight:600;font-size:13.5px;text-wrap:balance;line-height:1.3;color:rgba(255,243,226,.92)}
   #mcat .mfacts{display:flex;gap:22px;margin-top:20px;align-items:flex-start}
@@ -1289,6 +1290,14 @@ if(embedded) parent.postMessage({rodWant:1},'*');
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.max(910,PV+150))+'px');   // каталог длиннее экрана: фон заливает весь экран целиком
   let ln=null, ix=-1;
+  // брызги вокруг бутылки: точка бутылки на фоне и масштаб как на компьютере (сцена 1440×799, фон 1600×900 «cover», затем scale(es))
+  // ADJ — поправка отдельных фонов, где композиция брызг смещена относительно бутылки: [сдвиг по x, по y в долях бутылки, масштаб]
+  const ADJ={};
+  function fitBg(it){ const L=LINES[ln], im=stg.querySelector('img:last-child'); if(!im) return;
+    const isCan=it.img.startsWith('m-'), hp=isCan?.78:.9, tp=isCan?.11:.05, h=stg.offsetHeight*hp, cy=stg.offsetTop+stg.offsetHeight*tp+h/2, cx=stg.offsetLeft+stg.offsetWidth/2;
+    const a=ADJ[it.bg]||[0,0,1], H=h/(L.h/(810*L.es))*a[2], W=H*16/9, u=(720+34/L.es)/1440, v=445.5/810;
+    Object.assign(bgw.style,{width:W+'px',height:H+'px',left:(cx-u*W+a[0]*h)+'px',top:(cy-v*H+a[1]*h)+'px'}); }
+  const refit=()=>{ if(ln&&ix>=0) fitBg(LINES[ln].items[ix]); }; addEventListener('resize',refit); addEventListener('load',refit); setTimeout(refit,800);
   // ровные строки: самая узкая ширина, при которой число строк не растёт
   function balance(el){ el.style.maxWidth=''; const H=el.offsetHeight, W=el.offsetWidth; let lo=W*.4, hi=W;
     if(H<=parseFloat(getComputedStyle(el).lineHeight)*1.5) return;
@@ -1317,12 +1326,12 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     sec.style.setProperty('--mbg',`rgb(${e})`); sec.style.setProperty('--mt',deep.join(' ')); sec.style.setProperty('--md',`rgb(${deep})`); sec.style.setProperty('--mp',`rgb(${mix(t,[255,255,255],.55)})`);
     try{ paint(it.bg); }catch(_){}   // шов и фон страницы — в цвет вкуса
     const bi=new Image(); bi.alt=''; bi.src=bgSrc(it.bg); bgw.appendChild(bi);
-    { const T={9:'translate(7%,-6%) scale(1.28)',12:'translate(8%,-10%) scale(1.14)',14:'translate(0,-12%) scale(1.38)'}; if(T[it.bg]) bi.style.transform=T[it.bg]; }   // телефон: брызги под бутылкой без пустых мест
     const onB=()=>{ requestAnimationFrame(()=>bi.classList.add('on')); setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },500); };
     bi.complete?onB():bi.onload=onB;
     const old=fromLine?[]:[...stg.children], im=new Image(); im.src=`img/${it.img}.webp`; im.alt=`${L.name} «${it.n}»`; stg.appendChild(im);
     // смена вкуса плавнее: новая бутылка выплывает сбоку, старая уходит с затуханием; при смене линейки — поднимается снизу, как на компьютере
-    if(it.img.startsWith('m-')) im.classList.add('can');
+    if(it.img.startsWith('m-')) im.classList.add('can'); if(it.img==='l-mango') im.classList.add('tilt');
+    fitBg(it);
     if(!red){ if(fromLine) im.animate([{opacity:0,translate:'0 70px',scale:'.94'},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:180,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
       else { im.animate([{opacity:0,translate:`${dir*70}px 18px`,rotate:`${dir*5}deg`,scale:'.94'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],{duration:640,easing:'cubic-bezier(.2,.9,.25,1)'});
         old.forEach(o=>o.animate([{opacity:1},{opacity:0,translate:`${-dir*70}px 12px`,rotate:`${-dir*5}deg`,scale:'.94'}],{duration:420,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished.then(()=>o.remove())); }
