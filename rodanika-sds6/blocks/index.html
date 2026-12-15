@@ -74,7 +74,7 @@
   .tip.on{opacity:1;transform:translate(-50%,0)}
 
   /* шапка */
-  h2{position:absolute;left:62px;top:72px;width:540px;font-weight:900;font-size:60px;line-height:65px;letter-spacing:-.015em;text-transform:uppercase;color:#FFF3E2}
+  h2{position:absolute;left:62px;top:72px;width:540px;font-weight:700;font-size:60px;line-height:65px;letter-spacing:-.03em;text-transform:uppercase;color:#FFF3E2}
   .tabs{position:absolute;left:57px;top:261px;width:374px;height:50px;padding:4px;border-radius:25px;display:flex;background:rgb(var(--tint,60 20 10) / .38);transition:background-color .9s;
         backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
   .tabs .run{position:absolute;top:4px;left:4px;height:42px;border-radius:21px;background:var(--pill,#FFE2B8);
@@ -308,16 +308,19 @@
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
   /* телефон: заголовок мельче и по левому краю, без рассыпания; бейдж кваса выше на треть вниз */
-  html.lphn #love .st{font-size:38px;line-height:1.12;letter-spacing:-.02em;text-align:left}
-  html.lphn .crd .bd-pad.kv{scale:.902 1.56;translate:0 26px}
+  html.lphn #love .st{top:150px;font-size:38px;line-height:1.12;letter-spacing:-.02em;text-align:left}   /* сверху место под ленту, заехавшую на блок */
+  html.lphn .crd .bd-pad.kv{scale:1.02 1.2}
+  html.lphn .crd .body .tq{top:auto;bottom:56px}
+  html.lphn .crd .body.bk .bm{transform:translateY(40px) scale(1.04)}
   /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
   #mcat{display:none}
   html.lphn #fit{display:none!important}
-  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:64px 0 22px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .5s ease}
+  html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
+  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:100px 0 20px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .5s ease}
   #mcat .mbg{position:absolute;left:-30%;right:-30%;top:22%;height:58%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
   #mcat .mbg img.on{opacity:1}
-  #mcat h2{position:relative;left:auto;top:auto;width:auto;margin:0 20px;font-weight:900;font-size:32px;line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+  #mcat h2{position:relative;left:auto;top:auto;width:auto;margin:0 20px;text-align:center;font-weight:700;font-size:30px;line-height:1.04;letter-spacing:-.03em;text-transform:uppercase}
   #mcat .mtabs{position:relative;display:flex;margin:16px 20px 0;padding:4px;border-radius:24px;background:rgb(var(--mt,60 20 10)/.42)}
   #mcat .mtabs button{flex:1;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;color:#F6EEE6;transition:background-color .25s,color .25s}
   #mcat .mtabs button small{font-size:12px;opacity:.7}
@@ -326,13 +329,18 @@
   #mcat .mst img{position:absolute;left:50%;top:4%;height:92%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
   #mcat .minfo{position:relative;margin:4px 20px 0;min-height:88px}
   #mcat h3{font-weight:900;font-size:26px;line-height:1.05;letter-spacing:-.01em}
-  #mcat .minfo p{margin-top:8px;font-weight:600;font-size:15px;line-height:1.3;color:rgba(255,243,226,.92)}
-  #mcat .mpick{position:relative;display:flex;gap:8px;margin-top:14px;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 20px}
+  #mcat .minfo p{margin-top:6px;font-weight:600;font-size:15px;line-height:1.3;color:rgba(255,243,226,.92)}
+  #mcat .mfacts{display:flex;gap:18px;margin-top:12px}
+  #mcat .mfacts b{display:block;font-weight:800;font-size:16px;line-height:1.2;color:#FFE2BF;white-space:nowrap}
+  #mcat .mfacts span{display:block;margin-top:2px;font-weight:600;font-size:11.5px;line-height:1.15;color:rgba(255,247,238,.85)}
+  #mcat .mcta{position:relative;display:flex;align-items:center;justify-content:center;height:50px;margin:12px 20px 0;border-radius:16px;background:var(--mp,#FFE2B8);color:var(--md,#3a0a12);font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s ease}
+  #mcat .mcta:active{transform:scale(.97)}
+  #mcat .mpick{position:relative;display:flex;gap:8px;margin-top:12px;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 20px}
   #mcat .mpick::-webkit-scrollbar{display:none}
-  #mcat .mpick button{flex:none;width:64px;height:78px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .2s,box-shadow .2s}
+  #mcat .mpick button{flex:none;width:58px;height:70px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .2s,box-shadow .2s}
   #mcat .mpick button[aria-pressed="true"]{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,243,226,.85)}
-  #mcat .mpick img{max-height:62px;max-width:48px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-  #mcat .mpick .lb img{width:48px;height:56px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #mcat .mpick img{max-height:56px;max-width:44px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  #mcat .mpick .lb img{width:44px;height:52px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 </style>
 <style id="embed">#hero{display:none!important}#loveH{display:none!important}.note{display:none!important}html,body{overflow:hidden!important}</style>
 <script>(()=>{const send=()=>{if(!document.body)return;const h=Math.floor(Math.max(0,...[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect().bottom+scrollY)));parent.postMessage({rodH:h},'*')};addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);setInterval(send,1500)})()</script>
@@ -701,7 +709,7 @@
 
   <div class="list glass" id="list" role="group" aria-label="Вкусы"><span class="run"></span></div>
 </div></div>
-<section id="mcat" aria-labelledby="mcH"><div class="mbg" aria-hidden="true"></div><h2 id="mcH">21&nbsp;вкус в&nbsp;трёх линейках</h2><div class="mtabs" role="group" aria-label="Линейки"></div><div class="mst"></div><div class="minfo" aria-live="polite"><h3></h3><p></p></div><div class="mpick" role="group" aria-label="Вкусы"></div></section>
+<section id="mcat" aria-labelledby="mcH"><div class="mbg" aria-hidden="true"></div><h2 id="mcH">21&nbsp;вкус в&nbsp;трёх линейках</h2><div class="mtabs" role="group" aria-label="Линейки"></div><div class="mst"></div><div class="minfo" aria-live="polite"><h3></h3><p></p><div class="mfacts"></div></div><div class="mpick" role="group" aria-label="Вкусы"></div><a class="mcta" href="#">Смотреть вкус</a></section>
 <div class="note">Концепт: выбирайте линейку и вкус, листать можно стрелками ← → или кликом по банке сзади</div>
 
 <script>
@@ -1001,9 +1009,11 @@ if(PH){ document.documentElement.classList.add('lph'); document.documentElement.
   const ck=love.querySelector('.crd.ck'), r=422/500; ck.style.width='422px'; ck.style.height=(593.03*r).toFixed(2)+'px'; ck.style.setProperty('--s',(.804598*r).toFixed(6)); ck.dataset.ps=r;
   love.querySelectorAll('.crd').forEach(el=>el.style.left=CX+'px');
   // столбик: заголовок → «100% натуральные» (в неё садится ролик) → квас → семья
-  const lay=()=>{ const y=64+st.offsetHeight+90, c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
-    c1.style.top=y+'px'; ck.style.top=(y+593.03+28)+'px'; c3.style.top=(y+593.03+28+593.03*r+28)+'px';
-    love.style.setProperty('--lh',(y+593.03*2+593.03*r+56+90)+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
+  const H1=PHN?700:593.03, H2=PHN?680:593.03*r, H3=PHN?700:593.03, G=PHN?32:28, T0=PHN?parseFloat(getComputedStyle(st).top):64;   // телефон: карточки длиннее — бейджу и тексту есть место
+  if(PHN){ love.querySelector('.crd.cl').style.height=H1+'px'; ck.style.height=H2+'px'; love.querySelector('.crd.cf').style.height=H3+'px'; }
+  const lay=()=>{ const y=T0+st.offsetHeight+(PHN?56:90), c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
+    c1.style.top=y+'px'; ck.style.top=(y+H1+G)+'px'; c3.style.top=(y+H1+G+H2+G)+'px';
+    love.style.setProperty('--lh',(y+H1+H2+H3+G*2+(PHN?150:90))+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
   lay(); document.fonts&&document.fonts.ready.then(lay); setTimeout(lay,1000); addEventListener('load',lay); }
 // слова фразы — по одному, чтобы появлялись лесенкой
 // слова -> буквы в масках: --li строка, --ri случайный порядок внутри слова; картинки — по очереди после букв
@@ -1096,7 +1106,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   if(kv){ pad.classList.add('kv');
     const ln=[...sv.querySelectorAll('path')].filter(e=>!e.closest('defs,clipPath,mask,pattern')&&!pad.contains(e)).filter(e=>{let b;try{b=e.getBBox()}catch(_){return false} return b.y>60&&b.y<80&&b.height>20&&b.height<40&&b.x>240&&b.x+b.width<460});
     if(ln.length){ const bs=ln.map(e=>e.getBBox()); const cx=(Math.min(...bs.map(b=>b.x))+Math.max(...bs.map(b=>b.x+b.width)))/2, by=Math.max(...bs.map(b=>b.y+b.height));
-      ln.forEach(e=>{e.style.transformBox='view-box'; e.style.transformOrigin=`${cx}px ${by}px`; e.style.scale='.84';}); }
+      ln.forEach(e=>{e.style.transformBox='view-box'; e.style.transformOrigin=`${cx}px ${by}px`; e.style.scale=innerWidth<720?'1':'.84';}); }   // телефон: надпись кваса крупнее
     return; }
   const pb=pad.getBBox(), dy=-23;                         // 15 px на экране = 23 единицы рисунка
   const inside=[...sv.querySelectorAll('path,use,text')].filter(e=>!pad.contains(e)&&!e.closest('defs,clipPath,mask,pattern')).filter(e=>{let b;try{b=e.getBBox()}catch(_){return false} return b.width<pb.width&&b.y>=pb.y-6&&b.y+b.height<=pb.y+pb.height+6&&b.x>=pb.x-6&&b.x+b.width<=pb.x+pb.width+6});
@@ -1105,7 +1115,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   const icon=e=>e.closest('.ic-grow')||/ic-(bob|hop|pct)/.test(e.getAttribute('class')||'');
   const txt=inside.filter(e=>!icon(e));
   let k=1, ox=0, oy=0;
-  if(txt.length){ const bs=txt.map(e=>e.getBBox()); const x0=Math.min(...bs.map(b=>b.x)), x1=Math.max(...bs.map(b=>b.x+b.width)), y0=Math.min(...bs.map(b=>b.y)); k=fam?.82:.9; ox=(x0+x1)/2; oy=y0; }
+  if(txt.length){ const bs=txt.map(e=>e.getBBox()); const x0=Math.min(...bs.map(b=>b.x)), x1=Math.max(...bs.map(b=>b.x+b.width)), y0=Math.min(...bs.map(b=>b.y)); k=fam?(innerWidth<720?.96:.82):.9; ox=(x0+x1)/2; oy=y0; }
   inside.forEach(e=>{ if(icon(e)) e.style.transform=`translate(0px,${dy}px)`;
     else { e.style.transformBox='view-box'; e.style.transformOrigin=`${ox}px ${oy}px`; e.style.scale=String(k); e.style.transform=`translate(0px,${dy/k}px)`; } });
   const g=sv.querySelector('.ic-grow'); if(g){ [...g.querySelectorAll('*')].forEach(e=>{ if(e.style.transform) e.style.transform=''; }); g.style.transform=`translate(0px,${dy}px)`; }
@@ -1124,7 +1134,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   const ux0=vb0.x+(x0-fx)/fs, uy0=vb0.y+(y0-fy)/fs, ux1=vb0.x+(x1-fx)/fs, uy1=vb0.y+(y1-fy)/fs;
   sv.querySelectorAll('path,rect,use,image,text,circle,ellipse,polygon,line').forEach(e=>{ if(!keep(e)&&!e.closest('defs,clipPath,mask,pattern')) e.style.visibility='hidden'; });
   const vb=sv.viewBox.baseVal, w=ux1-ux0, h=uy1-uy0; sv.setAttribute('aria-hidden','true'); sv.classList.add('bdg');
-  const P=tile.classList.contains('ck')?[311,90,.63,0]:tile.classList.contains('cl')?[164,138,.52,-8]:[146,136,.52,4];   // масштаб подобран так, чтобы главные строки бейджей были одной высоты   // центр в координатах макета, масштаб бейджа на экране — у всех один
+  const PN=innerWidth<720, P=tile.classList.contains('ck')?(PN?[311,118,.76,0]:[311,90,.63,0]):tile.classList.contains('cl')?[164,138,.52,-8]:(PN?[150,146,.6,4]:[146,136,.52,4]);   // телефон: бейджи кваса и семьи крупнее   // масштаб подобран так, чтобы главные строки бейджей были одной высоты   // центр в координатах макета, масштаб бейджа на экране — у всех один
   const sc=P[2]*(+tile.dataset.ps||1)/(parseFloat(tile.style.getPropertyValue('--s'))||1), body=tile.querySelector('.body'); body.append(sv);
   const L=P[0]-(ux0-vb.x)*sc-w*sc/2, T=P[1]-(uy0-vb.y)*sc-h*sc/2;
   sv.style.width=(vb.width*sc)+'px'; sv.style.height=(vb.height*sc)+'px'; sv.style.left=L+'px'; sv.style.top=T+'px';
@@ -1139,6 +1149,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   if(!thr||!card||!vid) return;
   const A=.64, B=2.06,   /* ролик — только хвост после падения (с 6,9 с исходника): 1,4 МБ вместо 5,6 */ XF=.5, FPS=20, N=199, TE=N/FPS, PV0=1+.83/1.9; let PV=PV0;   // ролик до конца (9,95 с); идёт и после закрепления, пока карточки не уйдут за край окна
   if(reduce){ vid.classList.add('on'); vid.addEventListener('loadeddata',()=>{ vid.currentTime=vid.duration-.05; },{once:true}); return; }
+  if(PHN){ vid.loop=true; return; }   // телефон: без закрепления и покадровой прокрутки — ролик в карточке идёт по кругу
   love.classList.add('scn'); thm.append(vid); vid.preload='auto';
   const v2=vid.cloneNode(); v2.className='lv2'; v2.preload='auto'; thm.append(v2);
   const cvs=document.createElement('canvas'); cvs.width=1280; cvs.height=720; thm.append(cvs); const g=cvs.getContext('2d');
@@ -1242,7 +1253,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
 <script>
 /* каталог на телефоне: те же линейки и вкусы, своя раскладка на один экран */
 (()=>{ if(innerWidth>=720) return;
-  const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p');
+  const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p'), mf=sec.querySelector('.mfacts');
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.min(860,Math.max(640,PV)))+'px');
   let ln=null, ix=-1;
@@ -1266,7 +1277,8 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     if(!red){ im.animate([{opacity:0,translate:`${dir*36}px 14px`,rotate:`${dir*4}deg`},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
       old.forEach(o=>o.animate([{opacity:1},{opacity:0,translate:`${-dir*36}px 10px`,rotate:`${-dir*4}deg`}],{duration:260,easing:'ease-in',fill:'forwards'}).finished.then(()=>o.remove())); }
     else old.forEach(o=>o.remove());
-    h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); }
+    h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d);
+    mf.innerHTML=`<div><b>${L.vol}</b><span>объём</span></div><div><b>${it.a}</b><span>${it.as}</span></div>`+(it.t?`<div><b>${it.t}</b><span>${it.ts}</span></div>`:`<div><b>Пребиотики</b><span>внутри</span></div>`); }
   pickLine('mz');
   // свайп по бутылке — следующий или предыдущий вкус
   let sx=null; stg.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
