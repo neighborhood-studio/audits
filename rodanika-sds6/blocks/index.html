@@ -1319,7 +1319,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     { const b=tbs.find(x=>x.dataset.line===k); const go=()=>{ mrun.style.width=b.offsetWidth+'px'; mrun.style.transform=`translateX(${b.offsetLeft}px)`; }; if(first){ mrun.style.transition='none'; go(); requestAnimationFrame(()=>requestAnimationFrame(()=>mrun.style.transition='')); } else go(); }
     if(!first&&!red){ [...stg.children].forEach(o=>o.animate([{transform:'translateX(-50%)',opacity:1},{transform:`translateX(-50%) translateY(${Math.round(stg.clientHeight*.9)}px)`,opacity:.15}],{duration:520,easing:'cubic-bezier(.55,0,.9,.45)',fill:'forwards'}).finished.then(()=>o.remove())); }
     pk.innerHTML=''; L.items.forEach((it,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',it.n);
-      if(k==='kvas'){ b.className='lb'; b.innerHTML=`<img src="img/${it.img}-lbl.webp" alt="">`; } else b.innerHTML=`<img src="img/${it.img}.webp" alt="">`;
+      if(k==='kvas'||k==='lim'){ b.className='lb'; b.innerHTML=`<img src="img/${it.img}-lbl.webp" alt="">`; } else b.innerHTML=`<img src="img/${it.img}.webp" alt="">`;
       b.addEventListener('click',()=>pick(i)); pk.appendChild(b);
       if(!first&&!red) b.animate([{opacity:0,transform:'translateX(24px)'},{}],{duration:420,delay:80+i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}); });
     pk.scrollLeft=0; ix=-1; pick(0,first?0:dn,!first); }
