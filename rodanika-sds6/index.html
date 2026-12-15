@@ -221,7 +221,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797359179" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797359272" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -586,8 +586,9 @@ void main(){vec2 q=vec2(1.-uv.x,uv.y);float a=0.;float l=0.;float ws=0.;
      длины меряем один раз на невидимой прямой строке, а знаки ставим по самой дуге (getPointAtLength) */
   const arcEl=document.getElementById('arc'), arcLen=arcEl.getTotalLength();
   const measure=()=>{ const str=bandTp.textContent, ns='http://www.w3.org/2000/svg', t=document.createElementNS(ns,'text');
-    t.setAttribute('class','bandTxt'); t.setAttribute('x','0'); t.setAttribute('y','-9999'); t.setAttribute('visibility','hidden'); t.textContent=str; bandSvg.appendChild(t);
-    try{ bandP=t.getSubStringLength(0,str.indexOf('ЗА',3)); sepAt=sepIdx.map(ci=>t.getSubStringLength(0,ci)+t.getSubStringLength(ci,1)/2); }catch(_){ bandP=0; sepAt=null; }
+    t.setAttribute('class','bandTxt'); t.style.letterSpacing='0'; t.setAttribute('x','0'); t.setAttribute('y','-9999'); t.setAttribute('visibility','hidden'); t.textContent=str; bandSvg.appendChild(t);
+    const ls=parseFloat(getComputedStyle(bandText).letterSpacing)||0, L=n=>t.getSubStringLength(0,n)+n*ls;   // разрядку добавляем сами: Safari её в замер не включает
+    try{ const iz=str.indexOf('ЗА',3); bandP=L(iz); sepAt=sepIdx.map(ci=>L(ci)+(t.getSubStringLength(ci,1)+ls)/2); }catch(_){ bandP=0; sepAt=null; }
     t.remove(); bandLast=null; };
   measure(); if(document.fonts) document.fonts.ready.then(measure);
   function band(){
