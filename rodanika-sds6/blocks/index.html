@@ -1311,6 +1311,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     sec.style.setProperty('--mbg',`rgb(${e})`); sec.style.setProperty('--mt',deep.join(' ')); sec.style.setProperty('--md',`rgb(${deep})`); sec.style.setProperty('--mp',`rgb(${mix(t,[255,255,255],.55)})`);
     try{ paint(it.bg); }catch(_){}   // шов и фон страницы — в цвет вкуса
     const bi=new Image(); bi.alt=''; bi.src=bgSrc(it.bg); bgw.appendChild(bi);
+    { const T={9:'translate(7%,-6%) scale(1.28)',12:'translate(8%,-10%) scale(1.14)',14:'translate(0,-12%) scale(1.38)'}; if(T[it.bg]) bi.style.transform=T[it.bg]; }   // телефон: брызги под бутылкой без пустых мест
     const onB=()=>{ requestAnimationFrame(()=>bi.classList.add('on')); setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },500); };
     bi.complete?onB():bi.onload=onB;
     const old=fromLine?[]:[...stg.children], im=new Image(); im.src=`img/${it.img}.webp`; im.alt=`${L.name} «${it.n}»`; stg.appendChild(im);
