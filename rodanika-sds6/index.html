@@ -110,6 +110,7 @@
     background:radial-gradient(closest-side,rgba(255,236,190,1),rgba(255,214,140,.75) 22%,rgba(255,196,110,.32) 48%,rgba(255,190,100,0) 72%);opacity:0;will-change:opacity,transform}
   .title .ln{display:inline}
   .title .ch{display:inline-block;will-change:transform,opacity,filter}
+  .title.go.settled .ch{will-change:auto;filter:none;transition:none}
   .intro .title .ch{opacity:0;filter:blur(14px);transform:translateY(.28em) scale(1.35)}
   .title.go .ch{opacity:1;filter:blur(0);transform:none;transition:opacity 1.8s cubic-bezier(.22,1,.36,1),filter 2.1s cubic-bezier(.22,1,.36,1),transform 2.4s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
   .intro .top{opacity:0;transform:translateY(-28px);transition:none}
@@ -221,7 +222,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797359558" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797360083" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -265,7 +266,7 @@
     gI=k((iT-0.35)/3.4);                                                                // трава заходит с краёв кадра и встаёт
     if(!titleGo&&iT>1.0){ titleGo=true; title.classList.add('go'); }
     if(!topGo&&iT>2.7){ topGo=true; topEl.classList.add('go'); document.body.classList.remove('intro'); }
-    if(iT>5.0){ iDone=true; setTimeout(loadBlocks,3200); gI=1; riseY=0; camZ=1; veil.style.display='none'; sun.style.display='none'; }
+    if(iT>5.0){ iDone=true; setTimeout(()=>title.classList.add('settled'),2600); setTimeout(loadBlocks,3200); gI=1; riseY=0; camZ=1; veil.style.display='none'; sun.style.display='none'; }
   }
 
 
@@ -358,7 +359,7 @@
     CH=GH+GDROP;   // холст травы на высоту экрана плюс запас снизу: легче кадр; трава остаётся на месте и низом сливается с травой на фото
     [gc,gbc,gnc].forEach((c,i)=>{c.width=Math.round(vw*gD[i]); c.height=Math.round(CH*gD[i]); c.style.height=CH+'px';});
     heroH=hero.offsetHeight;
-    bc.width=Math.round(vw*dpr); bc.height=Math.round(vh*dpr);
+    bc.width=bc.height=1; bc.style.display='none'; if(typeof flockPos==='function') try{ flockPos(); }catch(_){}
     makeGrads();
     buildGrass();}
 
@@ -529,50 +530,27 @@
      слой прижат к левому краю экрана — первая птица всегда улетает за край. */
   const flockV=document.createElement('video');
   flockV.muted=true; flockV.defaultMuted=true; flockV.playsInline=true; flockV.setAttribute('muted',''); flockV.setAttribute('playsinline',''); flockV.setAttribute('webkit-playsinline','');
-  Object.assign(flockV,{preload:'auto',loop:false}); flockV.src='vid/flock.mp4';
-  /* Safari на iPad не отдаёт кадры видео, которого нет на странице: держим его в документе невидимым */
-  flockV.setAttribute('aria-hidden','true'); flockV.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';
-  document.body.appendChild(flockV);
+  Object.assign(flockV,{preload:'auto',loop:false});
+  /* фон вырезан заранее: Safari — HEVC с прозрачностью, остальные — WebM VP9 с прозрачностью. Кадр не копируется в WebGL — легко и без подвисаний */
+  const isSaf=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  flockV.src=isSaf?'vid/flock-a.mov':'vid/flock-a.webm';
+  flockV.setAttribute('aria-hidden','true'); flockV.id='flockV';
+  flockV.style.cssText='position:absolute;left:0;top:0;width:10px;height:auto;opacity:.9;pointer-events:none;visibility:hidden;will-change:transform';
+  $('birds').after(flockV);
   flockV.addEventListener('loadedmetadata',()=>{flockV.playbackRate=0.85});
-  const FVW=768,FVH=432, F_END=4.05, F_PAUSE=6000;
+  const FVW=768,FVH=432, F_END=3.88, F_PAUSE=6000;   // ролик начинается с бывших 0,15 с
   let fWait=false, fStarted=false;
-  const fgc=document.createElement('canvas'), fgl=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
-  if(fgl){
-    const vs='attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}';
-    const fs=`precision highp float;varying vec2 uv;uniform sampler2D t;uniform vec2 px;
-float keyA(vec3 c){float k=c.g-max(c.r,c.b);return 1.-smoothstep(.10,.34,k);}
-void main(){vec2 q=vec2(1.-uv.x,uv.y);float a=0.;float l=0.;float ws=0.;
- for(int i=-1;i<=1;i++){for(int j=-1;j<=1;j++){float wt=(i==0&&j==0)?4.:((i==0||j==0)?2.:1.);
-  vec3 c=texture2D(t,q+vec2(float(i),float(j))*px*.85).rgb;float ak=keyA(c);a+=ak*wt;l+=dot(c,vec3(.3,.59,.11))*ak*wt;ws+=wt;}}
- float am=a/ws;l=l/max(a,.001);am=smoothstep(.18,.85,am);am*=smoothstep(1.,.9,uv.y);am*=smoothstep(1.,.93,uv.x);am*=smoothstep(0.,.1,uv.x);
- vec3 col=clamp(vec3(l)*vec3(1.18,.95,.78),0.,1.);gl_FragColor=vec4(col*am,am);}`;
-    const mk=(ty,src)=>{const o=fgl.createShader(ty);fgl.shaderSource(o,src);fgl.compileShader(o);return o};
-    const pr=fgl.createProgram();fgl.attachShader(pr,mk(fgl.VERTEX_SHADER,vs));fgl.attachShader(pr,mk(fgl.FRAGMENT_SHADER,fs));fgl.linkProgram(pr);fgl.useProgram(pr);
-    const bb=fgl.createBuffer();fgl.bindBuffer(fgl.ARRAY_BUFFER,bb);fgl.bufferData(fgl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),fgl.STATIC_DRAW);
-    const lc=fgl.getAttribLocation(pr,'p');fgl.enableVertexAttribArray(lc);fgl.vertexAttribPointer(lc,2,fgl.FLOAT,false,0,0);
-    fgl.uniform2f(fgl.getUniformLocation(pr,'px'),1/FVW,1/FVH);
-    const tx=fgl.createTexture();fgl.bindTexture(fgl.TEXTURE_2D,tx);
-    [fgl.TEXTURE_WRAP_S,fgl.TEXTURE_WRAP_T].forEach(k=>fgl.texParameteri(fgl.TEXTURE_2D,k,fgl.CLAMP_TO_EDGE));
-    fgl.texParameteri(fgl.TEXTURE_2D,fgl.TEXTURE_MIN_FILTER,fgl.LINEAR);fgl.texParameteri(fgl.TEXTURE_2D,fgl.TEXTURE_MAG_FILTER,fgl.LINEAR);
-  }
+  function flockPos(){ const dk=vw>=720, SC=dk?0.76:0.82, w=Math.max(vw,vh*0.95)*SC, h=w*FVH/FVW;
+    flockV.style.width=w+'px'; flockV.style.height=h+'px';
+    flockV.style.left=(dk?-vw*0.23:0)+'px'; flockV.style.top=((dk?vh*0.45:vh*0.24)-h*0.42)+'px'; }   /* компьютер: стая ниже заголовка, сдвинута влево — улетает за левый край */
   function drawBirds(t){
-    bx.setTransform(dpr,0,0,dpr,0,0); bx.clearRect(0,0,vw,vh);
-    if(reduce||!fgl) return;
+    if(reduce) return;
     if(!iDone&&iT<birdsAt){ if(!flockV.paused) flockV.pause(); fStarted=false; return; }
-    if(!fStarted){ fStarted=true; flockV.currentTime=0.15; flockV.play().catch(()=>{}); }
-    if(!fWait&&flockV.currentTime>=F_END){ fWait=true; flockV.pause();
-      setTimeout(()=>{ flockV.currentTime=0.15; flockV.play().catch(()=>{}); fWait=false; },F_PAUSE); }
-    if(flockV.readyState<2) return;
-    const dk=vw>=720, SC=dk?0.76:0.82, w=Math.max(vw,vh*0.95)*SC, h=w*FVH/FVW;
-    const ow=Math.round(w*dpr), oh=Math.round(h*dpr);
-    if(fgc.width!==ow||fgc.height!==oh){fgc.width=ow;fgc.height=oh;}
-    fgl.viewport(0,0,ow,oh);
-    fgl.texImage2D(fgl.TEXTURE_2D,0,fgl.RGBA,fgl.RGBA,fgl.UNSIGNED_BYTE,flockV);
-    fgl.drawArrays(fgl.TRIANGLE_STRIP,0,4);
-    bx.globalAlpha=0.9;
-    bx.drawImage(fgc,dk?-vw*0.23:0,(dk?vh*0.45:vh*0.24)-h*0.42,w,h);   /* компьютер: стая ниже заголовка, сдвинута влево — улетает за левый край */
-    bx.globalAlpha=1;
+    if(!fStarted){ fStarted=true; flockV.currentTime=0; flockV.style.visibility='visible'; flockV.play().catch(()=>{}); }
+    if(!fWait&&(flockV.ended||flockV.currentTime>=F_END)){ fWait=true; flockV.pause();
+      setTimeout(()=>{ flockV.currentTime=0; flockV.play().catch(()=>{}); fWait=false; },F_PAUSE); }
   }
+  flockPos();
 
   const bandSvg=document.getElementById('bandSvg'), bandTp=document.getElementById('bandTp'), blocksFrame=document.getElementById('blocksFrame');
   let bandO=0;
@@ -634,7 +612,7 @@ void main(){vec2 q=vec2(1.-uv.x,uv.y);float a=0.;float l=0.;float ws=0.;
     }
     }catch(err){ if(!tick.err){ tick.err=1; console.warn('scene',err); } }
   }
-  const birdsEl=document.getElementById('birds'), topBar=document.querySelector('.top');
+  const birdsEl=flockV, topBar=document.querySelector('.top');
   let lastY=scrollY;
   addEventListener('scroll',()=>{
     readScroll();
