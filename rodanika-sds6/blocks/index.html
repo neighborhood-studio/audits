@@ -332,13 +332,13 @@
   html.lphn #love .org{display:none}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:178px 0 70px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
-  #mcat .mbg{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
-  #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  #mcat .mbg{position:absolute;inset:0;pointer-events:none}
+  #mcat .mbg img{position:absolute;max-width:none;object-fit:cover;opacity:0;transition:opacity .5s ease;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
   #mcat .mpat>*{position:absolute;inset:0;background-position:50% 0;background-size:720px 400px;background-repeat:repeat-y;opacity:0;transition:opacity .9s ease}
-  #mcat .mpat>.mp-l{background-size:1060px 588px;background-repeat:no-repeat;background-position:50% 26%}   /* лимонады: один логотип, крупнее */
-  #mcat[data-line="mz"] .mp-r{opacity:.2} #mcat[data-line="kvas"] .mp-g{opacity:1} #mcat[data-line="lim"] .mp-l{opacity:1}
+  #mcat .mpat>.mp-l{background-size:760px 422px;background-repeat:no-repeat;background-position:50% 50%}   /* лимонады: один логотип, крупнее */
+  #mcat[data-line="mz"] .mp-r{opacity:.42} #mcat[data-line="kvas"] .mp-g{opacity:.55} #mcat[data-line="lim"] .mp-l{opacity:.6}
   #mcat .mrun{position:absolute;left:0;top:4px;height:40px;border-radius:20px;background:var(--mp,#FFE2B8);transition:transform .45s cubic-bezier(.3,1,.4,1),width .45s cubic-bezier(.3,1,.4,1),background-color .5s ease}
   #mcat h2{position:relative;left:auto;top:auto;width:auto;margin:0 20px;text-align:center;font-weight:700;font-size:36px;line-height:1.04;letter-spacing:-.03em;text-transform:uppercase}
   #mcat .mtabs{position:relative;display:flex;margin:30px 20px 0;padding:4px;border-radius:24px;background:rgb(var(--mt,60 20 10)/.42)}
@@ -348,7 +348,7 @@
   #mcat .mtabs button[aria-pressed="true"]{color:var(--md,#3a0a12)}
   #mcat .mst{position:relative;flex:1;min-height:0;margin-top:6px}
   #mcat .mst img.can{top:8%;height:85%}
-  #mcat .mst img.tilt{rotate:-3deg}   /* манго-маракуйя на снимке стоит с наклоном — выпрямляем */   /* банка ниже ростом, чем бутылки кваса и лимонада */
+     /* банка ниже ростом, чем бутылки кваса и лимонада */
   #mcat .mst img{position:absolute;left:50%;top:3%;height:97%;transform-origin:50% 70%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
   #mcat .minfo{position:relative;margin:4px 20px 0;min-height:118px;text-shadow:0 1px 10px rgb(var(--mt,60 20 10)/.5)}
   #mcat h3{font-weight:700;font-size:23px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
@@ -1288,17 +1288,18 @@ if(embedded) parent.postMessage({rodWant:1},'*');
   const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p'), mf=sec.querySelector('.mfacts');
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.max(970,PV+210))+'px');   // каталог длиннее экрана: фон заливает весь экран целиком
-  let ln=null, ix=-1;
+  let ln=null, ix=-1, pickTok=0;
   // брызги вокруг бутылки: точка бутылки на фоне и масштаб как на компьютере (сцена 1440×799, фон 1600×900 «cover», затем scale(es))
   // ADJ — поправка отдельных фонов, где композиция брызг смещена относительно бутылки: [сдвиг по x, по y в долях бутылки, масштаб]
   const ADJ={};
   // центр композиции брызг на каждом фоне (замерено по картинкам): бутылку ставим ровно в него — без дыр с одной стороны
   const CEN={1: [0.491, 0.738], 2: [0.484, 0.671], 3: [0.486, 0.644], 4: [0.482, 0.662], 5: [0.499, 0.711], 6: [0.49, 0.682], 7: [0.481, 0.684], 8: [0.5, 0.631], 9: [0.485, 0.702], 10: [0.438, 0.582], 11: [0.479, 0.576], 12: [0.479, 0.524], 13: [0.479, 0.544], 14: [0.496, 0.551], 15: [0.484, 0.527], 16: [0.492, 0.562], 17: [0.498, 0.516], 18: [0.478, 0.516], 19: [0.498, 0.531], 20: [0.488, 0.549], 21: [0.486, 0.527]};
-  function fitBg(it){ const L=LINES[ln], im=stg.querySelector('img:last-child'); if(!im) return;
+  const SPL=1.32;   // брызги и фрукты крупнее бутылки — могут заходить за края
+  function fitBg(it,el){ const L=LINES[ln]; el=el||bgw.querySelector('img:last-child'); if(!el) return;
     const isCan=it.img.startsWith('m-'), hp=isCan?.85:.97, tp=isCan?.08:.03, h=stg.offsetHeight*hp, cy=stg.offsetTop+stg.offsetHeight*tp+h/2, cx=stg.offsetLeft+stg.offsetWidth/2;
-    const a=ADJ[it.bg]||[0,0,1], H=h/(L.h/(810*L.es))*a[2], W=H*16/9, u=CEN[it.bg][0], v=CEN[it.bg][1];
-    Object.assign(bgw.style,{width:W+'px',height:H+'px',left:(cx-u*W+a[0]*h)+'px',top:(cy-v*H+a[1]*h)+'px'}); }
-  const refit=()=>{ if(ln&&ix>=0) fitBg(LINES[ln].items[ix]); }; addEventListener('resize',refit); addEventListener('load',refit); setTimeout(refit,800);
+    const a=ADJ[it.bg]||[0,0,1], H=h/(L.h/(810*L.es))*a[2]*SPL, W=H*16/9, u=CEN[it.bg][0], v=CEN[it.bg][1];
+    Object.assign(el.style,{width:W+'px',height:H+'px',left:(cx-u*W+a[0]*h)+'px',top:(cy-v*H+a[1]*h)+'px'}); }
+  const refit=()=>{ if(ln&&ix>=0) bgw.querySelectorAll('img').forEach(e=>fitBg(LINES[ln].items[ix],e)); }; addEventListener('resize',refit); addEventListener('load',refit); setTimeout(refit,800);
   // ровные строки: самая узкая ширина, при которой число строк не растёт
   function balance(el){ el.style.maxWidth=''; const H=el.offsetHeight, W=el.offsetWidth; let lo=W*.4, hi=W;
     if(H<=parseFloat(getComputedStyle(el).lineHeight)*1.5) return;
@@ -1326,21 +1327,23 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     const [e,t]=BG[it.bg].map(hex), deep=mix(e,[0,0,0],.42);
     sec.style.setProperty('--mbg',`rgb(${e})`); sec.style.setProperty('--mt',deep.join(' ')); sec.style.setProperty('--md',`rgb(${deep})`); sec.style.setProperty('--mp',`rgb(${mix(t,[255,255,255],.55)})`);
     try{ paint(it.bg); }catch(_){}   // шов и фон страницы — в цвет вкуса
-    const bi=new Image(); bi.alt=''; bi.src=bgSrc(it.bg); bgw.appendChild(bi);
-    const onB=()=>{ requestAnimationFrame(()=>bi.classList.add('on')); setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },500); };
-    bi.complete?onB():bi.onload=onB;
-    const old=fromLine?[]:[...stg.children], im=new Image(); im.src=`img/${it.img}.webp`; im.alt=`${L.name} «${it.n}»`; stg.appendChild(im);
+    const tok=++pickTok, bi=new Image(); bi.alt=''; bi.src=bgSrc(it.bg);
+    const old=fromLine?[]:[...stg.children], im=new Image(); im.src=`img/${it.img}.webp`; im.alt=`${L.name} «${it.n}»`;
+    const ready=i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{ if(i.complete) r(); else i.onload=i.onerror=r; });
+    h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); balance(dp); mf.innerHTML=FACTS(L,it);
+    Promise.all([ready(bi),ready(im)]).then(()=>{ if(tok!==pickTok) return;
+    bgw.appendChild(bi); fitBg(it,bi); requestAnimationFrame(()=>bi.classList.add('on'));
+    setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },520);
+    stg.appendChild(im);
     // смена вкуса плавнее: новая бутылка выплывает сбоку, старая уходит с затуханием; при смене линейки — поднимается снизу, как на компьютере
-    if(it.img.startsWith('m-')) im.classList.add('can'); if(it.img==='l-mango') im.classList.add('tilt');
-    fitBg(it);
+    if(it.img.startsWith('m-')) im.classList.add('can');
     if(!red){ if(fromLine) im.animate([{opacity:0,translate:'0 70px',scale:'.94'},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:180,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
       else { im.animate([{opacity:0,translate:`${dir*70}px 18px`,rotate:`${dir*5}deg`,scale:'.94'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],{duration:640,easing:'cubic-bezier(.2,.9,.25,1)'});
         old.forEach(o=>o.animate([{opacity:1},{opacity:0,translate:`${-dir*70}px 12px`,rotate:`${-dir*5}deg`,scale:'.94'}],{duration:420,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished.then(()=>o.remove())); }
 
       const inf=sec.querySelector('.minfo'); inf.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:420,delay:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}); }
     else old.forEach(o=>o.remove());
-    h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); balance(dp);
-    mf.innerHTML=FACTS(L,it); }
+    }); }
   pickLine('mz');
   // свайп по бутылке — следующий или предыдущий вкус
   let sx=null; stg.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
