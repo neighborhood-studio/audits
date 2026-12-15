@@ -984,6 +984,9 @@ let li=0, pi=0; st.setAttribute('aria-label',st.textContent.replace(/\s+/g,' ').
   } else if(nd.nodeName==='BR'){ li++; }
   else if(nd.classList&&nd.classList.contains('pill')){ nd.style.setProperty('--pi',pi++); const pv=nd.previousSibling; if(pv&&pv.classList&&pv.classList.contains('w')){ if(nd.classList.contains('lines')){ const wl=document.createElement('span'); wl.className='wl'; pv.replaceWith(wl); wl.append(pv,nd); } else pv.append(nd); } }
 });
+// короткие слова (с, и, в…) не висят в конце строки: склеиваем со следующим словом
+[...st.querySelectorAll(':scope > .w')].forEach(w=>{ if(w.textContent.length>2) return; let n=w.nextSibling; while(n&&n.nodeType===3&&!n.textContent.trim()) n=n.nextSibling;
+  if(!n||n.nodeType!==1) return; const g=document.createElement('span'); g.className='wl'; w.before(g); g.append(w,'\u00a0',n); });
 const org=love.querySelector('.org');
 // карточки: откуда прилетают (x, y, поворот) — как разложенная колода
 const FROM=[[-170,250,-12],[0,320,7],[170,250,12],[-200,290,9],[20,350,-8],[200,290,-11],[-40,300,24],[60,320,-22]];
