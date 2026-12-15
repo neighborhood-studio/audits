@@ -258,7 +258,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797375054" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797375345" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -615,7 +615,7 @@
   $('birds').after(flockV);
   flockV.addEventListener('error',()=>{ flockV.style.display='none'; });   // ролик не открылся — просто без птиц, сцена не стоит
   flockV.addEventListener('loadedmetadata',()=>{flockV.playbackRate=0.85});
-  const FVW=768,FVH=432, F_END=3.88, F_PAUSE=6000;   // ролик начинается с бывших 0,15 с
+  const FVW=768,FVH=432, F_END=3.88, F_PAUSE=innerWidth<720?5000:6000;   // ролик начинается с бывших 0,15 с
   let fWait=false, fStarted=false;
   function flockPos(){ const dk=vw>=720, SC=dk?0.76:0.7, w=Math.max(vw,vh*0.95)*SC, h=w*FVH/FVW;
     flockV.style.width=w+'px'; flockV.style.height=h+'px';
@@ -634,7 +634,7 @@
   // бегущая строка: смещение прямо от прокрутки (без догоняющего сглаживания — не «подтормаживает»),
   // между фразами — знак из логотипа, ставится по точке и наклону буквы-разделителя
   const bandText=document.getElementById('bandText'), bandMarks=document.getElementById('bandMarks');
-  if(MOB){ const S='\u2002\u2002\u2002\u2002\u2002'; bandTp.textContent=('ЗА\u00a0ЧТО РОДАНИКУ ЛЮБЯТ ПОКУПАТЕЛИ'+S).repeat(4); }   // телефон: один знак между повторами фразы
+  if(MOB){ const S='\u2002\u2002\u2002'; bandTp.textContent=('ЗА\u00a0ЧТО РОДАНИКУ ЛЮБЯТ ПОКУПАТЕЛИ'+S).repeat(4); }   // телефон: один знак между повторами фразы
   const sepIdx=[]; {const str=bandTp.textContent; let i=0; while(i<str.length){ if(str[i]==='\u2002'){ let j=i; while(j<str.length&&str[j]==='\u2002') j++; if(j-i>=3) sepIdx.push(i+((j-i)>>1)); i=j; } else i++; } }   // знак — в середине каждого пропуска
   bandMarks.innerHTML=sepIdx.map(()=>'<use href="#mark" width="50" height="50" x="-25" y="-25"/>').join('');
   const markEls=[...bandMarks.children]; let bandLast=null, bandP=0, sepAt=null;
