@@ -917,7 +917,8 @@ function show(i,force){
 }
 document.addEventListener('keydown',e=>{if(!line)return;const n=els.length;if(e.key==='ArrowRight')show((idx+1)%n);if(e.key==='ArrowLeft')show((idx-1+n)%n);});
 paint(15);
-document.fonts.ready.then(()=>{ setLine('mz'); envFx=true; });
+{ let go=false; const start=()=>{ if(go) return; go=true; setLine('mz'); envFx=true; };   // Safari в рамке может не дождаться fonts.ready — запасной таймер
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(start); setTimeout(start,1000); }
 
 /* Каталог оживает: появление при доскролле и фон, который дышит и чуть следует за курсором */
 (()=>{
