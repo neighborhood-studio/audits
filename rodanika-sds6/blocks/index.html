@@ -308,7 +308,7 @@
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
   /* телефон: заголовок мельче и по левому краю, без рассыпания; бейдж кваса выше на треть вниз */
-  html.lphn #love .st{top:150px;font-size:38px;line-height:1.12;letter-spacing:-.02em;text-align:left}   /* сверху место под ленту, заехавшую на блок */
+  html.lphn #love .st{top:110px;font-size:38px;line-height:1.12;letter-spacing:-.02em;text-align:left}   /* сверху место под ленту, заехавшую на блок */
   html.lphn .crd .bd-pad.kv{scale:1.02 1.2}
   html.lphn .crd .body .tq{top:auto;bottom:56px}
   html.lphn .crd .body.bk .bm{transform:translateY(40px) scale(1.04)}
@@ -316,7 +316,7 @@
   #mcat{display:none}
   html.lphn #fit{display:none!important}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
-  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:100px 0 20px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .5s ease}
+  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:88px 0 18px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .5s ease}
   #mcat .mbg{position:absolute;left:-30%;right:-30%;top:22%;height:58%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
   #mcat .mbg img.on{opacity:1}
@@ -1255,7 +1255,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
 (()=>{ if(innerWidth>=720) return;
   const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p'), mf=sec.querySelector('.mfacts');
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.min(860,Math.max(640,PV)))+'px');
+  const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.min(860,Math.max(730,PV)))+'px');
   let ln=null, ix=-1;
   ORDER.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.line=k; b.innerHTML=`${LINES[k].name}<small>${LINES[k].items.length}</small>`; b.addEventListener('click',()=>pickLine(k)); tb.appendChild(b); });
   function pickLine(k){ if(k===ln) return; ln=k; const L=LINES[k];

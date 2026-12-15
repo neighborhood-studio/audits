@@ -128,7 +128,8 @@
   #blocksFrame{position:sticky;top:0}
   .after{min-height:60vh;background:#5a1426;color:#f5e8cf;display:grid;place-items:center;font:600 18px/1.4 'Noto Sans',sans-serif;text-align:center;padding:40px}
 
-  .mob{display:none}
+  .mob,#sext{display:none}
+  #sext{position:absolute;left:0;top:0;width:1472px;height:1320px;transform-origin:0 0;background:url(img/scene.jpg) 0 0/100% 100% no-repeat;filter:brightness(.8)}
   @media (max-width:719px){
     /* телефон: шапка — логотип по центру, справа бургер без подложки, соцсети и контакты убраны */
     .top{grid-template-columns:44px 1fr 44px;align-items:center;padding:12px 14px}
@@ -144,6 +145,7 @@
     .stick{position:relative;top:0!important;background:linear-gradient(var(--sky) 0 50%,#2b1a0f 50%)}
     .title{line-height:calc(var(--fs,64px)*1.1);transform:translateY(var(--ty,120px))}
     .ui{display:none}
+    #sext{display:block}
     .prod .badge{display:none}
     .mob{position:absolute;left:0;right:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 14px}
     /* бейджи столбиком, проявляются по очереди при прокрутке */
@@ -157,7 +159,7 @@
     .mob .bd .ic{width:28px;height:25px}
     .mob .bd b{font-size:27px}
     .mob .bd small{font-size:13px;line-height:1.2}
-    .mob .bd small br{display:none}
+    .mob .bd{transform:rotate(calc(var(--r,0deg)*.35))}
     .band svg{bottom:calc(-150px*var(--bk,1))}   /* лента уходит наискосок вниз — на второй блок */
     .mob .cta{height:58px;padding:0 34px;font-size:18px}
     .band svg{overflow:hidden}
@@ -253,7 +255,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797368393" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797368597" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -408,12 +410,15 @@
   function mobLayout(){
     mobDirty=true; ZK=1; haze.style.opacity='0'; place(A0,S0); title.style.setProperty('--ty',ty0+'px');
     if(!mobEl){ mobEl=document.createElement('div'); mobEl.className='mob'; const row=document.createElement('div'); row.className='row';
-      [1,0,2].forEach(i=>{ const b=badges[i]; b.style.opacity=''; b.style.transform=''; row.appendChild(b); });
+      [1,0,2].forEach(i=>{ const b=badges[i]; b.style.opacity=''; b.style.transform=''; b.querySelectorAll('small br').forEach(r=>r.replaceWith(' ')); row.appendChild(b); });
       mobEl.append(row, ui.querySelector('.cta')); stickEl.appendChild(mobEl);
       const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -12% 0px'});
       [...row.children].forEach(b=>io.observe(b)); }
     const st=stickEl.getBoundingClientRect().top, bot=Math.max(...[...document.querySelectorAll('#stage .lbl')].map(l=>l.getBoundingClientRect().bottom))-st;
     const top=Math.round(bot+44); mobEl.style.top=top+'px';
+    { let ex=$('sext'); if(!ex){ ex=document.createElement('div'); ex.id='sext'; ex.setAttribute('aria-hidden','true'); stage.after(ex); }
+      const sz=Ss, tx=vw/2-736*sz, ty=A0+716*S0-752*sz;
+      ex.style.transform=`translate(${tx}px,${ty+(1370+1320)*sz-2}px) scale(${sz},${-sz})`; }
     const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+150*k);   // лента слева выше всего — кнопка остаётся над ней
     document.querySelector('.band').style.setProperty('--bk',k);
     hero.style.setProperty('--fh',FH+'px'); hero.style.setProperty('--H',FH+'px');
@@ -421,11 +426,11 @@
     heroH=hero.offsetHeight;
     if(!mobBand){ mobBand=true;
       // змейка: слева над фото, наискосок вниз — дальше идёт уже по второму блоку
-      const D='M-60 104 C40 62 130 64 200 128 S330 268 460 236';
+      const D='M-60 92 C50 64 140 72 210 118 S330 206 460 196';
       bandSvg.setAttribute('viewBox','0 0 390 340');
       arcEl.setAttribute('d',D); arcEl.setAttribute('stroke-width','58');
       document.getElementById('arcT').setAttribute('d',D); bandText.setAttribute('dy','10.4');   // текст по оси ленты: сдвиг поперёк пути, без перекоса на изгибах
-      bandSvg.querySelector(':scope > path').setAttribute('d','M-60 133 C40 91 130 93 190 150 C250 200 360 196 460 186 L460 340 L-60 340 Z');
+      bandSvg.querySelector(':scope > path').setAttribute('d','M-60 121 C50 93 140 101 210 147 C235 163 258 180 285 194 L285 196 L-60 196 Z');
       markEls.forEach(m=>{ m.setAttribute('width',24); m.setAttribute('height',24); m.setAttribute('x',-12); m.setAttribute('y',-12); });
       arcLen=arcEl.getTotalLength(); measure(); }
   }
