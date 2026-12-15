@@ -334,7 +334,7 @@
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:178px 0 14px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
   #mcat .mbg{position:absolute;inset:0;pointer-events:none}
   /* бутылка, тени и подписи всегда на своём слое: Safari не перерисовывает тень заново в конце анимации (был скачок резкости) */
-  #mcat .mst img,#mcat .minfo,#mcat .mbg img{will-change:transform,opacity}
+  #mcat .mst img,#mcat .mbg img{will-change:transform,opacity}
   #mcat .mbg img{position:absolute;max-width:none;object-fit:cover;opacity:0;transition:opacity .5s ease;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
