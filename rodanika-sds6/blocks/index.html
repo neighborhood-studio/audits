@@ -756,7 +756,7 @@ const DIM={15:1}, EY={15:30};
 const bgSrc=n=>`img/bg${String(n).padStart(2,'0')}.webp`;
 /* все 21 фон грузятся сразу, чтобы переход не показывал пустой цвет */
 window.rodCatPreload=()=>{ if(window.rodCatPreload.on) return; window.rodCatPreload.on=1;   // каталог заранее: все бутылки трёх линеек и 21 фон — после кадров падения
-  Object.values(LINES).forEach(L=>L.items.forEach(it=>{ preload(`img/${it.img}.webp`).decode?.().catch(()=>{}); if(it.img.startsWith('k-')) preload(`img/${it.img}-lbl.webp`); }));
+  Object.values(LINES).forEach(L=>L.items.forEach(it=>{ preload(`img/${it.img}.webp`); if(it.img.startsWith('k-')) preload(`img/${it.img}-lbl.webp`); }));
   Object.keys(BG).forEach(n=>preload(bgSrc(n))); };
 setTimeout(()=>window.rodCatPreload(),14000);
 function showEnv(bg){
@@ -1114,14 +1114,28 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   const fr=new Array(N+1); let loaded=false;
   const ORD=(()=>{ const o=[], seen=new Set(); for(const st of [16,8,4,2,1]) for(let k=0;k<=N;k+=st) if(!seen.has(k)){ seen.add(k); o.push(k); } return o; })();   // сначала редкие кадры по всему падению, потом промежутки
   const FD=PH?'img/throw-m/':'img/throw/';   // на телефоне и планшете кадры легче (960 px)
-  const load=()=>{ if(loaded) return; loaded=true; let i=0; const next=()=>{ if(i>=ORD.length) return; if(i>=ORD.length-8&&window.rodCatPreload) setTimeout(window.rodCatPreload,600); const k=ORD[i++], im=new Image(); im.decoding='async';
-      im.onload=()=>{ fr[k]=im; if(Math.abs(k-lastK)<17) draw(lastT); next(); }; const nm='t'+String(k).padStart(3,'0')+'.webp'; im.onerror=()=>{ if(im.src.includes('throw-m/')) im.src='img/throw/'+nm; else next(); }; im.src=FD+nm; };   // нет лёгких кадров — берём полные
+  /* кадры хранятся сжатыми (Blob, ~6 МБ на все 200); распакованы только несколько соседних с текущим.
+     Раньше все 200 лежали распакованными (~740 МБ) — Safari переставал рисовать остальные картинки страницы */
+  const load=()=>{ if(loaded) return; loaded=true; let i=0;
+    const get=u=>fetch(u).then(r=>r.ok?r.blob():Promise.reject(r.status));
+    const next=()=>{ if(i>=ORD.length) return; if(i>=ORD.length-8&&window.rodCatPreload) setTimeout(window.rodCatPreload,600);
+      const k=ORD[i++], nm='t'+String(k).padStart(3,'0')+'.webp';
+      get(FD+nm).catch(()=>FD==='img/throw/'?Promise.reject():get('img/throw/'+nm))   // нет лёгких кадров — берём полные
+        .then(b=>{ fr[k]=b; if(Math.abs(k-lastK)<17) draw(lastT); }).catch(()=>{}).finally(next); };
     for(let j=0;j<8;j++) next(); };
   let lastK=-9, lastT=-1;
-  function draw(tm){ lastT=tm; const f=Math.min(N,tm*FPS), k=Math.floor(f), a=f-k; lastK=k;
-    let im=fr[k]; if(!im){ for(let j=k;j>=0;j--) if(fr[j]){ im=fr[j]; break; } } if(!im) return;
-    g.globalAlpha=1; g.drawImage(im,0,0,1280,720);
-    if(a>.02&&fr[k+1]){ g.globalAlpha=a; g.drawImage(fr[k+1],0,0,1280,720); g.globalAlpha=1; } }
+  const BM=new Map(), pend=new Set(), CAP=8;
+  const evict=()=>{ if(BM.size<=CAP) return; for(const kk of [...BM.keys()]){ if(Math.abs(kk-lastK)>2){ const b=BM.get(kk); BM.delete(kk); b.close&&b.close(); if(BM.size<=CAP) return; } } };
+  const bm=k=>{ if(BM.has(k)){ const b=BM.get(k); BM.delete(k); BM.set(k,b); return b; }   // недавние — в конец очереди
+    if(!fr[k]||pend.has(k)) return null; pend.add(k);
+    createImageBitmap(fr[k]).then(b=>{ pend.delete(k); BM.set(k,b); evict(); if(Math.abs(k-lastK)<=2) draw(lastT); }).catch(()=>pend.delete(k));
+    return null; };
+  function draw(tm){ lastT=tm; const f=Math.min(N,Math.max(0,tm*FPS)), k=Math.floor(f), a=f-k; lastK=k;
+    let j=k; while(j>=0&&!fr[j]) j--; if(j<0) return;
+    const b0=bm(j); if(fr[k+1]) bm(k+1); if(fr[k+2]) bm(k+2);   // следующий кадр готовим заранее
+    if(!b0) return;   // пока кадр распаковывается, на холсте остаётся прежний
+    g.globalAlpha=1; g.drawImage(b0,0,0,1280,720);
+    if(j===k&&a>.02&&BM.has(k+1)){ g.globalAlpha=a; g.drawImage(BM.get(k+1),0,0,1280,720); g.globalAlpha=1; } }
   // круг: идёт, только когда бутылка уже упала
   let cur=vid, nxt=v2, z=1, busy=false, live=false;
   const step=()=>{ if(live&&!busy&&!cur.paused&&cur.currentTime>=B-XF&&nxt.readyState>=2){ busy=true;
