@@ -307,6 +307,32 @@
   html.lph #love .st{left:20px;top:64px;width:422px;font-size:50px;line-height:1.06;letter-spacing:-.025em}
   html.lph #love .st br{display:none}
   html.lph #love .org{display:none}
+  /* телефон: заголовок мельче и по левому краю, без рассыпания; бейдж кваса выше на треть вниз */
+  html.lphn #love .st{font-size:38px;line-height:1.12;letter-spacing:-.02em;text-align:left}
+  html.lphn .crd .bd-pad.kv{scale:.902 1.56;transform-origin:50% -8.4%}
+  /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
+  #mcat{display:none}
+  html.lphn #fit{display:none!important}
+  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:64px 0 22px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .5s ease}
+  #mcat .mbg{position:absolute;left:-30%;right:-30%;top:22%;height:58%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
+  #mcat .mbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  #mcat .mbg img.on{opacity:1}
+  #mcat h2{position:relative;margin:0 20px;font-weight:900;font-size:32px;line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+  #mcat .mtabs{position:relative;display:flex;margin:16px 20px 0;padding:4px;border-radius:24px;background:rgb(var(--mt,60 20 10)/.42)}
+  #mcat .mtabs button{flex:1;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;color:#F6EEE6;transition:background-color .25s,color .25s}
+  #mcat .mtabs button small{font-size:12px;opacity:.7}
+  #mcat .mtabs button[aria-pressed="true"]{background:var(--mp,#FFE2B8);color:var(--md,#3a0a12);font-weight:900}
+  #mcat .mst{position:relative;flex:1;min-height:0;margin-top:6px}
+  #mcat .mst img{position:absolute;left:50%;top:4%;height:92%;width:auto;max-width:70%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(10px 22px 18px rgba(40,10,0,.45))}
+  #mcat .minfo{position:relative;margin:4px 20px 0;min-height:88px}
+  #mcat h3{font-weight:900;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+  #mcat .minfo p{margin-top:8px;font-weight:600;font-size:15px;line-height:1.3;color:rgba(255,243,226,.92)}
+  #mcat .mpick{position:relative;display:flex;gap:8px;margin-top:14px;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 20px}
+  #mcat .mpick::-webkit-scrollbar{display:none}
+  #mcat .mpick button{flex:none;width:64px;height:78px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .2s,box-shadow .2s}
+  #mcat .mpick button[aria-pressed="true"]{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,243,226,.85)}
+  #mcat .mpick img{max-height:62px;max-width:48px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  #mcat .mpick .lb img{width:48px;height:56px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 </style>
 <style id="embed">#hero{display:none!important}#loveH{display:none!important}.note{display:none!important}html,body{overflow:hidden!important}</style>
 <script>(()=>{const send=()=>{if(!document.body)return;const h=Math.floor(Math.max(0,...[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect().bottom+scrollY)));parent.postMessage({rodH:h},'*')};addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);setInterval(send,1500)})()</script>
@@ -675,6 +701,7 @@
 
   <div class="list glass" id="list" role="group" aria-label="Вкусы"><span class="run"></span></div>
 </div></div>
+<section id="mcat" aria-labelledby="mcH"><div class="mbg" aria-hidden="true"></div><h2 id="mcH">21&nbsp;вкус в&nbsp;трёх линейках</h2><div class="mtabs" role="group" aria-label="Линейки"></div><div class="mst"></div><div class="minfo" aria-live="polite"><h3></h3><p></p></div><div class="mpick" role="group" aria-label="Вкусы"></div></section>
 <div class="note">Концепт: выбирайте линейку и вкус, листать можно стрелками ← → или кликом по банке сзади</div>
 
 <script>
@@ -779,7 +806,7 @@ function showEnv(bg){
 const tip=document.getElementById('tip'), hov=document.getElementById('hov');
 /* МожноЖе: фактура как на банке — тонкие частые кольца, слегка неровные, видны только кусками.
    Рисуется один раз в canvas, дальше это просто картинка — ничего не пересчитывается. */
-(function(){const c=document.getElementById('rings'),x=c.getContext('2d');let seed=3;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+(function(){ if(innerWidth<720) return; const c=document.getElementById('rings'),x=c.getContext('2d');let seed=3;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
  /* как на банке: одно семейство волнистых линий по диагонали, линии не пересекаются.
     Каждая линия — светлая полоска и тёмная тень рядом, яркость плавает вдоль линии: так получается глянец. */
  const th=-58*Math.PI/180, dx=Math.cos(th), dy=Math.sin(th), nx=-dy, ny=dx, SP=14;
@@ -967,6 +994,8 @@ const love=document.getElementById('love'), st=document.getElementById('loveSt')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, embedded=parent!==window;
 const PVH=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(), PH=innerWidth<720||(innerWidth<1100&&PVH>innerWidth*1.15), LW=PH?(innerWidth<720?462:620):1440, CX=(LW-422)/2, LK=()=>document.documentElement.clientWidth/LW;   // телефон: своя сетка блока шириной 462
 const setKL=()=>document.documentElement.style.setProperty('--kl',LK()); setKL(); addEventListener('resize',setKL);
+const PHN=innerWidth<720;
+if(PHN){ document.documentElement.classList.add('lphn'); st.querySelectorAll('.pill:not(.lines),.pill[style*="pop-par"]').forEach(p=>p.remove()); }   // телефон: две картинки в заголовке вместо четырёх
 if(PH){ document.documentElement.classList.add('lph'); document.documentElement.style.setProperty('--lw',LW+'px'); st.style.width=(LW-40)+'px';
   st.querySelectorAll('br').forEach(b=>b.before(' '));
   const ck=love.querySelector('.crd.ck'), r=422/500; ck.style.width='422px'; ck.style.height=(593.03*r).toFixed(2)+'px'; ck.style.setProperty('--s',(.804598*r).toFixed(6)); ck.dataset.ps=r;
@@ -1016,7 +1045,8 @@ function frame(t){
   // карточки
   cards.forEach((c,i)=>{ let e=1, o=1;
     if(!still){ const y=lt+c.top*K, lag=(c.left>900?.07:c.left>500?.035:0)*vh; const p=cl((vh*.97-lag-y)/(vh*.42)); e=eo(p); o=cl(p*2.4); }
-    if(PH&&!still&&!c.el.classList.contains('cl')){   // телефон: квас и семья выезжают снизу по очереди, по ходу прокрутки
+    if(PHN&&!c.el.classList.contains('cl')){ if(c.el.style.transform){ c.el.style.transform=''; c.el.style.opacity=1; } }   // телефон: карточки стоят на месте
+    else if(PH&&!still&&!c.el.classList.contains('cl')){   // телефон: квас и семья выезжают снизу по очереди, по ходу прокрутки
       const y=lt+parseFloat(c.el.style.top)*K, p=cl((vh*.98-y)/(vh*.4)), q=eo(p);
       c.el.style.transform=`translateY(${((1-q)*90).toFixed(1)}px) rotate(${((1-q)*(c.el.classList.contains('ck')?-3:3)).toFixed(2)}deg)`; c.el.style.opacity=cl(p*2).toFixed(3); }
     else if(!love.classList.contains('scn')){ c.el.style.transform=''; c.el.style.opacity=1; } });
@@ -1032,7 +1062,7 @@ function frame(t){
   if(vis&&!reduce&&!still){ requestAnimationFrame(frame); } else running=false;
 }
 function kick(){ if(!running){ running=true; requestAnimationFrame(frame);} }
-if(!reduce&&embedded) st.classList.add('anim');
+if(!reduce&&embedded&&!PHN) st.classList.add('anim');
 const vid=love.querySelector('.cv-vid'); let vidOn=false;
 // после броска: бутылка плавает по кругу — два одинаковых ролика сменяют друг друга наплывом
 
@@ -1198,7 +1228,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
     st.style.visibility=f>=1?'hidden':'';
     target=p<0?0:p>PV?PV:p; if(p>-1.5) load(); if(!raf) raf=requestAnimationFrame(tick); };
   window.rodSceneInfo=()=>{ const k=K(), r=love.getBoundingClientRect(); F=full();
-    EX=Math.round(VH()*(PH?2.2:3)); M0=50*k/EX; PV=PV0-100/EX;   /* ролик в средней карточке доигрывает на 100 px прокрутки раньше */ return {vy:r.top+scrollY+F.y*k, pt:Math.round((VH()-F.h*k)/2), extra:EX}; };   // ролик по центру окна
+    EX=Math.round(VH()*(PHN?1.8:PH?2.2:3)); M0=50*k/EX; PV=PV0-100/EX;   /* ролик в средней карточке доигрывает на 100 px прокрутки раньше */ return {vy:r.top+scrollY+F.y*k, pt:Math.round((VH()-F.h*k)/2), extra:EX}; };   // ролик по центру окна
   addEventListener('resize',()=>{ F=full(); apply(shown); });
   apply(shown); if(!embedded){ load(); } else setTimeout(load,300);   // кадры падения — сразу, не ждём картинок каталога и прокрутки
 })();
@@ -1206,6 +1236,41 @@ addEventListener('message',e=>{ const d=e.data; if(d&&d.rodScroll!=null){ frTop=
 addEventListener('resize',kick);
 kick();
 if(embedded) parent.postMessage({rodWant:1},'*');
+})();
+</script>
+<script>
+/* каталог на телефоне: те же линейки и вкусы, своя раскладка на один экран */
+(()=>{ if(innerWidth>=720) return;
+  const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p');
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.min(860,Math.max(640,PV)))+'px');
+  let ln=null, ix=-1;
+  ORDER.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.line=k; b.innerHTML=`${LINES[k].name}<small>${LINES[k].items.length}</small>`; b.addEventListener('click',()=>pickLine(k)); tb.appendChild(b); });
+  function pickLine(k){ if(k===ln) return; ln=k; const L=LINES[k];
+    [...tb.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.line===k));
+    pk.innerHTML=''; L.items.forEach((it,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',it.n);
+      if(k==='kvas'){ b.className='lb'; b.innerHTML=`<img src="img/${it.img}-lbl.webp" alt="">`; } else b.innerHTML=`<img src="img/${it.img}.webp" alt="">`;
+      b.addEventListener('click',()=>pick(i)); pk.appendChild(b); });
+    pk.scrollLeft=0; ix=-1; pick(0); }
+  function pick(i){ if(i===ix) return; const dir=i>ix?1:-1; ix=i; const L=LINES[ln], it=L.items[i];
+    [...pk.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    const cb=pk.children[i]; if(cb){ const l=cb.offsetLeft-20, r=cb.offsetLeft+cb.offsetWidth+20; if(l<pk.scrollLeft||r>pk.scrollLeft+pk.clientWidth) pk.scrollTo({left:Math.max(0,cb.offsetLeft-pk.clientWidth/2+cb.offsetWidth/2),behavior:red?'auto':'smooth'}); }
+    const [e,t]=BG[it.bg].map(hex), deep=mix(e,[0,0,0],.42);
+    sec.style.setProperty('--mbg',`rgb(${e})`); sec.style.setProperty('--mt',deep.join(' ')); sec.style.setProperty('--md',`rgb(${deep})`); sec.style.setProperty('--mp',`rgb(${mix(t,[255,255,255],.55)})`);
+    try{ paint(it.bg); }catch(_){}   // шов и фон страницы — в цвет вкуса
+    const bi=new Image(); bi.alt=''; bi.src=bgSrc(it.bg); bgw.appendChild(bi);
+    const onB=()=>{ requestAnimationFrame(()=>bi.classList.add('on')); setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },500); };
+    bi.complete?onB():bi.onload=onB;
+    const old=[...stg.children], im=new Image(); im.src=`img/${it.img}.webp`; im.alt=`${L.name} «${it.n}»`; stg.appendChild(im);
+    if(!red){ im.animate([{opacity:0,translate:`${dir*36}px 14px`,rotate:`${dir*4}deg`},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+      old.forEach(o=>o.animate([{opacity:1},{opacity:0,translate:`${-dir*36}px 10px`,rotate:`${-dir*4}deg`}],{duration:260,easing:'ease-in',fill:'forwards'}).finished.then(()=>o.remove())); }
+    else old.forEach(o=>o.remove());
+    h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); }
+  pickLine('mz');
+  // свайп по бутылке — следующий или предыдущий вкус
+  let sx=null; stg.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+  stg.addEventListener('touchend',e=>{ if(sx==null) return; const d=e.changedTouches[0].clientX-sx; sx=null; const n=LINES[ln].items.length;
+    if(Math.abs(d)>40) pick(((ix+(d<0?1:-1))%n+n)%n); },{passive:true});
 })();
 </script>
 <script>

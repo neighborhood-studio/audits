@@ -128,11 +128,35 @@
   #blocksFrame{position:sticky;top:0}
   .after{min-height:60vh;background:#5a1426;color:#f5e8cf;display:grid;place-items:center;font:600 18px/1.4 'Noto Sans',sans-serif;text-align:center;padding:40px}
 
+  .mob{display:none}
   @media (max-width:719px){
-    .top{padding:16px 20px}.menu span{display:none}.contacts .phone,.contacts .mail{display:none}.logo-wrap{width:150px}
-    .ui{top:auto!important;bottom:24px;flex-direction:column;align-items:center;gap:16px;padding:0 20px}
-    .facts{gap:18px;background:rgba(255,248,230,.85);padding:12px 16px;border-radius:18px}
-    .facts b{font-size:17px}.facts span{font-size:12px}
+    /* телефон: шапка — логотип по центру, справа бургер без подложки, соцсети и контакты убраны */
+    .top{grid-template-columns:44px 1fr 44px;align-items:center;padding:12px 14px}
+    .top .menu,.top.mini .menu,.top .menu:hover{grid-column:3;grid-row:1;justify-self:end;width:44px;height:44px;margin:0;padding:0;justify-content:center;background:none!important;color:var(--red)!important}
+    .menu span{display:none}
+    .menu i{width:24px;height:16px;background:linear-gradient(currentColor,currentColor) 0 7px/24px 2px no-repeat}
+    .menu i::before,.menu i::after{width:24px}.menu i::before{top:0}.menu i::after{top:14px}
+    .logo-wrap{grid-column:2;grid-row:1;justify-self:center;width:188px;margin:0}
+    .contacts{display:none}
+    .top.mini{background:rgba(245,232,207,.96)}
+    /* первый экран стоит в потоке страницы: без закрепления и без анимации по прокрутке */
+    .stick{position:relative;top:0!important;background:#2b1a0f}
+    .title{line-height:calc(var(--fs,64px)*1.1);transform:translateY(var(--ty,120px))}
+    .ui{display:none}
+    .prod .badge{display:none}
+    .mob{position:absolute;left:0;right:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 14px}
+    .mob .row{display:flex;gap:10px;width:100%;justify-content:center}
+    .mob .badge{position:relative;left:auto!important;top:auto!important;flex:1;max-width:122px;width:auto!important;opacity:1;transform:none}
+    .mob .bd{height:96px;border-radius:20px;padding:28px 6px 10px;gap:5px;box-shadow:0 8px 18px rgba(20,8,2,.28)}
+    .mob .bd .icw{width:50px;height:50px;top:-25px;margin-left:-25px}
+    .mob .bd .icw::before{inset:4px}
+    .mob .bd .ic{width:24px;height:21px}
+    .mob .bd b{font-size:20px}
+    .mob .bd small{font-size:10.5px;line-height:1.15}
+    .mob .cta{height:58px;padding:0 34px;font-size:18px}
+    .band svg{overflow:hidden}
+    .bandTxt{font-size:30px;letter-spacing:-.01em}
+    .blocks{margin-top:0}
   }
 </style>
 </head>
@@ -223,7 +247,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797362047" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797365327" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -232,6 +256,7 @@
   const hero=$('hero'), stage=$('stage'), rock=$('rock'), haze=$('haze'), prod=$('prod'), title=$('title'), ui=$('ui');
   const badges=[...document.querySelectorAll('.badge')];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOB=innerWidth<720;   // телефон: первый экран в потоке страницы, без закрепления
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -267,7 +292,7 @@
     const k=x=>clamp(x,0,1), outQ5=t=>1-Math.pow(1-t,5);
     veil.style.opacity=(1-outC(k(iT/1.1))).toFixed(3);                                // свет расступается
     const c=outQ5(k(iT/4.6));                                                           // камера медленно отъезжает: от напитков к городу и небу
-    camZ=1+0.42*(1-c); riseY=(1-c)*Math.min(110,vh*0.12);
+    camZ=MOB?1:1+0.42*(1-c); riseY=MOB?0:(1-c)*Math.min(110,vh*0.12);
     sun.style.opacity=(Math.sin(Math.min(1,k(iT/0.8))*Math.PI/2)*(1-outC(k((iT-0.6)/2.4)))*0.85).toFixed(3);
     sun.style.transform=`scale(${(1.9-0.9*c).toFixed(3)})`;
     gI=k((iT-0.35)/3.4);                                                                // трава заходит с краёв кадра и встаёт
@@ -286,7 +311,7 @@
   const stickEl=$('stick');
   // мягкий отпуск: последние полэкрана закрепления первый экран плавно разгоняется от 0 до скорости прокрутки, без рывка
   const softRelease=()=>{ const E=vh*3.45, R=vh*.5, y=scrollY; const top=y<=E-R?0:y<E?-((y-E+R)**2)/(2*R):-R/2; stickEl.style.top=top.toFixed(1)+'px'; };
-  const readScroll=()=>{const total=vh*4.2; softRelease();   // темп анимации прежний
+  const readScroll=()=>{ if(MOB){ target=0; return; } const total=vh*4.2; softRelease();   // темп анимации прежний
   target=reduce?1:clamp(scrollY/Math.max(1,total),0,1)};
   function place(A,sc){
     prod.style.transform=`translate(${vw/2-720*sc}px,${A}px) scale(${sc})`;
@@ -296,6 +321,7 @@
   }
   let DT=1/60;
   function applyScroll(p){
+    if(MOB){ title.style.setProperty('--ty',ty0+'px'); ZK=1; place(A0+riseY,S0); return; }
     const e=ease(clamp(p/0.7,0,1));
     sy+=(scrollY-sy)*(1-Math.exp(-DT/0.04)); if(Math.abs(scrollY-sy)<0.3) sy=scrollY;
     title.style.setProperty('--ty',(ty0-sy*0.45)+'px');
@@ -368,7 +394,29 @@
     heroH=hero.offsetHeight;
     bc.width=bc.height=1; bc.style.display='none'; if(typeof flockPos==='function') try{ flockPos(); }catch(_){}
     makeGrads();
-    buildGrass();}
+    buildGrass();
+    if(MOB) mobLayout(); }
+  /* телефон: бейджи и кнопка — одной группой под напитками; полоса «За что любят» — широкая змейка */
+  let mobEl=null, mobBand=false, mobDirty=true;
+  function mobLayout(){
+    mobDirty=true; ZK=1; place(A0,S0); title.style.setProperty('--ty',ty0+'px');
+    if(!mobEl){ mobEl=document.createElement('div'); mobEl.className='mob'; const row=document.createElement('div'); row.className='row';
+      [1,0,2].forEach(i=>{ const b=badges[i]; b.style.opacity='1'; b.style.transform='none'; row.appendChild(b); });
+      mobEl.append(row, ui.querySelector('.cta')); stickEl.appendChild(mobEl); }
+    const st=stickEl.getBoundingClientRect().top, bot=Math.max(...[...document.querySelectorAll('#stage .lbl')].map(l=>l.getBoundingClientRect().bottom))-st;
+    const top=Math.round(bot+44); mobEl.style.top=top+'px';
+    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+150*k+22);
+    hero.style.setProperty('--fh',FH+'px'); hero.style.setProperty('--H',FH+'px');
+    { const f=$('fadeout'); f.style.top=Math.round(bot-40)+'px'; f.style.height=Math.max(0,FH-bot+40)+'px'; }
+    heroH=hero.offsetHeight;
+    if(!mobBand){ mobBand=true;
+      bandSvg.setAttribute('viewBox','0 0 390 200');
+      arcEl.setAttribute('d','M-40 70 C60 20 140 20 200 75 S340 140 440 80'); arcEl.setAttribute('stroke-width','58');
+      document.getElementById('arcT').setAttribute('d','M-40 80 C60 30 140 30 200 85 S340 150 440 90');
+      bandSvg.querySelector(':scope > path').setAttribute('d','M-40 99 C60 49 140 49 200 104 S340 169 440 109 L440 200 L-40 200 Z');
+      markEls.forEach(m=>{ m.setAttribute('width',24); m.setAttribute('height',24); m.setAttribute('x',-12); m.setAttribute('y',-12); });
+      arcLen=arcEl.getTotalLength(); measure(); }
+  }
 
   /* трава: стебли и колоски, колышутся порывами ветра */
   function makeGrads(){
@@ -570,7 +618,7 @@
   const markEls=[...bandMarks.children]; let bandLast=null, bandP=0, sepAt=null;
   /* Safari: getSubStringLength/getStartPositionOfChar у текста на дуге падают для букв за краем пути — поэтому
      длины меряем один раз на невидимой прямой строке, а знаки ставим по самой дуге (getPointAtLength) */
-  const arcEl=document.getElementById('arc'), arcLen=arcEl.getTotalLength();
+  const arcEl=document.getElementById('arc'); let arcLen=arcEl.getTotalLength();
   const measure=()=>{ const str=bandTp.textContent, ns='http://www.w3.org/2000/svg', t=document.createElementNS(ns,'text');
     t.setAttribute('class','bandTxt'); t.style.letterSpacing='0'; t.setAttribute('x','0'); t.setAttribute('y','-9999'); t.setAttribute('visibility','hidden'); t.textContent=str; bandSvg.appendChild(t);
     const ls=parseFloat(getComputedStyle(bandText).letterSpacing)||0, L=n=>t.getSubStringLength(0,n)+n*ls;   // разрядку добавляем сами: Safari её в замер не включает
@@ -583,7 +631,7 @@
     const k=clamp((vh-r.top)/(vh+r.height),0,1);          // 0 — полоса появилась снизу, 1 — ушла вверх
     // в финальном кадре первого экрана фраза читается целиком слева: «За что Роданику любят покупатели ✺»
     const restTop=r.top+scrollY-(heroH-vh), kRest=clamp((vh-restTop)/(vh+r.height),0,1);
-    const o=Math.round((300-bandP+(kRest-k)*600)*4)/4; if(o===bandLast) return; bandLast=o;
+    const o=MOB?Math.round((24-(performance.now()/1000*52)%bandP)*4)/4:Math.round((300-bandP+(kRest-k)*600)*4)/4; if(o===bandLast) return; bandLast=o;   // телефон: строка бежит сама, ровно и быстро
     bandTp.setAttribute('startOffset',o);
     markEls.forEach((el,m)=>{ const along=o+(sepAt?sepAt[m]:-1e4);
       if(along<30||along>arcLen-30){ el.setAttribute('visibility','hidden'); return; }
@@ -613,7 +661,9 @@
     const dt=Math.min(0.05,(now-last)/1000); last=now; DT=dt; try{ band(); }catch(_){} intro(now);
     cur+=(target-cur)*(1-Math.exp(-dt/0.05));  // почти вплотную за прокруткой: сцена не догоняет и не дёргается
     const y=scrollY, inHero=y<heroH;             // ниже первого блока сцену не перерисовываем
-    if(inHero||!iDone||Math.abs(target-cur)>0.0005){
+    if(MOB){ if(!iDone||mobDirty){ applyScroll(0); mobDirty=false; }
+      if(y<heroH){ const t=now/1000; drawGrass(reduce?0:t); try{ drawBirds(reduce?4:t); }catch(_){} } }
+    else if(inHero||!iDone||Math.abs(target-cur)>0.0005){
       applyScroll(cur);
       // трава часть сцены: после закрепления уезжает вместе с ней, без отдельного сдвига
       const t=now/1000; drawGrass(reduce?0:t); try{ drawBirds(reduce?4:t); }catch(_){}
@@ -633,7 +683,7 @@
     else {                                           // меню спрятано: отсчёт от самой нижней точки
       if(d<-90){ topBar.classList.remove('hide'); lastY=y; } else if(d>0) lastY=y; }
   },{passive:true});
-  addEventListener('resize',layout);
+  let lastW=innerWidth; addEventListener('resize',()=>{ if(MOB&&innerWidth===lastW) return; lastW=innerWidth; layout(); });   // телефон: панель Safari меняет высоту окна — сцену не перестраиваем
   layout(); cur=target; requestAnimationFrame(tick);
 })();
 </script>
