@@ -163,7 +163,7 @@
     .band svg{bottom:calc(-150px*var(--bk,1))}   /* лента уходит наискосок вниз — на второй блок */
     .mob .cta{width:min(300px,80vw);justify-content:center;height:58px;padding:0;margin-top:10px;font-size:18px}
     .band svg{overflow:hidden}
-    .bandTxt{font-size:29px;letter-spacing:0}
+    .bandTxt{font-size:34px;letter-spacing:0}
     .blocks{margin-top:0}
     #blocksFrame{position:relative;top:0!important}
   }
@@ -256,7 +256,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797373734" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797373912" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -420,7 +420,7 @@
     { let ex=$('sext'); if(!ex){ ex=document.createElement('div'); ex.id='sext'; ex.setAttribute('aria-hidden','true'); stage.after(ex); }
       const sz=Ss, tx=vw/2-736*sz, ty=A0+716*S0-752*sz;
       ex.style.transform=`translate(${tx}px,${ty+(1370+1320)*sz-2}px) scale(${sz},${-sz})`; }
-    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+230*k);   // от кнопки до ленты столько же воздуха, сколько от ленты до блока 2   // лента слева выше всего — кнопка остаётся над ней
+    const k=vw/390; FH=Math.round(top+mobEl.offsetHeight+255*k);   // от кнопки до ленты столько же воздуха, сколько от ленты до блока 2   // лента слева выше всего — кнопка остаётся над ней
     document.querySelector('.band').style.setProperty('--bk',k);
     hero.style.setProperty('--fh',FH+'px'); hero.style.setProperty('--H',FH+'px');
     $('fadeout').style.display='none';   // без тёмной полупрозрачной подложки
@@ -429,10 +429,10 @@
       // змейка: слева над фото, наискосок вниз — дальше идёт уже по второму блоку
       const D='M-60 92 C50 64 140 72 210 118 S330 206 460 196';
       bandSvg.setAttribute('viewBox','0 0 390 340');
-      arcEl.setAttribute('d',D); arcEl.setAttribute('stroke-width','58');
-      document.getElementById('arcT').setAttribute('d',D); bandText.setAttribute('dy','10.4');   // текст по оси ленты: сдвиг поперёк пути, без перекоса на изгибах
+      arcEl.setAttribute('d',D); arcEl.setAttribute('stroke-width','66');
+      document.getElementById('arcT').setAttribute('d',D); bandText.setAttribute('dy','12');   // текст по оси ленты: сдвиг поперёк пути, без перекоса на изгибах
       bandSvg.querySelector(':scope > path').setAttribute('d','M-60 121 C50 93 140 101 210 147 C235 163 258 180 285 194 L285 196 L-60 196 Z');
-      markEls.forEach(m=>{ m.setAttribute('width',24); m.setAttribute('height',24); m.setAttribute('x',-12); m.setAttribute('y',-12); });
+      markEls.forEach(m=>{ m.setAttribute('width',34); m.setAttribute('height',34); m.setAttribute('x',-17); m.setAttribute('y',-17); });
       arcLen=arcEl.getTotalLength(); measure(); }
   }
 
@@ -631,8 +631,8 @@
   // бегущая строка: смещение прямо от прокрутки (без догоняющего сглаживания — не «подтормаживает»),
   // между фразами — знак из логотипа, ставится по точке и наклону буквы-разделителя
   const bandText=document.getElementById('bandText'), bandMarks=document.getElementById('bandMarks');
-  if(MOB){ const S='\u2002\u2002\u2002'; bandTp.textContent=('ЗА\u00a0ЧТО'+S+'РОДАНИКУ'+S+'ЛЮБЯТ'+S+'ПОКУПАТЕЛИ'+S).repeat(5); }
-  const sepIdx=[]; {const str=bandTp.textContent; for(let i=1;i<str.length-1;i++) if(str[i]==='\u2002'&&str[i+1]==='\u2002'&&str[i-1]==='\u2002') sepIdx.push(i);}
+  if(MOB){ const S='\u2002\u2002\u2002\u2002\u2002'; bandTp.textContent=('ЗА\u00a0ЧТО РОДАНИКУ ЛЮБЯТ ПОКУПАТЕЛИ'+S).repeat(4); }   // телефон: один знак между повторами фразы
+  const sepIdx=[]; {const str=bandTp.textContent; let i=0; while(i<str.length){ if(str[i]==='\u2002'){ let j=i; while(j<str.length&&str[j]==='\u2002') j++; if(j-i>=3) sepIdx.push(i+((j-i)>>1)); i=j; } else i++; } }   // знак — в середине каждого пропуска
   bandMarks.innerHTML=sepIdx.map(()=>'<use href="#mark" width="50" height="50" x="-25" y="-25"/>').join('');
   const markEls=[...bandMarks.children]; let bandLast=null, bandP=0, sepAt=null;
   /* Safari: getSubStringLength/getStartPositionOfChar у текста на дуге падают для букв за краем пути — поэтому
@@ -650,7 +650,7 @@
     const k=clamp((vh-r.top)/(vh+r.height),0,1);          // 0 — полоса появилась снизу, 1 — ушла вверх
     // в финальном кадре первого экрана фраза читается целиком слева: «За что Роданику любят покупатели ✺»
     const restTop=r.top+scrollY-(heroH-vh), kRest=clamp((vh-restTop)/(vh+r.height),0,1);
-    const o=MOB?Math.round((24-(performance.now()/1000*44)%bandP)*4)/4:Math.round((300-bandP+(kRest-k)*600)*4)/4; if(o===bandLast) return; bandLast=o;   // телефон: строка бежит сама, ровно и быстро
+    const o=MOB?+(24-(performance.now()/1000*38)%bandP).toFixed(2):Math.round((300-bandP+(kRest-k)*600)*4)/4; if(o===bandLast) return; bandLast=o;   // телефон: строка бежит сама, ровно и быстро
     bandTp.setAttribute('startOffset',o);
     markEls.forEach((el,m)=>{ const along=o+(sepAt?sepAt[m]:-1e4);
       if(along<30||along>arcLen-30){ el.setAttribute('visibility','hidden'); return; }
@@ -668,11 +668,12 @@
     const p=(pinTop-(blocksSec.getBoundingClientRect().top+inf.vy))/inf.extra; cw.rodScene(p); }
   // блоку 2 внутри рамки нужна прокрутка страницы: отдаём верх рамки и высоту окна раз в кадр, только когда меняются
   let lastFT=null, sQ=false;
-  function sendScroll(force){ const t=Math.round(blocksFrame.getBoundingClientRect().top), h=innerHeight; scene(); { const cw=blocksFrame.contentWindow; try{ cw&&cw.rodWave&&cw.rodWave(scrollY); }catch(_){} }   // волне перед каталогом — прокрутка страницы каждый кадр
+  function sendScroll(force){ if(MOB&&!force) return;   // телефон: блок 2 статичный, прокрутку в рамку не передаём
+    const t=Math.round(blocksFrame.getBoundingClientRect().top), h=innerHeight; scene(); { const cw=blocksFrame.contentWindow; try{ cw&&cw.rodWave&&cw.rodWave(scrollY); }catch(_){} }   // волне перед каталогом — прокрутка страницы каждый кадр
     if(!force&&t===lastFT) return; lastFT=t; const cw=blocksFrame.contentWindow; if(!cw) return;
     try{ cw.dispatchEvent(new cw.MessageEvent('message',{data:{rodScroll:t,vh:h}})); }catch(_){ cw.postMessage({rodScroll:t,vh:h},'*'); } }   // в том же кадре, без очереди сообщений
   addEventListener('scroll',()=>{ if(sQ) return; sQ=true; requestAnimationFrame(()=>{ sQ=false; sendScroll(); }); },{passive:true});
-  addEventListener('resize',()=>sendScroll(true)); blocksFrame.addEventListener('load',()=>sendScroll(true));
+  { let rw=innerWidth; addEventListener('resize',()=>{ if(MOB&&innerWidth===rw) return; rw=innerWidth; sendScroll(true); }); }   /* панель Safari меняет высоту — блок 2 не трогаем */ blocksFrame.addEventListener('load',()=>sendScroll(true));
   let last=performance.now();
   function tick(now){
     requestAnimationFrame(tick);   // следующий кадр заказан заранее: ошибка в кадре не останавливает сцену

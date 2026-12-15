@@ -321,7 +321,7 @@
   html.lphn .crd .body .tl,html.lphn .crd .body .tf{right:48px;white-space:normal}
   html.lphn .crd .vbox.lv{--lvy:250px!important;--lvf:430px!important}
   html.lphn .crd .body .tq,html.lphn .crd .body .tf{text-wrap:balance}   /* подписи ровными строками, без «гармошки» */
-  html.lphn .crd .body .tf{right:30px;top:calc(71px + 15px / var(--s,1))}
+  html.lphn .crd .body .tf{right:16px;left:calc(292px + 14px / var(--s,1));top:calc(71px + 4px / var(--s,1))}
   html.lphn .crd .body.bk .bm{transform-origin:50% 50%;transform:translateY(18px) scale(1.12)}   /* фото кваса закрывает карточку целиком, без полосы */
   /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
   #mcat{display:none}
@@ -333,6 +333,7 @@
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
   #mcat .mpat>*{position:absolute;inset:0;background-position:50% 0;background-size:720px 400px;background-repeat:repeat-y;opacity:0;transition:opacity .9s ease}
+  #mcat .mpat>.mp-l{background-size:1060px 588px;background-repeat:no-repeat;background-position:50% 26%}   /* лимонады: один логотип, крупнее */
   #mcat[data-line="mz"] .mp-r{opacity:.2} #mcat[data-line="kvas"] .mp-g{opacity:1} #mcat[data-line="lim"] .mp-l{opacity:1}
   #mcat .mrun{position:absolute;left:0;top:4px;height:40px;border-radius:20px;background:var(--mp,#FFE2B8);transition:transform .45s cubic-bezier(.3,1,.4,1),width .45s cubic-bezier(.3,1,.4,1),background-color .5s ease}
   #mcat h2{position:relative;left:auto;top:auto;width:auto;margin:0 20px;text-align:center;font-weight:700;font-size:36px;line-height:1.04;letter-spacing:-.03em;text-transform:uppercase}
@@ -1010,6 +1011,7 @@ paint(15);
     kickL(); }
   addEventListener('message',e=>{ const d=e.data; if(d&&d.rodScroll!=null){ fTop=d.rodScroll; fvh=d.vh||fvh; check(); } });
   addEventListener('resize',check);
+  if(innerWidth<720) setTimeout(()=>window.rodCatPreload&&window.rodCatPreload(),2500);
   if(!inPage) kickL();
 })();
 
