@@ -222,7 +222,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797360083" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797360324" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -537,6 +537,7 @@
   flockV.setAttribute('aria-hidden','true'); flockV.id='flockV';
   flockV.style.cssText='position:absolute;left:0;top:0;width:10px;height:auto;opacity:.9;pointer-events:none;visibility:hidden;will-change:transform';
   $('birds').after(flockV);
+  flockV.addEventListener('error',()=>{ flockV.style.display='none'; });   // ролик не открылся — просто без птиц, сцена не стоит
   flockV.addEventListener('loadedmetadata',()=>{flockV.playbackRate=0.85});
   const FVW=768,FVH=432, F_END=3.88, F_PAUSE=6000;   // ролик начинается с бывших 0,15 с
   let fWait=false, fStarted=false;
