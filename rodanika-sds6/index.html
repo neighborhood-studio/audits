@@ -163,6 +163,7 @@
     .band svg{bottom:calc(-150px*var(--bk,1))}   /* лента уходит наискосок вниз — на второй блок */
     .mob .cta{width:min(300px,80vw);justify-content:center;height:58px;padding:0;margin-top:10px;font-size:18px;opacity:0;translate:0 26px;transition:opacity .5s ease .24s,translate .7s cubic-bezier(.2,.8,.2,1) .24s,background-color .2s}
     .mob .cta.in{opacity:1;translate:0 0}
+    .mob.off *{animation-play-state:paused!important}
     .band svg{overflow:hidden}
     .bandTxt{font-size:34px;letter-spacing:0}
     .blocks{margin-top:0}
@@ -257,7 +258,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797374666" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797374756" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -415,7 +416,8 @@
       [1,0,2].forEach(i=>{ const b=badges[i]; b.style.opacity=''; b.style.transform=''; b.querySelectorAll('small br').forEach(r=>r.replaceWith(' ')); row.appendChild(b); });
       mobEl.append(row, ui.querySelector('.cta')); stickEl.appendChild(mobEl);
       const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -12% 0px'});
-      [...row.children,mobEl.querySelector('.cta')].forEach(b=>b&&io.observe(b)); }
+      [...row.children,mobEl.querySelector('.cta')].forEach(b=>b&&io.observe(b));
+      new IntersectionObserver(es=>es.forEach(e=>mobEl.classList.toggle('off',!e.isIntersecting))).observe(mobEl); }   // иконки бейджей не анимируются, когда первый экран ушёл
     const st=stickEl.getBoundingClientRect().top, bot=Math.max(...[...document.querySelectorAll('#stage .lbl')].map(l=>l.getBoundingClientRect().bottom))-st;
     const top=Math.round(bot+44); mobEl.style.top=top+'px';
     { let ex=$('sext'); if(!ex){ ex=document.createElement('div'); ex.id='sext'; ex.setAttribute('aria-hidden','true'); stage.after(ex); }
