@@ -363,7 +363,9 @@
   #mcat .mpick button{flex:none;transition:background-color .25s,box-shadow .25s;width:42px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .2s,box-shadow .2s}
   #mcat .mpick button[aria-pressed="true"]{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,243,226,.85)}
   #mcat .mpick img{max-height:38px;max-width:30px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-  #mcat .mpick .lb img{width:36px;height:44px;max-height:none;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #mcat .mpick .lb img{width:42px;height:50px;max-width:none;max-height:none;object-fit:cover;border-radius:12px;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #mcat .mpick button.lb{background:none;overflow:hidden;opacity:.62;transition:opacity .2s,transform .2s}
+  #mcat .mpick button.lb[aria-pressed="true"]{box-shadow:none;opacity:1;transform:translateY(-3px)}
 </style>
 <style id="embed">#hero{display:none!important}#loveH{display:none!important}.note{display:none!important}html,body{overflow:hidden!important}</style>
 <script>(()=>{const send=()=>{if(!document.body)return;const h=Math.floor(Math.max(0,...[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect().bottom+scrollY)));parent.postMessage({rodH:h},'*')};addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);setInterval(send,1500)})()</script>
@@ -1291,14 +1293,14 @@ if(embedded) parent.postMessage({rodWant:1},'*');
   let ln=null, ix=-1, pickTok=0;
   // брызги вокруг бутылки: точка бутылки на фоне и масштаб как на компьютере (сцена 1440×799, фон 1600×900 «cover», затем scale(es))
   // ADJ — поправка отдельных фонов, где композиция брызг смещена относительно бутылки: [сдвиг по x, по y в долях бутылки, масштаб]
-  const ADJ={};
+  const ADJ={2:[-15,0,1],4:[-20,0,1]};   // окрошечный и зимний: брызги левее, в px
   // центр композиции брызг на каждом фоне (замерено по картинкам): бутылку ставим ровно в него — без дыр с одной стороны
   const CEN={1: [0.491, 0.738], 2: [0.484, 0.671], 3: [0.486, 0.644], 4: [0.482, 0.662], 5: [0.499, 0.711], 6: [0.49, 0.682], 7: [0.481, 0.684], 8: [0.5, 0.631], 9: [0.485, 0.702], 10: [0.438, 0.582], 11: [0.479, 0.576], 12: [0.479, 0.524], 13: [0.479, 0.544], 14: [0.496, 0.551], 15: [0.484, 0.527], 16: [0.492, 0.562], 17: [0.498, 0.516], 18: [0.478, 0.516], 19: [0.498, 0.531], 20: [0.488, 0.549], 21: [0.486, 0.527]};
   const SPL=1.32;   // брызги и фрукты крупнее бутылки — могут заходить за края
   function fitBg(it,el){ const L=LINES[ln]; el=el||bgw.querySelector('img:last-child'); if(!el) return;
     const isCan=it.img.startsWith('m-'), hp=isCan?.85:.97, tp=isCan?.08:.03, h=stg.offsetHeight*hp, cy=stg.offsetTop+stg.offsetHeight*tp+h/2, cx=stg.offsetLeft+stg.offsetWidth/2;
     const a=ADJ[it.bg]||[0,0,1], H=h/(L.h/(810*L.es))*a[2]*SPL, W=H*16/9, u=CEN[it.bg][0], v=CEN[it.bg][1];
-    Object.assign(el.style,{width:W+'px',height:H+'px',left:(cx-u*W+a[0]*h)+'px',top:(cy-v*H+a[1]*h)+'px'}); }
+    Object.assign(el.style,{width:W+'px',height:H+'px',left:(cx-u*W+a[0])+'px',top:(cy-v*H+a[1]*h)+'px'}); }
   const refit=()=>{ if(ln&&ix>=0) bgw.querySelectorAll('img').forEach(e=>fitBg(LINES[ln].items[ix],e)); }; addEventListener('resize',refit); addEventListener('load',refit); setTimeout(refit,800);
   // ровные строки: самая узкая ширина, при которой число строк не растёт
   function balance(el){ el.style.maxWidth=''; const H=el.offsetHeight, W=el.offsetWidth; let lo=W*.4, hi=W;
@@ -1323,7 +1325,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     pk.scrollLeft=0; ix=-1; pick(0,first?0:dn,!first); }
   function pick(i,d0,fromLine){ if(i===ix) return; const dir=d0||(i>ix?1:-1); ix=i; const L=LINES[ln], it=L.items[i];
     [...pk.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-    const cb=pk.children[i]; if(cb){ const l=cb.offsetLeft-20, r=cb.offsetLeft+cb.offsetWidth+20; if(l<pk.scrollLeft||r>pk.scrollLeft+pk.clientWidth) pk.scrollTo({left:Math.max(0,cb.offsetLeft-pk.clientWidth/2+cb.offsetWidth/2),behavior:red?'auto':'smooth'}); }
+    const cb=pk.children[i]; if(cb){ pk.scrollTo({left:Math.max(0,cb.offsetLeft-pk.clientWidth/2+cb.offsetWidth/2),behavior:red?'auto':'smooth'}); }
     const [e,t]=BG[it.bg].map(hex), deep=mix(e,[0,0,0],.42);
     sec.style.setProperty('--mbg',`rgb(${e})`); sec.style.setProperty('--mt',deep.join(' ')); sec.style.setProperty('--md',`rgb(${deep})`); sec.style.setProperty('--mp',`rgb(${mix(t,[255,255,255],.55)})`);
     try{ paint(it.bg); }catch(_){}   // шов и фон страницы — в цвет вкуса
