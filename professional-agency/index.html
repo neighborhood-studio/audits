@@ -495,6 +495,24 @@ h1 .l3{font-style:italic;color:#BEB8B1}
   .svc-card{min-height:293px}
   .hero-in{padding-bottom:130px}
 }
+
+/* ===== r19: планшеты ===== */
+@media (max-width:900px) and (min-width:601px){
+  .hero{--below:215px}
+  .side p{padding-left:0;margin-left:auto;margin-right:auto;text-align:center;max-width:none}
+  .svc{margin-top:calc(clamp(80px,12svh,130px) + 40px)}
+  .svc-head{margin-bottom:30px}
+  .svc-head b{font-size:40px}
+  .svc-card{min-height:320px}
+  .hero-in{padding-bottom:160px}
+}
+@media (max-width:1180px) and (min-width:901px){
+  .side p{font-size:20px;line-height:1.5;white-space:normal;max-width:26em}
+  .side p br{display:inline}
+  .svc-head{display:flex;margin-bottom:28px}
+  .svc-head b{text-transform:uppercase;letter-spacing:.03em;font-size:34px;font-weight:300}
+  .svc{margin-top:calc(clamp(80px,12svh,130px) + 80px)}
+}
 </style>
 <style>
 /* ---------- Прелоадер: печать рисуется пером, ставится подпись, печать уезжает в шапку ---------- */
@@ -662,7 +680,7 @@ html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.16);filter:brig
 /* вертикальный планшет: Илья ниже и мельче */
 @media (min-width:601px){
   html.hero-tall .hero .hero-media > img{object-position:51% 40%;transform-origin:51% 40%}
-  html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.1)}
+  html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.26)}
 }
 @media (prefers-reduced-motion: reduce){
   .hero .hero-media > img,.hero h1 .ln > b,.hero .side p,.hero .ctas .btn,.hero .top{transform:none!important;filter:none!important;opacity:1!important;transition:opacity .4s!important}
@@ -865,6 +883,42 @@ window.__pre = (ready) => {
 </script>
 
 <script>
+
+// планшеты: лесенка заголовка по буквам
+(() => {
+  const h = document.querySelector('.hero h1'); if (!h) return;
+  const L = [1, 2, 3].map(i => h.querySelector('.l' + i));
+  const at = (el, test, nth = 0) => { // прямоугольник n-го символа, подходящего под test
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 0;
+    while ((n = w.nextNode())) for (let i = 0; i < n.data.length; i++) if (test(n.data[i]) && k++ === nth) {
+      const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect(); }
+    return null;
+  };
+  const run = () => {
+    L.forEach(l => l.style.removeProperty('padding-left'));
+    const w = innerWidth; if (w > 1180 || w < 601) return;
+    const x0 = h.getBoundingClientRect().left;
+    if (w <= 900) {
+      const o = at(L[0], c => /о/i.test(c)), k = at(L[0], c => /к/i.test(c));
+      if (!o || !k) return;
+      const x = (o.right + k.left) / 2;
+      L[1].style.paddingLeft = '0px';
+      const s2 = at(L[1], c => /\S/.test(c)).left;
+      L[1].style.paddingLeft = Math.max(0, x - s2) + 'px';
+      const e2 = at(L[1], c => /е/i.test(c));
+      L[2].style.paddingLeft = '0px';
+      const e3 = at(L[2], c => /е/i.test(c));
+      L[2].style.paddingLeft = Math.max(0, e2.left - e3.left) + 'px';
+    } else {
+      const end = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, r = null;
+        while ((n = w.nextNode())) for (let i = 0; i < n.data.length; i++) if (/\S/.test(n.data[i])) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); r = g.getBoundingClientRect(); }
+        return r ? r.right : 0; };
+      L[2].style.paddingLeft = '0px';
+      L[2].style.paddingLeft = Math.max(0, end(L[0]) - end(L[2])) + 'px';
+    }
+  };
+  addEventListener('resize', run); addEventListener('load', run); document.fonts && document.fonts.ready.then(run); setTimeout(run, 300);
+})();
 // телефон и вертикальный планшет: заголовок гаснет при скролле, «Чем поможем» и карточки зажигаются
 (() => {
   const mq = matchMedia('(max-width:900px)'), hero = document.getElementById('hero'), svc = document.querySelector('.hero .svc');
