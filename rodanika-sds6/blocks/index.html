@@ -327,6 +327,13 @@
   /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
   #mcat{display:none}
   html.lphn #fit{display:none!important}
+  /* телефон: подписи карточек подъезжают снизу; каталог — заголовок, линейки, товар, описание, ряд, кнопка по очереди */
+  html.rvph .crd .body .tx{opacity:0;translate:0 26px;transition:opacity .6s ease,translate .9s cubic-bezier(.2,.9,.25,1)}
+  html.rvph .crd .body .tx.rin{opacity:1;translate:0 0}
+  html.rvph #mcat>h2,html.rvph #mcat>.mtabs,html.rvph #mcat>.mst,html.rvph #mcat>.minfo,html.rvph #mcat>.mpick,html.rvph #mcat>.mcta{opacity:0;translate:0 34px;transition:opacity .6s ease,translate 1s cubic-bezier(.2,.9,.25,1)}
+  html.rvph #mcat>.mtabs{transition-delay:.1s} html.rvph #mcat>.mst{transition-delay:.2s} html.rvph #mcat>.minfo{transition-delay:.32s} html.rvph #mcat>.mpick{transition-delay:.42s} html.rvph #mcat>.mcta{transition-delay:.52s}
+  html.rvph #mcat>.mbg{opacity:0;transition:opacity 1s ease .2s} html.rvph #mcat.rin>.mbg{opacity:1}
+  html.rvph #mcat.rin>h2,html.rvph #mcat.rin>.mtabs,html.rvph #mcat.rin>.mst,html.rvph #mcat.rin>.minfo,html.rvph #mcat.rin>.mpick,html.rvph #mcat.rin>.mcta{opacity:1;translate:0 0}
   html.lphn #love *{will-change:auto!important}
   html.lphn .crd .bd-pad{filter:none}
   html.lphn #love .org{display:none}
@@ -1086,7 +1093,7 @@ function frame(t){
   const vis=still||(lt<vh+40&&lt+H>-40);
   // фраза
   const stTop=still?0:lt+38*K;
-  if(!shown&&(still||stTop<vh*.9)){ shown=true; st.classList.add('in'); }
+  if(!shown&&!PHN&&(still||stTop<vh*.9)){ shown=true; st.classList.add('in'); }
   else if(shown&&!still&&stTop>vh*1.02){ shown=false; st.classList.remove('in'); }
   // карточки
   cards.forEach((c,i)=>{ let e=1, o=1;
@@ -1109,6 +1116,15 @@ function frame(t){
 }
 function kick(){ if(!running){ running=true; requestAnimationFrame(frame);} }
 if(!reduce&&embedded&&!PHN) st.classList.add('anim');
+/* телефон: те же появления, что на компьютере, но по появлению на экране (наблюдатель считает от окна телефона, прокрутку из родителя не ждём).
+   Один раз: слова заголовка выезжают, пилюли раскрываются; подписи карточек подъезжают; каталог собирается по очереди. */
+if(!reduce&&PHN&&'IntersectionObserver' in window){
+  st.classList.add('anim'); document.documentElement.classList.add('rvph');
+  const once=(el,cls,th)=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add(cls); io.unobserve(e.target); } }),{threshold:th}); io.observe(el); };
+  once(st,'in',.2);
+  love.querySelectorAll('.crd .body .tx').forEach(t=>once(t,'rin',.4));
+  const mc=document.getElementById('mcat'); if(mc) once(mc,'rin',.12);
+}
 const vid=love.querySelector('.cv-vid'); let vidOn=false;
 // после броска: бутылка плавает по кругу — два одинаковых ролика сменяют друг друга наплывом
 
