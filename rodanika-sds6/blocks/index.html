@@ -333,6 +333,8 @@
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
   html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:178px 0 70px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
   #mcat .mbg{position:absolute;inset:0;pointer-events:none}
+  /* бутылка, тени и подписи всегда на своём слое: Safari не перерисовывает тень заново в конце анимации (был скачок резкости) */
+  #mcat .mst img,#mcat .minfo,#mcat .mbg img{will-change:transform,opacity}
   #mcat .mbg img{position:absolute;max-width:none;object-fit:cover;opacity:0;transition:opacity .5s ease;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
   #mcat .mbg img.on{opacity:1}
   #mcat .mpat{position:absolute;inset:0;pointer-events:none}
@@ -1334,8 +1336,10 @@ if(embedded) parent.postMessage({rodWant:1},'*');
     const ready=i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{ if(i.complete) r(); else i.onload=i.onerror=r; });
     h3.textContent=it.n.replace('-','‑'); dp.textContent=nb(it.d); balance(dp); mf.innerHTML=FACTS(L,it);
     Promise.all([ready(bi),ready(im)]).then(()=>{ if(tok!==pickTok) return;
-    bgw.appendChild(bi); fitBg(it,bi); requestAnimationFrame(()=>bi.classList.add('on'));
-    setTimeout(()=>{ let p=bi.previousElementSibling; while(p){ const q=p.previousElementSibling; p.remove(); p=q; } },520);
+    // старый фон гаснет одновременно с появлением нового (раньше он исчезал рывком в конце — по краям был виден скачок свечения)
+    const prev=[...bgw.children]; bgw.appendChild(bi); fitBg(it,bi);
+    requestAnimationFrame(()=>{ bi.classList.add('on'); prev.forEach(e=>e.classList.remove('on')); });
+    setTimeout(()=>prev.forEach(e=>e.remove()),620);
     stg.appendChild(im);
     // смена вкуса плавнее: новая бутылка выплывает сбоку, старая уходит с затуханием; при смене линейки — поднимается снизу, как на компьютере
     if(it.img.startsWith('m-')) im.classList.add('can');
