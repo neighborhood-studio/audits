@@ -301,6 +301,12 @@
   /* воздух над каталогом: фон от самой волны, ниже опущено только содержимое */
   #stage > :is(#env,.shade,#cans,#tip,h2,.tabs,.card,.list){translate:0 162px}
   #seam svg{display:block;width:100%;height:100%;transform:scaleY(-1)}
+  /* телефон: блок 2 в своей сетке 462 px — заголовок на весь экран, ролик во всю ширину, карточки столбиком */
+  html.ph #love{height:calc((var(--lh,856px) + var(--pin,0px))*var(--kl))}
+  html.ph #love .cv{width:462px;height:var(--lh,856px);transform:scale(var(--kl))}
+  html.ph #love .st{left:20px;top:64px;width:422px;font-size:50px;line-height:1.06;letter-spacing:-.025em}
+  html.ph #love .st br{display:none}
+  html.ph #love .org{display:none}
 </style>
 <style id="embed">#hero{display:none!important}#loveH{display:none!important}.note{display:none!important}html,body{overflow:hidden!important}</style>
 <script>(()=>{const send=()=>{if(!document.body)return;const h=Math.floor(Math.max(0,...[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect().bottom+scrollY)));parent.postMessage({rodH:h},'*')};addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);setInterval(send,1500)})()</script>
@@ -954,6 +960,17 @@ document.fonts.ready.then(()=>{ setLine('mz'); envFx=true; });
 (()=>{
 const love=document.getElementById('love'), st=document.getElementById('loveSt'), box=document.createElement('div');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, embedded=parent!==window;
+const PH=innerWidth<720, LW=PH?462:1440, LK=()=>document.documentElement.clientWidth/LW;   // телефон: своя сетка блока шириной 462
+const setKL=()=>document.documentElement.style.setProperty('--kl',LK()); setKL(); addEventListener('resize',setKL);
+if(PH){ document.documentElement.classList.add('ph');
+  st.querySelectorAll('br').forEach(b=>b.before(' '));
+  const ck=love.querySelector('.crd.ck'), r=422/500; ck.style.width='422px'; ck.style.height=(593.03*r).toFixed(2)+'px'; ck.style.setProperty('--s',(.804598*r).toFixed(6)); ck.dataset.ps=r;
+  love.querySelectorAll('.crd').forEach(el=>el.style.left='20px');
+  // столбик: заголовок → «100% натуральные» (в неё садится ролик) → квас → семья
+  const lay=()=>{ const y=64+st.offsetHeight+90, c1=love.querySelector('.crd.cl'), c3=love.querySelector('.crd.cf');
+    c1.style.top=y+'px'; ck.style.top=(y+593.03+28)+'px'; c3.style.top=(y+593.03+28+593.03*r+28)+'px';
+    love.style.setProperty('--lh',(y+593.03*2+593.03*r+56+90)+'px'); if(window.rodSceneInfo) dispatchEvent(new Event('resize')); };
+  lay(); document.fonts&&document.fonts.ready.then(lay); addEventListener('load',lay); }
 // слова фразы — по одному, чтобы появлялись лесенкой
 // слова -> буквы в масках: --li строка, --ri случайный порядок внутри слова; картинки — по очереди после букв
 let li=0, pi=0; st.setAttribute('aria-label',st.textContent.replace(/\s+/g,' ').trim());
@@ -978,7 +995,7 @@ const ings=ING.map((o,i)=>{ const el=document.createElement('div'); el.className
   const im=new Image(); im.src='img/ing/'+o.s+'.webp'; im.alt=''; if(o.m) im.style.transform='scaleX(-1)'; im.onerror=()=>el.remove(); el.append(im); box.append(el);
   return Object.assign({el,ph:i*1.7},o); });
 let frTop=null, vh=innerHeight, running=false, shown=false;
-const k=()=>document.documentElement.clientWidth/1440;
+const k=LK;
 const cl=v=>v<0?0:v>1?1:v, eo=p=>1-Math.pow(1-p,3);
 function frame(t){
   const K=k(), lt=frTop==null?null:frTop+love.getBoundingClientRect().top, H=love.offsetHeight;
@@ -991,7 +1008,10 @@ function frame(t){
   // карточки
   cards.forEach((c,i)=>{ let e=1, o=1;
     if(!still){ const y=lt+c.top*K, lag=(c.left>900?.07:c.left>500?.035:0)*vh; const p=cl((vh*.97-lag-y)/(vh*.42)); e=eo(p); o=cl(p*2.4); }
-    if(!love.classList.contains('scn')){ c.el.style.transform=''; c.el.style.opacity=1; } });
+    if(PH&&!still&&!c.el.classList.contains('cl')){   // телефон: квас и семья выезжают снизу по очереди, по ходу прокрутки
+      const y=lt+parseFloat(c.el.style.top)*K, p=cl((vh*.98-y)/(vh*.4)), q=eo(p);
+      c.el.style.transform=`translateY(${((1-q)*90).toFixed(1)}px) rotate(${((1-q)*(c.el.classList.contains('ck')?-3:3)).toFixed(2)}deg)`; c.el.style.opacity=cl(p*2).toFixed(3); }
+    else if(!love.classList.contains('scn')){ c.el.style.transform=''; c.el.style.opacity=1; } });
   // ингредиенты: разлетаются из фразы и плавают с параллаксом
   const b=still?1:eo(cl((vh*.95-stTop)/(vh*.6))), rel=still?0:((lt+H/2)-vh/2)/vh, tt=t/1000;
   ings.forEach(g=>{ const sx=720-g.w/2, sy=60;
@@ -1064,7 +1084,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   sv.querySelectorAll('path,rect,use,image,text,circle,ellipse,polygon,line').forEach(e=>{ if(!keep(e)&&!e.closest('defs,clipPath,mask,pattern')) e.style.visibility='hidden'; });
   const vb=sv.viewBox.baseVal, w=ux1-ux0, h=uy1-uy0; sv.setAttribute('aria-hidden','true'); sv.classList.add('bdg');
   const P=tile.classList.contains('ck')?[311,90,.63,0]:tile.classList.contains('cl')?[164,138,.52,-8]:[146,136,.52,4];   // масштаб подобран так, чтобы главные строки бейджей были одной высоты   // центр в координатах макета, масштаб бейджа на экране — у всех один
-  const sc=P[2]/(parseFloat(tile.style.getPropertyValue('--s'))||1), body=tile.querySelector('.body'); body.append(sv);
+  const sc=P[2]*(+tile.dataset.ps||1)/(parseFloat(tile.style.getPropertyValue('--s'))||1), body=tile.querySelector('.body'); body.append(sv);
   const L=P[0]-(ux0-vb.x)*sc-w*sc/2, T=P[1]-(uy0-vb.y)*sc-h*sc/2;
   sv.style.width=(vb.width*sc)+'px'; sv.style.height=(vb.height*sc)+'px'; sv.style.left=L+'px'; sv.style.top=T+'px';
   sv.style.transformOrigin=`${P[0]-L}px ${P[1]-T}px`; sv.style.transform=P[3]?`rotate(${P[3]}deg)`:'';
@@ -1108,11 +1128,12 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
     else { cvs.style.visibility=''; busy=false; [vid,v2].forEach(v=>{ v.pause(); v.style.transition='none'; v.classList.remove('on'); });
       vid.currentTime=A; v2.currentTime=A-XF; requestAnimationFrame(()=>{ vid.style.transition=v2.style.transition=''; }); } }
   // геометрия (px макета 1440); полный кадр вписывается в окно с полями сверху и снизу
-  const CY=379.5, PT=36, PB=44, CR={x:548,y:83,w:422,h:593.03},   // центр ролика и карточки лимонада совпадают: при сжатии поля сверху и снизу равны
-  R0=24, R1=32*.563218, DY=130*.563218, FADE=260*.563218;
+  let CY=379.5, CR={x:548,y:83,w:422,h:593.03}; const PT=PH?20:36, PB=PH?20:44,   // центр ролика и карточки лимонада совпадают: при сжатии поля сверху и снизу равны
+  R0=PH?0:24, R1=32*.563218, DY=130*.563218, FADE=260*.563218;
   const P1=.7, M1=.7, C0=.3, C1=.72; let M0=0;   /* M0 — первые 50 px закрепления ролик стоит во всю ширину, потом сжимается */       // падение и уменьшение вместе (с ~100 px); карточки — когда ролик сжат на треть
-  const K=()=>document.documentElement.clientWidth/1440, VH=()=>embedded?(vh||innerHeight):innerHeight;
-  const full=()=>{ const h=Math.min(1332*9/16,(VH()-PT-PB)/K()), w=h*16/9; return {x:(1440-w)/2,y:CY-h/2,w,h}; };
+  const K=LK, VH=()=>embedded?(vh||innerHeight):innerHeight;
+  const full=()=>{ if(PH){ CR={x:20,y:parseFloat(card.style.top),w:422,h:593.03}; CY=CR.y+CR.h/2; const h=Math.min(640,(VH()-PT-PB)/K()); return {x:0,y:CY-h/2,w:462,h}; }
+    const h=Math.min(1332*9/16,(VH()-PT-PB)/K()), w=h*16/9; return {x:(1440-w)/2,y:CY-h/2,w,h}; };
   const side=[...love.querySelectorAll('.crd.ck,.crd.cf')], extras=[...card.querySelectorAll('.tx,.cardsvg')];
   const SX=side.map(el=>759-(parseFloat(el.style.left)+parseFloat(el.style.width)/2));
   const L=(a,b,m)=>a+(b-a)*m, cl=v=>v<0?0:v>1?1:v, io=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2, ss=m=>m*m*(3-2*m), eo=p=>1-Math.pow(1-p,3);
@@ -1122,12 +1143,12 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
     const mx=cl((p-M0)/(M1-M0)), m=1-(1-mx)*(1-mx);   // сжатие откликается сразу и мягко садится в карточку
     const x=L(F.x,CR.x,m), y=L(F.y,CR.y,m), w=L(F.w,CR.w,m), h=L(F.h,CR.h,m);
     const rr=L(R0,R1,m).toFixed(2); thr.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${rr}px;clip-path:inset(0 round ${rr}px)`;
-    const fh=L(F.h,CR.h,m), fw=fh*16/9, fx=L(0,(CR.w-fw)/2,m), mo=ss(cl((m-.35)/.65)), fy=L(0,DY,mo), vs=`left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px`;
+    const fh=L(F.h,CR.h,m), fw=fh*16/9, fx=PH?(w-fw)/2:L(0,(CR.w-fw)/2,m), mo=ss(cl((m-.35)/.65)), fy=L(0,DY,mo), vs=`left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px`;
     vid.style.cssText+=';'+vs; v2.style.cssText+=';'+vs; cvs.style.left=fx+'px'; cvs.style.top=fy+'px'; cvs.style.width=fw+'px'; cvs.style.height=fh+'px';
     const fd=FADE*mo;   /* сдвиг и растворение верха — только во второй половине сжатия: пока ролик большой, бутылка влетает ровно с края */ thm.style.webkitMaskImage=thm.style.maskImage=m>.001?`linear-gradient(transparent 0,#000 ${fd.toFixed(1)}px)`:'none';
     const c=cs;
     // боковые карточки непрозрачные, спрятаны под роликом и выезжают из-под него одновременно и симметрично
-    side.forEach((el,i)=>{ const q=ss(c); el.style.opacity='';
+    if(!PH) side.forEach((el,i)=>{ const q=ss(c); el.style.opacity='';
       el.style.transform=`translateX(${(SX[i]*(1-q)).toFixed(1)}px)`; });
     // бейдж и текст проявляются быстро (0,25 с) сразу после брызг, не растягиваются по прокрутке
     const e=ss(be); card.querySelectorAll('.tx,.cardsvg').forEach(el=>{ el.style.opacity=e.toFixed(3); el.style.translate=`0 ${((1-e)*14).toFixed(1)}px`; });
@@ -1151,7 +1172,7 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
     st.style.visibility=f>=1?'hidden':'';
     target=p<0?0:p>PV?PV:p; if(p>-1.5) load(); if(!raf) raf=requestAnimationFrame(tick); };
   window.rodSceneInfo=()=>{ const k=K(), r=love.getBoundingClientRect(); F=full();
-    EX=Math.round(VH()*3); M0=50*k/EX; PV=PV0-100/EX;   /* ролик в средней карточке доигрывает на 100 px прокрутки раньше */ return {vy:r.top+scrollY+F.y*k, pt:Math.round((VH()-F.h*k)/2), extra:EX}; };   // ролик по центру окна
+    EX=Math.round(VH()*(PH?2.2:3)); M0=50*k/EX; PV=PV0-100/EX;   /* ролик в средней карточке доигрывает на 100 px прокрутки раньше */ return {vy:r.top+scrollY+F.y*k, pt:Math.round((VH()-F.h*k)/2), extra:EX}; };   // ролик по центру окна
   addEventListener('resize',()=>{ F=full(); apply(shown); });
   apply(shown); if(!embedded){ load(); }
 })();
