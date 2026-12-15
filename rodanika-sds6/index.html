@@ -98,6 +98,7 @@
 
   .ui{position:absolute;left:0;right:0;z-index:9;top:auto;bottom:var(--ub,120px);display:flex;justify-content:center;opacity:var(--uo,0);transform:translateY(calc((1 - var(--uo,0)) * 20px));pointer-events:none}
   .ui>*{pointer-events:auto}
+  .ui.off>*{pointer-events:none}
   .facts{display:flex;gap:40px;list-style:none}
   .facts b{display:block;font:600 26px/1.1 'Noto Sans',sans-serif;letter-spacing:-.02em}
   .facts span{display:block;margin-top:8px;font:500 13px/1.35 'Noto Sans',sans-serif}
@@ -222,7 +223,7 @@
       <g id="bandMarks" fill="#F5E8CF"></g>
     </svg>
   </div>
-  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797360486" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
+  <section id="price" class="blocks"><iframe id="blocksFrame" data-src="blocks/index.html?v=1797361012" scrolling="no" title="За что Роданику любят покупатели и каталог 21 вкуса"></iframe></section>
 </main>
 
 <script>
@@ -300,12 +301,12 @@
     haze.style.opacity='0';
     badges.forEach((b,i)=>{
       const k=clamp((p-0.42-[1,0,2][i]*0.06)/0.14,0,1), pop=1+Math.sin(k*Math.PI)*0.12;
-      b.style.opacity=k.toFixed(3);
+      b.style.opacity=Math.max(k,.003).toFixed(3);   // не ноль: Safari заранее рисует бейджи, без рывка в момент появления
       const bs=BP/(150*S);
       b.style.transformOrigin='50% 100%';
       b.style.transform=`translateY(${(1-k)*26}px) scale(${(0.6+0.4*k)*pop*bs}) rotate(${(1-k)*(i%2?9:-9)}deg)`;
     });
-    ui.style.setProperty('--uo',clamp((p-0.56)/0.14,0,1).toFixed(3));   // кнопка проявляется вместе с последним бейджем, без паузы
+    ui.style.setProperty('--uo',Math.max(.003,clamp((p-0.56)/0.14,0,1)).toFixed(3)); ui.classList.toggle('off',p<0.6);   // кнопка проявляется вместе с последним бейджем, без паузы
   }
 
   /* холсты */
