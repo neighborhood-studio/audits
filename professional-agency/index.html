@@ -376,6 +376,36 @@ h1 .l3{font-style:italic;color:#BEB8B1}
   .svc-quick{height:auto;padding-top:30px;margin-bottom:56px}
   .svc-quick ul{padding-bottom:0}
 }
+
+/* ===== r15: планшеты — заголовок лесенкой, подзаголовок под ним, дальше слайдер и обе кнопки ===== */
+@media (max-width:1180px) and (min-width:601px){
+  h1 span{white-space:nowrap}
+  h1 .l2{padding-left:1.33em}
+  .svc-quick,.svc-head{display:none}
+  .side p{margin-top:22px}
+  .svc{order:3;margin-top:clamp(80px,12svh,130px)}
+  .ctas{display:flex;order:4;flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:clamp(44px,6svh,64px)}
+  .ctas .btn-main,.ctas .btn-line{order:0;margin-top:0;align-self:auto}
+}
+/* горизонтальный планшет: как на большом экране, подзаголовок в одну строку */
+@media (max-width:1180px) and (min-width:901px){
+  .hero{--below:122px}
+  h1{max-width:none;font-size:clamp(44px,5.9vw,68px);line-height:1.06}
+  .side p br{display:none}
+  .side p{max-width:none}
+}
+/* вертикальный планшет */
+@media (max-width:900px) and (min-width:601px){
+  .hero{--below:150px}
+  h1{font-size:clamp(40px,6.5vw,56px);line-height:1.06;letter-spacing:.01em}
+  .hero-in{padding-left:32px;padding-right:32px}
+  .svc-sl{margin:0 -32px;padding:0 32px;scroll-padding:0 32px}
+  .side p{margin-top:20px}
+}
+/* карточки услуг: снизу такой же отступ, как сверху и слева */
+.hero .svc .svc-card{padding:22px}
+.hero .svc .svc-card em{display:block;line-height:1}
+.hero .svc .svc-card span{line-height:1.45;margin-bottom:-.25em}
 </style>
 <style>
 /* ---------- Прелоадер: печать рисуется пером, ставится подпись, печать уезжает в шапку ---------- */
@@ -493,9 +523,9 @@ html.hero-tall .hero .hero-media > img{top:0;left:0;right:0;bottom:0;width:100%;
   -webkit-mask-image:none;mask-image:none;transform:scale(1);transform-origin:51% 34.5%;filter:brightness(.7)}
 html.hero-tall .hero.is-live .hero-media > img{transform:scale(1.16);filter:brightness(1);
   transition:transform 6s cubic-bezier(.33,0,.15,1) .2s,filter 2.4s cubic-bezier(.3,.6,.2,1)}
-/* горизонтальный планшет: Илья справа, текст слева */
+/* горизонтальный планшет: кадр как на большом экране */
 @media (max-width:1180px) and (min-width:901px){
-  .hero .hero-media > img{object-position:0% 30%}
+  .hero .hero-media > img{object-position:60% 30%}
 }
 /* телефон: Илья чуть выше, больше воздуха над заголовком */
 @media (max-width:600px){
