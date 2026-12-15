@@ -1086,9 +1086,11 @@ const vid=love.querySelector('.cv-vid'); let vidOn=false;
   const pb=pad.getBBox();
   const set=[pad,...[...sv.querySelectorAll('path,use,text,g.ic-grow')].filter(e=>!pad.contains(e)&&!e.closest('defs,clipPath,mask,pattern')&&!(e.parentNode.closest&&e.parentNode.closest('.ic-grow'))).filter(e=>{let b;try{b=e.getBBox()}catch(_){return false} return b.width<pb.width+8&&b.y>=pb.y-8&&b.y+b.height<=pb.y+pb.height+8&&b.x>=pb.x-8&&b.x+b.width<=pb.x+pb.width+8})];
   const keep=e=>set.some(k=>k===e||k.contains(e));
-  const m=sv.getScreenCTM(); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   set.forEach(e=>{ const r=e.getBoundingClientRect(); if(!r.width) return; x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom); });
-  const ux0=(x0-m.e)/m.a, uy0=(y0-m.f)/m.d, ux1=(x1-m.e)/m.a, uy1=(y1-m.f)/m.d;
+  /* экран → единицы рисунка через размер самого SVG и viewBox: getScreenCTM в Safari не учитывает масштаб блока (--kl) */
+  const vb0=sv.viewBox.baseVal, sr=sv.getBoundingClientRect(), fs=Math.min(sr.width/vb0.width,sr.height/vb0.height), fx=sr.left+(sr.width-vb0.width*fs)/2, fy=sr.top+(sr.height-vb0.height*fs)/2;
+  const ux0=vb0.x+(x0-fx)/fs, uy0=vb0.y+(y0-fy)/fs, ux1=vb0.x+(x1-fx)/fs, uy1=vb0.y+(y1-fy)/fs;
   sv.querySelectorAll('path,rect,use,image,text,circle,ellipse,polygon,line').forEach(e=>{ if(!keep(e)&&!e.closest('defs,clipPath,mask,pattern')) e.style.visibility='hidden'; });
   const vb=sv.viewBox.baseVal, w=ux1-ux0, h=uy1-uy0; sv.setAttribute('aria-hidden','true'); sv.classList.add('bdg');
   const P=tile.classList.contains('ck')?[311,90,.63,0]:tile.classList.contains('cl')?[164,138,.52,-8]:[146,136,.52,4];   // масштаб подобран так, чтобы главные строки бейджей были одной высоты   // центр в координатах макета, масштаб бейджа на экране — у всех один
