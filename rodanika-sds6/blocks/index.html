@@ -898,7 +898,7 @@ function setLine(k){
       {duration:520,delay:i*25,easing:'cubic-bezier(.55,0,.9,.45)',fill:'forwards'}).finished.then(()=>e.remove());});
   /* новые банки */
   els=L.items.map((it,i)=>{const e=document.createElement('div');e.className='slot'; e.dataset.dx=it.dx||0; setPose(e,'rg',L);
-    const ratio=it.img.startsWith('m-')?2.61:it.img.startsWith('l-')?(it.img==='l-mango'||it.img==='l-yagody'?3.88:4.1):3.4;
+    const ratio=it.img.startsWith('m-')?2.61:it.img.startsWith('l-')?(it.img==='l-yagody'?3.88:4.1):3.4;
     const g=geom(L.h,ratio); Object.entries(g).forEach(([p,v])=>e.style.setProperty('--'+p,v+'px'));
     e.innerHTML=`<div class="drop"><img src="img/${it.img}.webp" alt="${L.name} «${it.n}»" draggable="false"></div>`;
     e.addEventListener('click',()=>{ if(i===prev) show(i); });
