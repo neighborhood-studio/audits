@@ -318,12 +318,14 @@
   html.lphn #love .st .pill.big{font-size:1.95em;margin:.5em 0 .1em;vertical-align:0}   /* крупная пилюля над первой строкой */   /* сверху место под ленту, заехавшую на блок */
   html.lphn .crd .bd-pad.kv{scale:1.02 1.2}
   html.lphn .crd .body .tx{font-size:calc(19px / var(--s,1))}
-  html.lphn .crd .body .tq{top:auto;bottom:64px;left:11%;right:11%;white-space:normal}
+  html.lphn .crd .body .tq{top:auto;bottom:64px;left:6%;right:6%;white-space:normal}
+  .crd .body .tq br.pb{display:none} html.lphn .crd .body .tq br{display:none} html.lphn .crd .body .tq br.pb{display:inline}   /* телефон: «временем» на первой строке */
+  html.lphn .crd .body .tl{left:343px}   /* текст лимонада на 5 px правее */
   html.lphn .crd .body .tl,html.lphn .crd .body .tf{right:48px;white-space:normal}
   html.lphn .crd .vbox.lv{--lvy:250px!important;--lvf:430px!important}
   html.lphn .crd .vbox.lv{-webkit-mask:none;mask:none}   /* телефон: без маски поверх видео — Safari иначе перерисовывает каждый кадр вручную и ролик идёт рывками */
   html.lphn .crd .body .tq,html.lphn .crd .body .tf{text-wrap:balance}   /* подписи ровными строками, без «гармошки» */
-  html.lphn .crd .body .tf{right:16px;left:calc(260px + 14px / var(--s,1));top:calc(71px + 4px / var(--s,1))}
+  html.lphn .crd .body .tf{right:36px;left:326px;top:calc(71px + 4px / var(--s,1))}
   html.lphn .crd .body.bk .bm{transform-origin:50% 50%;transform:translateY(18px) scale(1.12)}   /* фото кваса закрывает карточку целиком, без полосы */
   /* каталог на телефоне: один экран — заголовок, линейки, бутылка, название с описанием, выбор вкуса */
   #mcat{display:none}
@@ -461,7 +463,7 @@
 <section class="blk" id="love" aria-labelledby="loveH"><div class="cv">
   <h2 id="loveH">За&nbsp;что Роданику<br>любят покупатели</h2>
   <p class="st" id="loveSt">Делаем<span class="pill lines pop" style="background-image:url(img/top/pop-grp2-bg.jpg)" role="img" aria-label="МожноЖе, лимонад и&nbsp;квас с&nbsp;фруктами"><img class="up" src="img/top/pop-grp2-up.png" alt="" style="left:-.2em;width:2em"></span> напитки,<br>которые с&nbsp;чистой совестью<span class="pill" style="background-image:url(img/top/pill5-leaf.jpg)" role="img" aria-label="Лист мелиссы с&nbsp;каплей воды"></span><br>даём своим<span class="pill lines pop" style="background-image:url(img/top/pop-par-bg.jpg)" role="img" aria-label="Стакан кваса в&nbsp;руках"><img class="up" src="img/top/pop-par-up.png" alt=""></span> родителям и&nbsp;детям<span class="pill lines pop" style="background-image:url(img/top/pop-kid2-bg.jpg)" role="img" aria-label="Стакан малинового лимонада в&nbsp;детских руках"><img class="up" src="img/top/pop-kid2-up.png" alt=""></span></p>
-  <div class="tile crd ck" style="left:24px;top:83px;width:500px;height:593.03px;--s:.804598"><div class="in"><div class="body bk"><img class="bm" src="img/cards/card-kvas.jpg" alt=""><p class="tx tq">Рецепты проверены временем, а&nbsp;разливаем<br>на&nbsp;современной линии. Вкус одинаковый<br>от&nbsp;партии к&nbsp;партии</p></div><svg class="cardsvg" role="img" aria-label="Живой квас по старым рецептам. Рецепты проверены временем, а линия розлива — современная. Вкус не меняется от партии к партии" viewBox="0 0 696 852.7" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <div class="tile crd ck" style="left:24px;top:83px;width:500px;height:593.03px;--s:.804598"><div class="in"><div class="body bk"><img class="bm" src="img/cards/card-kvas.jpg" alt=""><p class="tx tq">Рецепты проверены временем,<br class="pb"> а&nbsp;разливаем<br>на&nbsp;современной линии. Вкус одинаковый<br>от&nbsp;партии к&nbsp;партии</p></div><svg class="cardsvg" role="img" aria-label="Живой квас по старым рецептам. Рецепты проверены временем, а линия розлива — современная. Вкус не меняется от партии к партии" viewBox="0 0 696 852.7" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g>
 <g>
 <g>
