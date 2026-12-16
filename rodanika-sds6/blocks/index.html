@@ -346,7 +346,7 @@
   html.lphn .crd .bd-pad{filter:none}
   html.lphn #love .org{display:none}
   html.lphn #seam{height:84px;margin-bottom:-84px}   /* телефон: волна выше — видно, что это волна */
-  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:178px 0 14px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
+  html.lphn #mcat{display:flex;flex-direction:column;position:relative;overflow:hidden;height:var(--mch,740px);padding:178px 0 26px;background:var(--mbg,#7c0722);color:#FFF3E2;transition:background-color .8s ease}
   #mcat .mbg{position:absolute;inset:0;pointer-events:none}
   /* бутылка, тени и подписи всегда на своём слое: Safari не перерисовывает тень заново в конце анимации (был скачок резкости) */
   #mcat .mst img,#mcat .mbg img{will-change:transform,opacity}
@@ -1316,7 +1316,7 @@ if(embedded) parent.postMessage({rodWant:1},'*');
 (()=>{ if(innerWidth>=720) return;
   const sec=document.getElementById('mcat'), tb=sec.querySelector('.mtabs'), pk=sec.querySelector('.mpick'), stg=sec.querySelector('.mst'), bgw=sec.querySelector('.mbg'), h3=sec.querySelector('h3'), dp=sec.querySelector('.minfo p'), mf=sec.querySelector('.mfacts');
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.max(970,PV+210))+'px');   // каталог длиннее экрана: фон заливает весь экран целиком
+  const PV=(()=>{try{return parent.innerHeight}catch(_){return innerHeight}})(); sec.style.setProperty('--mch',Math.round(Math.max(982,PV+222))+'px');   // каталог длиннее экрана: фон заливает весь экран целиком
   let ln=null, ix=-1, pickTok=0;
   // брызги вокруг бутылки: точка бутылки на фоне и масштаб как на компьютере (сцена 1440×799, фон 1600×900 «cover», затем scale(es))
   // ADJ — поправка отдельных фонов, где композиция брызг смещена относительно бутылки: [сдвиг по x, по y в долях бутылки, масштаб]
