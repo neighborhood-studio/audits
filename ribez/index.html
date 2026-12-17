@@ -1196,11 +1196,19 @@ details.drop>summary .chev{margin-left:auto}
   .ev figure{height:auto;aspect-ratio:4/5;max-height:calc(100svh - 370px);width:100%;margin-bottom:12px}
   .ev h3{font-size:21px}
 }
+
+/* плашка акции: на телефоне одна короткая строка */
+.ribbon .rb-short{display:none}
+@media (max-width:760px){
+  .ribbon{font-size:12.5px;padding:7px 12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ribbon .rb-full{display:none}.ribbon .rb-short{display:inline}
+  .ribbon .gi{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+}
 </style>
 </head>
 <body>
 
-<div class="ribbon"><b>Новогодняя цена до&nbsp;10&nbsp;января: −20&nbsp;%</b> и&nbsp;к&nbsp;каждой кухне <svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7c3 0 5.9-.5 5.5-1.5S13.5 4 12 7z"/></svg>набор от&nbsp;дяди Лёши в&nbsp;подарок</div>
+<div class="ribbon"><span class="rb-full"><b>Новогодняя цена до&nbsp;10&nbsp;января: −20&nbsp;%</b> и&nbsp;к&nbsp;каждой кухне <svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7c3 0 5.9-.5 5.5-1.5S13.5 4 12 7z"/></svg>набор от&nbsp;дяди Лёши в&nbsp;подарок</span><span class="rb-short"><b>−20&nbsp;% до&nbsp;10&nbsp;января</b> и&nbsp;<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7c3 0 5.9-.5 5.5-1.5S13.5 4 12 7z"/></svg>набор дяди Лёши в&nbsp;подарок</span></div>
 
 <header>
   <div class="w">
