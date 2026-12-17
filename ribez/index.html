@@ -1229,6 +1229,41 @@ details.drop>summary .chev{margin-left:auto}
   .st-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
   .st-zoom .ib{display:inline-flex!important;width:40px;height:40px;justify-content:center;align-items:center}
 }
+
+/* телефон: конструктор — одно окно-приложение: 3D, вкладки, панель, цена */
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .cfg.m-app{height:calc(100svh - var(--hdr,57px) - 16px);min-height:560px;max-height:900px;display:flex;flex-direction:column;gap:8px}
+  .cfg.m-app .stage,.cfgsec .cfg.m-app .stage{position:relative;top:auto;flex:none;height:clamp(220px,38svh,440px);box-shadow:inset 0 0 0 1px var(--hair)}
+  .cfg.m-app>.calc{display:none}
+  .cfg.m-app>.cfgm-tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--coal);border:1px solid var(--hair);border-radius:99px;padding:3px}
+  .cfgm-tabs button{height:38px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--smoke)}
+  .cfgm-tabs button[aria-selected=true]{background:var(--ash);color:var(--coal)}
+  .cfg.m-app>.cfgm-pane{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:2px 0}
+  .cfg.m-app>.cfgm-pane[hidden]{display:none}
+  .cfg.m-app>.cfgm-pane>*{flex:none}
+  .cfgm-bar>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .cfgm-pane .shape{margin:0}
+  .cfgm-pane .stp{margin:0}.cfgm-pane .stp-h,.cfgm-pane .rule{display:none}
+  .cfgm-pane .order{flex-wrap:wrap;overflow:visible;margin:0}
+  .cfgm-pane details.drop{margin:0;padding:0;border:0;background:none}
+  .cfgm-pane details.drop>summary{display:none}
+  .cfg.m-app .cfgm-pane .palette{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+  .cfg.m-app .cfgm-pane .palette>*{width:auto;min-width:0}
+  .cfg.m-app .cfgm-pane .order{padding:0}
+  .cfgm-pane .grp{margin:0}.cfgm-pane .grp+.grp{margin-top:10px}
+  .cfgm-pane .grp>p{display:block;font-size:12.5px;margin:0 0 5px;color:rgba(241,238,231,.55)}
+  .cfgm-pane #extras>p{display:none}
+  .cfgm-pane .fins{flex-wrap:wrap;overflow:visible}
+  .cfgm-pane details.ld{border-top:1px solid var(--hair);padding-top:8px}
+  .cfgm-pane details.ld>summary{display:flex}
+  .cfg.m-app>.cfgm-bar{flex:none;display:flex;flex-direction:row;width:auto;align-items:center;justify-content:space-between;gap:10px;background:var(--bark2);border:1px solid var(--hair);border-radius:18px;padding:8px 8px 8px 14px}
+  .cfgm-bar h3{display:none}
+  .cfgm-bar .price{font-size:24px;line-height:1.05}
+  .cfgm-bar .old{display:flex;align-items:center;gap:6px;font-size:12.5px}
+  .cfgm-bar .old s{font-size:12.5px}.cfgm-bar .badge{font-size:11.5px;padding:2px 7px}
+  .cfgm-bar .btn{flex:none;width:auto;height:46px;padding:0 6px 0 14px;font-size:14px;gap:8px}
+  .cfgm-bar .btn .ar{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
@@ -6088,6 +6123,32 @@ const mq=matchMedia('(max-width:760px),(orientation:portrait) and (max-width:110
 function place(){if(mq.matches){box.append(zi,zo);st.append(box)}else{home.insertBefore(zo,mark.nextSibling);home.insertBefore(zi,zo);box.remove()}}
 mq.addEventListener('change',place);place();
 const h=document.getElementById('topbar');const set=()=>document.documentElement.style.setProperty('--hdr',((h&&h.offsetHeight)||57)+'px');set();addEventListener('resize',set)})();
+</script>
+<script>
+/* телефон: собираем конструктор в одно окно — 3D сверху, вкладки «Модули / Порядок / Цвета», цена снизу */
+(function(){const cfg=document.getElementById('cfg');if(!cfg)return;
+const mq=matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1100px)');
+const q=s=>cfg.querySelector(s);
+const calc=q('.calc'),shape=q('.shape'),stp=q('.stp'),order=q('#order'),tb=q('.toolbar'),rule=q('.rule');
+const pal=[...cfg.querySelectorAll('details.drop')].find(d=>!d.classList.contains('fx')&&!d.classList.contains('ld'));
+const fx=q('details.fx'),ld=q('details.ld'),priceBox=calc&&calc.firstElementChild,send=q('#send');
+const parts=[shape,stp,order,tb,rule,pal,fx,ld,priceBox,send].filter(Boolean);
+const marks=new Map(parts.map(el=>{const m=document.createComment('m');el.parentNode.insertBefore(m,el);return [el,m]}));
+let ui=null;const T=[['Модули',[shape,pal]],['Порядок',[stp,order,tb,ld]],['Цвета',[fx]]];
+function build(){ui=document.createElement('div');ui.className='cfgm';
+ const tabs=document.createElement('div');tabs.className='cfgm-tabs';tabs.setAttribute('role','tablist');
+ const panes=T.map(([name,els],i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=name;b.setAttribute('aria-selected',i?'false':'true');tabs.append(b);
+  const p=document.createElement('div');p.className='cfgm-pane';p.role='tabpanel';p.hidden=!!i;els.filter(Boolean).forEach(e=>p.append(e));
+  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));cfg.querySelectorAll(':scope>.cfgm-pane').forEach(x=>x.hidden=x!==p);p.scrollTop=0};return p});
+ const bar=document.createElement('div');bar.className='cfgm-bar';if(priceBox)bar.append(priceBox);if(send)bar.append(send);
+ cfg.append(tabs,...panes,bar);ui={tabs,panes,bar};cfg.classList.add('m-app');
+ if(pal)pal.open=true;if(fx)fx.open=true;if(ld)ld.open=false;
+ const st=send&&send.querySelector('#sendT');if(st){st.dataset.full=st.innerHTML;st.textContent='В WhatsApp'}}
+function unbuild(){if(!ui)return;parts.forEach(el=>{const m=marks.get(el);m.parentNode.insertBefore(el,m.nextSibling)});
+ ui.tabs.remove();ui.panes.forEach(p=>p.remove());ui.bar.remove();ui=null;cfg.classList.remove('m-app');
+ const st=send&&send.querySelector('#sendT');if(st&&st.dataset.full)st.innerHTML=st.dataset.full}
+function apply(){mq.matches?(ui||build()):unbuild();window.dispatchEvent(new Event('resize'))}
+mq.addEventListener('change',apply);apply()})();
 </script>
 </body>
 </html>
