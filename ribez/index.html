@@ -1169,6 +1169,15 @@ details.drop>summary .chev{margin-left:auto}
   .calc{position:relative;z-index:1}
   #len{white-space:nowrap}
 }
+
+/* телефон: готовые кухни — одна цельная карточка (фото сверху в рамке карточки), равные отступы */
+@media (max-width:760px){
+  .track{grid-auto-columns:calc(100vw - 56px);gap:12px;padding-inline:16px;scroll-padding-inline:16px}
+  .slide{grid-template-rows:auto 1fr;align-items:stretch;border-radius:20px;overflow:hidden;background:var(--bark2);border:1px solid var(--hair)}
+  .slide figure{border-radius:0;box-shadow:none;aspect-ratio:16/10}
+  .slide .info{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:16px 16px 18px}
+  .slide .row{margin-top:auto;padding-top:6px}
+}
 </style>
 </head>
 <body>
