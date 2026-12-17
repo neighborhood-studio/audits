@@ -1297,6 +1297,14 @@ details.drop>summary .chev{margin-left:auto}
 .od .btn{width:100%;justify-content:space-between;height:52px}
 .od small{font-size:12.5px;color:rgba(237,228,214,.55);line-height:1.4}
 .od-ok p{color:var(--smoke);font-size:15.5px;line-height:1.5;margin:0 0 6px}
+
+/* быстрые нажатия «+ −» и кнопок не увеличивают страницу */
+button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipulation}
+.hint{line-height:1.35}
+
+.order button .lk{width:14px;height:14px;vertical-align:-2px;margin-right:6px;color:var(--glow)}
+.cfgm-pane .toolbar,.cfgm-pane .toolbar.on{flex-wrap:wrap!important;height:auto!important;max-height:none!important;overflow:visible!important;row-gap:8px}
+.toolbar .hint:not(:empty){display:block!important;flex:1 0 100%;font-size:13px;line-height:1.4;font-weight:500;color:var(--smoke);margin:0;white-space:normal!important;overflow:visible!important}
 </style>
 </head>
 <body>
@@ -5882,6 +5890,23 @@ function makeThumbs(){
     setTimeout(step,0)})();
 }
 
+
+/* инженерные правила сборки */
+const FIXED={grill:1,gas:1};
+const LOCK='<svg class="lk" viewBox="0 0 24 24" aria-label="стоит на месте"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function why(l){const g=l.indexOf('grill'),b=l.indexOf('gas'),c=l.indexOf('corner');
+  if(g>=0&&b>=0){if(Math.abs(g-b)>2)return 'Шкаф под баллон должен стоять рядом с грилем: шланг газа короткий, не больше одного модуля между ними';
+    if(c>=0&&(c-g)*(c-b)<0)return 'Гриль и баллон должны быть на одной стороне: шланг не идёт через угол'}
+  for(const k of ['fridge','sink']){const f=l.indexOf(k);if(f>=0&&g>=0&&Math.abs(f-g)===1)return k==='fridge'?'Холодильник не ставим вплотную к грилю: греется':'Мойку не ставим вплотную к грилю: вода брызгает на огонь'}
+  if(c===0||c===l.length-1)return 'Угловой модуль ставится между модулями, не с края';
+  return ''}
+function fixedOrder(l){return l.filter(k=>FIXED[k]).join()}
+/* куда можно сдвинуть модуль i на шаг dir: перепрыгивает гриль и баллон, правила не нарушает */
+function moveTarget(i,dir){const k=line[i];if(FIXED[k])return null;const base=line.slice(0,i).concat(line.slice(i+1));
+  for(let j=i+dir;j>=0&&j<=base.length;j+=dir){const t=base.slice(0,j).concat([k],base.slice(j));if(t.join()===line.join())continue;if(!why(t))return t}return null}
+/* где вставить новый модуль: ближайшее к желаемому место, где правила соблюдены */
+function placeAt(k,at){for(let d=0;d<=line.length;d++)for(const j of d?[at+d,at-d]:[at]){if(j<0||j>line.length)continue;const t=line.slice(0,j).concat([k],line.slice(j));if(!why(t))return j}return -1}
+
 function canRemove(i){const k=line[i];if(k==='corner')return true;return !(MODS[k].req&&count(k)<=1)}
 let drop=-1;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function render(){
@@ -5890,11 +5915,12 @@ function render(){
   const legMM=c>=0?line.slice(c+1).reduce((a,k)=>a+MODS[k].w,0):0;
   $('len').textContent=c>=0?`${(mm-legMM).toLocaleString('ru-RU')} × ${(legMM+600).toLocaleString('ru-RU')} мм`:`${mm.toLocaleString('ru-RU')} мм`;
   document.querySelectorAll('[data-shape]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.shape==='L')===(c>=0)));
-  $('order').innerHTML=line.map((k,i)=>`${i===c+1&&c>=0?'<li class="turn" aria-hidden="true">боковая сторона:</li>':''}<li><button class="${i===sel?'on':''}${k==='corner'?' cn':''}" data-i="${i}" aria-pressed="${i===sel}">${MODS[k].name}</button></li>`).join('');
-  $('left').disabled=sel<=0;$('right').disabled=sel<0||sel>=line.length-1;$('del').disabled=sel<0||!canRemove(sel);
+  $('order').innerHTML=line.map((k,i)=>`${i===c+1&&c>=0?'<li class="turn" aria-hidden="true">боковая сторона:</li>':''}<li><button class="${i===sel?'on':''}${k==='corner'?' cn':''}" data-i="${i}" aria-pressed="${i===sel}">${FIXED[k]?LOCK:''}${MODS[k].name}</button></li>`).join('');
+  $('left').disabled=sel<0||!moveTarget(sel,-1);$('right').disabled=sel<0||!moveTarget(sel,1);$('del').disabled=sel<0||!canRemove(sel);
   let hint='';
-  if(sel>=0){const k=line[sel];hint=!canRemove(sel)?`${MODS[k].name}: входит в каждую кухню, можно только передвинуть`:k==='corner'?'Угол: всё, что правее него, встаёт на боковую сторону':`Выбран: ${MODS[k].name}`}
+  if(sel>=0){const k=line[sel];hint=FIXED[k]?'Гриль и шкаф под баллон стоят на месте: баллон подключён к грилю шлангом. Остальные модули можно двигать вокруг них':!canRemove(sel)?`${MODS[k].name}: входит в каждую кухню, можно только передвинуть`:k==='corner'?'Угол: всё, что правее него, встаёт на боковую сторону':`Выбран: ${MODS[k].name}`}
   else if(mm>=MAX-500)hint='Длиннее 8 метров соберём по звонку';
+  if(sel>=0&&!FIXED[line[sel]]&&!moveTarget(sel,-1)&&!moveTarget(sel,1)){const d=sel>0?-1:1,t=line.slice();[t[sel],t[sel+d]]=[t[sel+d],t[sel]];const w=why(t);if(w)hint='Двигать некуда. '+w}
   $('hint').textContent=hint;document.querySelector('.toolbar').classList.toggle('on',sel>=0);
   document.querySelectorAll('.mod').forEach(b=>{const k=b.dataset.k,n=count(k),full=n>=MODS[k].max,long=mm+MODS[k].w>MAX;
     b.disabled=full||long;b.querySelector('.act').textContent=full?'Уже в кухне':long?'Не помещается':n?'Добавить ещё':'Добавить';
@@ -5932,11 +5958,11 @@ function rmLine(b){const [t,id]=b.dataset.rm.split(':');
   else{const i=line.lastIndexOf(id);if(i>=0&&(id==='corner'||!(MODS[id].req&&count(id)<=1)))line.splice(i,1)}
   sel=-1;render()}
 $('palette').onclick=e=>{const x=e.target.closest('.mrm');if(x){const k=x.dataset.k,i=line.lastIndexOf(k);if(i>=0&&!(MODS[k].req&&count(k)<=1)){line.splice(i,1);sel=-1;render()}return}const b=e.target.closest('.mod');if(!b||b.disabled)return;const k=b.dataset.k;
-  const same=line.lastIndexOf(k),at=sel>=0?sel+1:(k==='fridge'&&line.includes('corner')?line.indexOf('corner')+1:(same>=0?same+1:line.length));line.splice(at,0,k);drop=at;sel=-1;render()};
+  const same=line.lastIndexOf(k),at=sel>=0?sel+1:(k==='fridge'&&line.includes('corner')?line.indexOf('corner')+1:(same>=0?same+1:line.length));const j=placeAt(k,at);if(j<0){$('hint').textContent='Сюда не встаёт: '+why(line.slice(0,at).concat([k],line.slice(at))).toLowerCase();return}line.splice(j,0,k);drop=j;sel=-1;render()};
 $('reset2').onclick=()=>$('reset').click();$('selDone').onclick=()=>{sel=-1;render()};
 $('order').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel=sel===i?-1:i;render()};
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;const c=line.indexOf('corner');
-  if(b.dataset.shape==='L'&&c<0){if(line.reduce((a,k)=>a+MODS[k].w,0)+1000>MAX)return;line.splice(Math.max(1,line.length-2),0,'corner');const f=line.indexOf('fridge');if(f>=0){line.splice(f,1);line.splice(line.indexOf('corner')+1,0,'fridge')}}
+  if(b.dataset.shape==='L'&&c<0){if(line.reduce((a,k)=>a+MODS[k].w,0)+1000>MAX)return;let j=-1;for(let p=line.length-2;p>=1;p--){const t=line.slice(0,p).concat(['corner'],line.slice(p));if(!why(t)){j=p;break}}if(j<0)return;line.splice(j,0,'corner')}
   if(b.dataset.shape==='line'&&c>=0)line.splice(c,1);sel=-1;render()};
 $('fins').innerHTML=Object.entries(FIN).map(([k,f])=>`<button class="fin" data-f="${k}" aria-pressed="${k===finish}"><i style="background:${f.sw}"></i>${f.name}${f.k>1?' +12%':''}</button>`).join('');
 function setFin(f,w){finish=f;document.querySelectorAll('#fins .fin').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));setWall(w||f);makeThumbs()}
@@ -5946,8 +5972,9 @@ $('walls').onclick=e=>{const b=e.target.closest('.fin');if(!b)return;setWall(b.d
 $('fins').onclick=e=>{const b=e.target.closest('.fin');if(!b)return;setFin(b.dataset.f);render()};
 $('extras').insertAdjacentHTML('beforeend',EXTRAS.map(e=>`<label class="opt"><input type="checkbox" data-e="${e.id}" ${e.on?'checked':''}><span>${e.name}</span><em>${rub(round(e.price*DISC))}</em></label>`).join(''));
 $('extras').onchange=e=>{ex[e.target.dataset.e]=e.target.checked;render()};
-$('left').onclick=()=>{[line[sel-1],line[sel]]=[line[sel],line[sel-1]];sel--;render()};
-$('right').onclick=()=>{[line[sel+1],line[sel]]=[line[sel],line[sel+1]];sel++;render()};
+function mv(d){const t=moveTarget(sel,d);if(!t)return;const k=line[sel];const n=t.reduce((a,x,i)=>a.concat(x===k?[i]:[]),[]);const before=line.slice(0,sel).filter(x=>x===k).length;line=t;sel=n[before]??t.indexOf(k);render()}
+$('left').onclick=()=>mv(-1);
+$('right').onclick=()=>mv(1);
 $('del').onclick=()=>{if(!canRemove(sel))return;line.splice(sel,1);sel=-1;render()};
 $('reset').onclick=()=>{line=[...BASE];sel=-1;render()};
 $('send').onclick=e=>{e.preventDefault();window.openOrder&&openOrder()};
@@ -5956,9 +5983,9 @@ $('send').onclick=e=>{e.preventDefault();window.openOrder&&openOrder()};
 const SETS=[
   {name:'Как в ролике',tag:'Та самая кухня из&nbsp;ролика',desc:'Семь модулей в&nbsp;один ряд: мойка, шкаф, гриль, электроплита, шкаф под&nbsp;баллон, три ящика и&nbsp;широкий шкаф. Фасады и&nbsp;стены из&nbsp;сосны.',wall:'pine',line:BASE,finish:'pine',ex:{tv:1},hit:1,img:'img/g/front-open.jpg',alt:'Кухня Рыбец спереди: крышка поднята, гриль, мойка, телевизор, ниша с бокалами'},
   {name:'С&nbsp;холодильником',tag:'Для большой компании: лимонад и&nbsp;рыба всегда холодные',desc:'Кухня из&nbsp;ролика и&nbsp;мини-холодильник со&nbsp;стеклянной дверцей в&nbsp;начале ряда. Фасады графит, стены сосна.',wall:'pine',line:['fridge',...BASE],finish:'graphite',ex:{tv:1},img:'img/sets/fridge-graphite.jpg',alt:'Прямая кухня с графитовыми фасадами и мини-холодильником, рядом костёр и кресла'},
-  {name:'Угловая',tag:'Когда вдоль одной стены тесно',desc:'У&nbsp;задней стены мойка, шкаф, гриль и&nbsp;электроплита. За&nbsp;углом шкаф под&nbsp;баллон, три ящика и&nbsp;широкий шкаф, над&nbsp;ними ниша с&nbsp;бокалами. Всё из&nbsp;сосны.',wall:'pine',line:['sink','cab6','grill','stove','corner','gas','drawers','cab9'],finish:'pine',ex:{tv:1},img:'img/sets/corner-pine.jpg',alt:'Угловая кухня с сосновыми фасадами, ниша с бокалами на правой стене'},
+  {name:'Угловая',tag:'Когда вдоль одной стены тесно',desc:'У&nbsp;задней стены мойка, шкаф, гриль, электроплита и&nbsp;шкаф под&nbsp;баллон. За&nbsp;углом ящики и&nbsp;широкий шкаф, над&nbsp;ними ниша с&nbsp;бокалами. Всё из&nbsp;сосны.',wall:'pine',line:['sink','cab6','grill','stove','gas','corner','drawers','cab9'],finish:'pine',ex:{tv:1},img:'img/sets/corner-pine.jpg',alt:'Угловая кухня с сосновыми фасадами, ниша с бокалами на правой стене'},
   {name:'Шеф',tag:'Для тех, кто готовит много и&nbsp;часто',desc:'Девять модулей в&nbsp;ряд: холодильник, мойка, шкаф, гриль, электроплита, шкаф под&nbsp;баллон, шесть ящиков и&nbsp;широкий шкаф. Фасады из&nbsp;нержавейки, стены сосна.',wall:'pine',line:['fridge','sink','cab6','grill','stove','gas','drawers','drawers','cab9'],finish:'steel',ex:{tv:1},img:'img/sets/chef-steel.jpg',alt:'Длинная кухня с фасадами из нержавейки и мини-холодильником'},
-  {name:'Высший пилотаж',tag:'Самая большая кухня в&nbsp;линейке',desc:'У&nbsp;задней стены мойка, шкаф, гриль, электроплита и&nbsp;широкий шкаф. За&nbsp;углом холодильник, шкаф под&nbsp;баллон и&nbsp;стена из&nbsp;девяти ящиков. Фасады под&nbsp;орех, стены сосна.',wall:'pine',line:['sink','cab6','grill','stove','cab9','corner','fridge','gas','drawers','drawers','drawers'],finish:'walnut',ex:{tv:1},img:'img/sets/corner-walnut.jpg',alt:'Большая угловая кухня с фасадами под орех: холодильник и стена из девяти ящиков, стеклянная крыша'},
+  {name:'Высший пилотаж',tag:'Самая большая кухня в&nbsp;линейке',desc:'У&nbsp;задней стены мойка, шкаф, гриль, электроплита, шкаф под&nbsp;баллон и&nbsp;широкий шкаф. За&nbsp;углом холодильник и&nbsp;стена из&nbsp;девяти ящиков. Фасады под&nbsp;орех, стены сосна.',wall:'pine',line:['sink','cab6','grill','stove','gas','cab9','corner','fridge','drawers','drawers','drawers'],finish:'walnut',ex:{tv:1},img:'img/sets/corner-walnut.jpg',alt:'Большая угловая кухня с фасадами под орех: холодильник и стена из девяти ящиков, стеклянная крыша'},
 ];
 function setCard(t,i){
   const o=full(t.line,t.finish,t.ex),n=round(o*DISC);
