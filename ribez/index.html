@@ -1238,7 +1238,7 @@ details.drop>summary .chev{margin-left:auto}
   .cfg.m-app>.cfgm-tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--coal);border:1px solid var(--hair);border-radius:99px;padding:3px}
   .cfgm-tabs button{height:38px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--smoke)}
   .cfgm-tabs button[aria-selected=true]{background:var(--ash);color:var(--coal)}
-  .cfg.m-app>.cfgm-pane{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:2px 0}
+  .cfg.m-app>.cfgm-pane{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:2px 0}
   .cfg.m-app>.cfgm-pane[hidden]{display:none}
   .cfg.m-app>.cfgm-pane>*{flex:none}
   .cfgm-bar>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
@@ -1338,6 +1338,32 @@ button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipu
   .m-br{display:inline}
   .scene .w{padding-left:40px;padding-right:40px}
   .scene-t{font-size:min(6.9vw,28px);line-height:1.18}
+}
+
+@media (max-width:760px){
+  .scene .w{text-align:center}
+  /* форма + длина одной строкой */
+  .cfg.m-app .cfgm-pane .shape{flex-wrap:nowrap;gap:8px;align-items:center}
+  .cfg.m-app .cfgm-pane .shape .lbl{font-size:13px;white-space:nowrap;flex:none}
+  .cfg.m-app .cfgm-pane .shape .seg{padding:2px;flex:none}
+  .cfg.m-app .cfgm-pane .shape .seg button{height:28px;padding:0 10px;font-size:13px}
+  .cfg.m-app .cfgm-pane #len{margin-left:auto;font-size:13px;white-space:nowrap;flex:none}
+  /* расчёт по модулям в «Порядке» всегда раскрыт */
+  .cfg.m-app .cfgm-pane details.ld>summary{pointer-events:none;cursor:default;padding:0 0 4px;font-weight:600;color:var(--ash)}
+  .cfg.m-app .cfgm-pane details.ld>summary .chev{display:none}
+  .cfg.m-app .cfgm-pane details.ld .lines{max-height:none;overflow:visible}
+}
+@media (max-width:375px){.cfg.m-app .cfgm-pane .shape .lbl{display:none}}
+
+@media (max-width:760px){
+  .cfg.m-app .cfgm-pane .shape{gap:6px}
+  .cfg.m-app .cfgm-pane .shape .lbl{font-size:12.5px}
+  .cfg.m-app .cfgm-pane .shape .lbl .n{width:20px;height:20px;font-size:11px}
+  .cfg.m-app .cfgm-pane .shape .seg button{padding:0 9px;font-size:12.5px}
+  .cfg.m-app .cfgm-pane #len{font-size:12.5px;letter-spacing:-.01em}
+  .cfg.m-app .cfgm-pane .order{gap:6px}
+  .cfg.m-app .cfgm-pane details.ld .lines{font-size:13px}
+  .cfg.m-app .cfgm-pane .order .chip{height:30px;padding:0 11px;font-size:13px}
 }
 </style>
 </head>
@@ -6236,12 +6262,17 @@ function build(){ui=document.createElement('div');ui.className='cfgm';
   b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));cfg.querySelectorAll(':scope>.cfgm-pane').forEach(x=>x.hidden=x!==p);p.scrollTop=0};return p});
  const bar=document.createElement('div');bar.className='cfgm-bar';if(priceBox)bar.append(priceBox);if(send)bar.append(send);
  cfg.append(tabs,...panes,bar);ui={tabs,panes,bar};cfg.classList.add('m-app');
- if(pal)pal.open=true;if(fx)fx.open=true;if(ld)ld.open=false;
+ if(pal)pal.open=true;if(fx)fx.open=true;if(ld)ld.open=true;
  }
 function unbuild(){if(!ui)return;parts.forEach(el=>{const m=marks.get(el);m.parentNode.insertBefore(el,m.nextSibling)});
  ui.tabs.remove();ui.panes.forEach(p=>p.remove());ui.bar.remove();ui=null;cfg.classList.remove('m-app');
  }
 function apply(){mq.matches?(ui||build()):unbuild();window.dispatchEvent(new Event('resize'))}
+if(ld)ld.addEventListener('toggle',()=>{if(ui&&!ld.open)ld.open=true});
+/* телефон: при касании конструктора выравниваем его под шапку, чтобы список модулей прокручивался целиком */
+let snapT=0;const snap=()=>{if(!ui)return;const hdr=parseFloat(getComputedStyle(cfg).getPropertyValue('--hdr'))||57;const d=cfg.getBoundingClientRect().top-hdr-8;if(Math.abs(d)>6&&Date.now()-snapT>500){snapT=Date.now();window.scrollBy({top:d,behavior:'smooth'})}};
+cfg.addEventListener('touchstart',e=>{if(ui&&!e.target.closest('.stage'))snap()},{passive:true});
+cfg.addEventListener('click',e=>{if(ui&&e.target.closest('.cfgm-tabs'))snap()});
 mq.addEventListener('change',apply);apply()})();
 </script>
 
