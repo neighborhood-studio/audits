@@ -1160,6 +1160,15 @@ details.drop>summary .chev{margin-left:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .logo .logo-mark{width:auto;height:30px;display:block;flex:none}
 .topbar .logo .logo-mark{height:26px}
+
+/* телефон и планшет стоя: конструктор не втискиваем в один экран — кухня крупно, шаги и расчёт идут ниже без наездов */
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .cfg{height:auto;min-height:0;gap:14px}
+  .cfg>div{flex:none}
+  .cfgsec .stage,.cfgsec .cfg .stage{flex:none;height:clamp(270px,72vw,520px);min-height:0}
+  .calc{position:relative;z-index:1}
+  #len{white-space:nowrap}
+}
 </style>
 </head>
 <body>
