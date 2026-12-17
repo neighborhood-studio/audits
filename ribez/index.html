@@ -1277,6 +1277,26 @@ details.drop>summary .chev{margin-left:auto}
   .legend .chev{width:18px;height:18px}
   .legend li.on .lgd>p{font-size:14px;line-height:1.45;padding-bottom:10px}
 }
+
+/* заказ на сайте */
+.order-dlg{border:0;padding:0;background:none;color:var(--ash);max-width:min(460px,calc(100vw - 24px));width:100%;margin:auto}
+.order-dlg::backdrop{background:rgba(8,6,5,.72);backdrop-filter:blur(4px)}
+.od{position:relative;background:var(--bark2);border:1px solid var(--hair);border-radius:24px;padding:26px 24px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.od h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:0 0 14px}
+.od-body,.od-ok{display:grid;gap:12px}.od-body[hidden],.od-ok[hidden]{display:none}
+.od-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:var(--smoke);background:rgba(237,228,214,.06)}
+.od-x svg{width:18px;height:18px}
+.od-sum{display:grid;gap:3px;background:rgba(237,228,214,.06);border:1px solid var(--hair);border-radius:16px;padding:12px 14px;margin-bottom:4px}
+.od-sum p{font-size:12.5px;color:var(--smoke);margin:0}.od-sum b{font-family:var(--num);font-weight:400;font-size:24px;color:var(--glow)}
+.od-sum span{font-size:13.5px;color:var(--smoke);line-height:1.4}.od-sum .g{color:var(--glow)}
+.od label{display:grid;gap:5px;font-size:13px;color:var(--smoke)}.od label i{font-style:normal;opacity:.7}
+.od input,.od textarea{background:rgba(237,228,214,.08);border:1px solid rgba(237,228,214,.28);color:var(--ash);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
+.od input{height:48px}.od textarea{resize:vertical;min-height:56px}
+.od input:focus,.od textarea:focus{border-color:var(--glow);outline:none}
+.od-err{color:#E8916A;font-size:13.5px;margin:0}
+.od .btn{width:100%;justify-content:space-between;height:52px}
+.od small{font-size:12.5px;color:rgba(237,228,214,.55);line-height:1.4}
+.od-ok p{color:var(--smoke);font-size:15.5px;line-height:1.5;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -1414,7 +1434,7 @@ details.drop>summary .chev{margin-left:auto}
         <details class="drop ld" data-mob="closed" data-desk="closed" open><summary>Расчёт по&nbsp;модулям<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
         <div class="lines" id="lines"></div>
         </details>
-        <a class="btn btn-glow" href="#" id="send"><span id="sendT">Отправить расчёт в&nbsp;WhatsApp</span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        <a class="btn btn-glow" href="#" id="send"><span id="sendT">Оформить заказ</span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
       </aside>
     </div>
   </div>
@@ -1514,8 +1534,8 @@ details.drop>summary .chev{margin-left:auto}
   <div class="insta-grid">
     <div>
       <h2>Каждую кухню<br>дядя&nbsp;Лёша показывает сам</h2>
-      <p>В&nbsp;роликах видно, как&nbsp;кухню варят, собирают и&nbsp;накрывают. Смотрите, пока не&nbsp;приехали лично.</p>
-      <a class="btn btn-dark" href="https://www.instagram.com/ribez64/" target="_blank" rel="noopener">Смотреть @ribez64<span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <p>Варим, собираем и&nbsp;накрываем сами. Понравилась кухня&nbsp;— оставьте заявку здесь, Алексей перезвонит.</p>
+      <button class="btn btn-dark" type="button" data-order>Заказать такую кухню<span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </div>
     <div class="wall">
       <figure class="pol"><img src="img/kitchen.jpg" alt="Первая кухня Рыбец"><figcaption>Первая кухня</figcaption></figure>
@@ -1543,7 +1563,7 @@ details.drop>summary .chev{margin-left:auto}
     <details><summary>Кухня зимует на&nbsp;улице?</summary><p>Каркас из&nbsp;окрашенной стали, столешница из&nbsp;нержавейки, павильон закрывается. На&nbsp;зиму технику лучше снять.</p></details>
     <details><summary>Можно перевезти на&nbsp;другое место?</summary><p>Можно, кухни переносные: на&nbsp;дачу, на&nbsp;природу, куда угодно.</p></details>
     <details><summary>Подарок точно положен всем?</summary><p>Да, набор от&nbsp;дяди Лёши положен к&nbsp;каждой кухне, пока идёт запуск: икра, краб и&nbsp;ящик лимонада.</p></details>
-    <details><summary>Где посмотреть кухню вживую?</summary><p>Приезжайте в&nbsp;Саратов, покажем готовую кухню и&nbsp;производство. Адрес пришлём в&nbsp;WhatsApp.</p></details>
+    <details><summary>Где посмотреть кухню вживую?</summary><p>Приезжайте в&nbsp;Саратов, покажем готовую кухню и&nbsp;производство. Адрес скажет Алексей, когда перезвонит.</p></details>
   </div>
 </section>
 
@@ -1551,7 +1571,7 @@ details.drop>summary .chev{margin-left:auto}
   <div class="final"><img class="final-bg" src="img/g/under-canopy.jpg" alt="" loading="lazy"><canvas class="smoke" data-src="final" aria-hidden="true"></canvas>
     <div>
       <h2>Посчитаем кухню<br>под&nbsp;ваш участок</h2>
-      <p>Оставьте телефон. Алексей перезвонит, уточнит размеры и&nbsp;пришлёт расчёт в&nbsp;WhatsApp. Новогодняя цена −20&nbsp;% и&nbsp;набор от&nbsp;дяди Лёши&nbsp;— к&nbsp;каждой кухне.</p>
+      <p>Оставьте телефон. Алексей перезвонит, уточнит размеры и&nbsp;подтвердит расчёт. Новогодняя цена −20&nbsp;% и&nbsp;набор от&nbsp;дяди Лёши&nbsp;— к&nbsp;каждой кухне.</p>
     </div>
     <form onsubmit="event.preventDefault();this.querySelector('.btn span').textContent='Заявка ушла, перезвоним'">
       <input type="text" placeholder="Имя" aria-label="Имя">
@@ -1567,7 +1587,6 @@ details.drop>summary .chev{margin-left:auto}
   <div class="w">
     <span class="logo">Рыбец 64</span>
     <span>Саратов. Алексей и&nbsp;Пётр</span>
-    <a href="https://www.instagram.com/ribez64/" target="_blank" rel="noopener">@ribez64</a>
   </div>
 </footer>
 
@@ -5931,7 +5950,7 @@ $('left').onclick=()=>{[line[sel-1],line[sel]]=[line[sel],line[sel-1]];sel--;ren
 $('right').onclick=()=>{[line[sel+1],line[sel]]=[line[sel],line[sel+1]];sel++;render()};
 $('del').onclick=()=>{if(!canRemove(sel))return;line.splice(sel,1);sel=-1;render()};
 $('reset').onclick=()=>{line=[...BASE];sel=-1;render()};
-$('send').onclick=e=>{e.preventDefault();const t=$('sendT'),h=t.innerHTML;t.textContent='Расчёт ушёл менеджеру';setTimeout(()=>t.innerHTML=h,2200)};
+$('send').onclick=e=>{e.preventDefault();window.openOrder&&openOrder()};
 
 // sets
 const SETS=[
@@ -6156,12 +6175,45 @@ function build(){ui=document.createElement('div');ui.className='cfgm';
  const bar=document.createElement('div');bar.className='cfgm-bar';if(priceBox)bar.append(priceBox);if(send)bar.append(send);
  cfg.append(tabs,...panes,bar);ui={tabs,panes,bar};cfg.classList.add('m-app');
  if(pal)pal.open=true;if(fx)fx.open=true;if(ld)ld.open=false;
- const st=send&&send.querySelector('#sendT');if(st){st.dataset.full=st.innerHTML;st.textContent='В WhatsApp'}}
+ }
 function unbuild(){if(!ui)return;parts.forEach(el=>{const m=marks.get(el);m.parentNode.insertBefore(el,m.nextSibling)});
  ui.tabs.remove();ui.panes.forEach(p=>p.remove());ui.bar.remove();ui=null;cfg.classList.remove('m-app');
- const st=send&&send.querySelector('#sendT');if(st&&st.dataset.full)st.innerHTML=st.dataset.full}
+ }
 function apply(){mq.matches?(ui||build()):unbuild();window.dispatchEvent(new Event('resize'))}
 mq.addEventListener('change',apply);apply()})();
+</script>
+
+<dialog class="order-dlg" id="orderDlg" aria-labelledby="ordT">
+  <form method="dialog" class="od" id="orderForm" novalidate>
+    <button class="od-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="od-body">
+      <h3 id="ordT">Оформить заказ</h3>
+      <div class="od-sum" id="odSum"></div>
+      <label><span>Имя</span><input name="name" type="text" autocomplete="name" required></label>
+      <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+      <label><span>Город и&nbsp;пожелания <i>(необязательно)</i></span><textarea name="note" rows="2"></textarea></label>
+      <p class="od-err" id="odErr" hidden>Укажите имя и&nbsp;телефон, чтобы Алексей мог перезвонить.</p>
+      <button class="btn btn-glow" type="submit"><span>Отправить заявку</span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
+      <small>Алексей перезвонит, уточнит размеры и&nbsp;подтвердит цену. Предоплата только после звонка.</small>
+    </div>
+    <div class="od-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Алексей перезвонит, уточнит размеры и&nbsp;подтвердит цену. Набор от&nbsp;дяди Лёши закрепили за&nbsp;вашей кухней.</p>
+      <button class="btn btn-dark" type="button" data-close>Хорошо</button>
+    </div>
+  </form>
+</dialog>
+<script>
+(function(){const d=document.getElementById('orderDlg'),f=document.getElementById('orderForm'),sum=document.getElementById('odSum'),err=document.getElementById('odErr');
+const txt=s=>{const e=document.querySelector(s);return e?e.textContent.trim():''};
+function summary(){const mods=document.querySelectorAll('#order>li').length;const fin=txt('#fins .fin[aria-pressed=true]').replace(' +12%','');const wl=txt('#walls .fin[aria-pressed=true]');const shape=txt('.seg [aria-pressed=true]');const len=txt('#len');const tot=txt('#total');
+ return mods?`<p>Ваша кухня</p><b>${tot}</b><span>${[shape,len,mods+' мод.','фасады: '+fin.toLowerCase(),'стены: '+wl.toLowerCase()].filter(Boolean).join(', ')}</span><span class="g">+ набор от&nbsp;дяди Лёши в&nbsp;подарок</span>`:''}
+window.openOrder=function(){f.querySelector('.od-body').hidden=false;f.querySelector('.od-ok').hidden=true;err.hidden=true;sum.innerHTML=summary();sum.hidden=!sum.innerHTML;d.showModal();setTimeout(()=>f.name.focus(),50)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){e.preventDefault();openOrder()}});
+d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+f.addEventListener('submit',e=>{e.preventDefault();const ok=f.name.value.trim()&&f.phone.value.replace(/\D/g,'').length>=10;if(!ok){err.hidden=false;return}
+ f.querySelector('.od-body').hidden=true;f.querySelector('.od-ok').hidden=false;f.reset()});
+})();
 </script>
 </body>
 </html>
