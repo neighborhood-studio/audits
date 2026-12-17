@@ -1311,6 +1311,27 @@ button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipu
   .cfg .shape{flex-wrap:wrap;row-gap:6px;column-gap:10px;min-width:0}
   .cfg .shape .len,#len{margin-left:auto;font-size:14px;white-space:nowrap;min-width:0}
 }
+
+/* первый экран: карточка подарка — просто информация */
+.giftcard{cursor:default}
+/* телефон: заголовки разделов чуть крупнее, все одинаковые */
+@media (max-width:760px){
+  main h2,section h2,.sets-head h2,.final h2{font-size:34px;line-height:1.08}
+  .oc .frame .head h2.oc-t{font-size:min(8.2vw,34px)}
+  /* подарок: подпись ближе к фото */
+  .gift .gift-grid{gap:18px}
+  /* нижняя плашка цены — тонкая, не мешает */
+  .bar{left:auto;right:10px;bottom:10px;padding:5px 5px 5px 12px;border-radius:99px;gap:10px}
+  .bar small{display:none}
+  .bar b{font-size:15px}
+  .bar .btn{height:34px;padding:0 14px;font-size:13.5px}
+  /* «Затопили гриль»: фото крупнее и целиком, текст под ним, нижняя линия рамки под текстом */
+  .scene{min-height:0;display:block;padding-top:min(122vw,560px);margin-bottom:56px}
+  .scene>img{height:min(122vw,560px);bottom:auto}
+  .scene::before{bottom:auto;height:min(122vw,560px);background:linear-gradient(180deg,var(--coal) 0,rgba(21,17,14,0) 16%,rgba(21,17,14,0) 72%,var(--coal) 100%)}
+  .scene-fr{inset:9% 0 0}
+  .scene-t{padding:14px 0 26px;font-size:27px}
+}
 </style>
 </head>
 <body>
@@ -1346,14 +1367,14 @@ button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipu
     </div>
     <div class="hero-side">
       <div class="disc ny" id="ny"><span class="ny-snow" aria-hidden="true"></span><span class="ny-gar" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 1 Q50 42 100 1" fill="none" stroke="currentColor" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><i style="--x:5%;--y:3px;--d:0s"></i><i style="--x:16%;--y:11px;--d:0.6s"></i><i style="--x:27%;--y:16px;--d:1.3s"></i><i style="--x:38%;--y:19px;--d:0.3s"></i><i style="--x:50%;--y:20px;--d:1.0s"></i><i style="--x:62%;--y:19px;--d:0.5s"></i><i style="--x:73%;--y:16px;--d:1.5s"></i><i style="--x:84%;--y:11px;--d:0.2s"></i><i style="--x:95%;--y:3px;--d:0.9s"></i></span><small><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2"/></svg>Новогодняя цена до&nbsp;10&nbsp;января</small><div class="ny-row"><b>−20&nbsp;%</b><span>Закажите сейчас, поставим весной по&nbsp;этой цене</span></div><p class="ny-cd" aria-label="До конца новогодней цены"><span class="t"><b id="cdD">—</b><i id="cdDw">дней</i></span><span class="t"><b id="cdH">—</b><i>часов</i></span><span class="t"><b id="cdM">—</b><i>минут</i></span></p></div>
-      <a class="giftcard" href="#gift">
+      <div class="giftcard">
         <img src="img/r/gift-set.jpg" alt="Набор от дяди Лёши: чёрный тубус с логотипом Рыбец, икра, краб, лимонад">
         <span>
           <small><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7c3 0 5.9-.5 5.5-1.5S13.5 4 12 7z"/></svg>Подарок к&nbsp;каждой&nbsp;кухне</small>
           <strong>Набор от&nbsp;дяди&nbsp;Лёши</strong>
           <p>Икра, мясо камчатского краба и&nbsp;ящик лимонада</p>
         </span>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1547,7 +1568,7 @@ button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipu
 <section class="sec insta w" aria-label="Инстаграм">
   <div class="insta-grid">
     <div>
-      <h2>Каждую кухню<br>дядя&nbsp;Лёша показывает сам</h2>
+      <h2>Каждую кухню<br>дядя&nbsp;Лёша <span style="white-space:nowrap">показывает&nbsp;сам</span></h2>
       <p>Варим, собираем и&nbsp;накрываем сами. Понравилась кухня&nbsp;— оставьте заявку здесь, Алексей перезвонит.</p>
       <button class="btn btn-dark" type="button" data-order>Заказать такую кухню<span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </div>
@@ -1563,7 +1584,7 @@ button,.ib,.chip,.fin,.mod,.seg,.cfg,.cfgm-tabs,.pin,.legend{touch-action:manipu
 <section class="sec w" id="how" style="padding-top:0">
   <div class="head"><h2>Как&nbsp;заказать</h2></div>
   <ol class="steps">
-    <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/><path d="M8 12V9M12 12V8M16 12v-2"/></svg><em>1</em></span><b>Соберите или&nbsp;выберите</b><p>В&nbsp;конструкторе или&nbsp;из&nbsp;готовых. Расчёт придёт нам в&nbsp;WhatsApp.</p></li>
+    <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/><path d="M8 12V9M12 12V8M16 12v-2"/></svg><em>1</em></span><b>Соберите или&nbsp;выберите</b><p>В&nbsp;конструкторе или&nbsp;из&nbsp;готовых. Заявку оформляете здесь, на&nbsp;сайте.</p></li>
     <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><em>2</em></span><b>Уточним размеры</b><p>Созвонимся, спросим про&nbsp;участок, пришлём чертёж и&nbsp;договор.</p></li>
     <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><em>3</em></span><b>Сварим и&nbsp;соберём</b><p>На&nbsp;своём производстве в&nbsp;Саратове, покажем на&nbsp;видео.</p></li>
     <li><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><em>4</em></span><b>Привезём и&nbsp;поставим</b><p>В&nbsp;любой регион. Подарок отдаём вместе с&nbsp;кухней.</p></li>
