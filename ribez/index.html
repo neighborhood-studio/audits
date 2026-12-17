@@ -1178,6 +1178,24 @@ details.drop>summary .chev{margin-left:auto}
   .slide .info{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:16px 16px 18px}
   .slide .row{margin-top:auto;padding-top:6px}
 }
+
+/* «Вечер на кухне» целиком в один экран */
+.evening{padding-block:clamp(48px,8svh,96px)}
+.evening .ev-head{margin-bottom:clamp(20px,3.5svh,40px)}
+.ev li:nth-child(2){margin-top:clamp(0px,3svh,32px)}
+.ev li:nth-child(3){margin-top:clamp(0px,6svh,64px)}
+.ev figure{aspect-ratio:auto;height:clamp(200px,calc(100svh - 470px),460px);margin-bottom:14px}
+.ev time{margin-bottom:4px}
+.ev h3{font-size:24px;margin-bottom:4px}
+.ev p{font-size:15.5px}
+@media (max-width:760px){
+  .evening{padding-block:44px}
+  .evening .ev-head{margin-bottom:18px}
+  .ev li:nth-child(n){margin-top:0}
+  .ev li{flex-basis:74%}
+  .ev figure{height:auto;aspect-ratio:4/5;max-height:calc(100svh - 370px);width:100%;margin-bottom:12px}
+  .ev h3{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -1365,26 +1383,26 @@ details.drop>summary .chev{margin-left:auto}
 <section class="sec w evening" aria-labelledby="evT">
   <div class="ev-head">
     <h2 id="evT">Вечер на&nbsp;кухне</h2>
-    <p>Так&nbsp;проходит обычный вечер у&nbsp;тех, кто уже&nbsp;поставил кухню. Рыба, икра и&nbsp;краб&nbsp;— наши, из&nbsp;Рыбца&nbsp;64.</p>
+    <p>Обычный вечер у&nbsp;тех, кто уже&nbsp;поставил кухню.</p>
   </div>
   <ol class="ev">
     <li>
       <figure class="rv"><img src="img/e/grill.jpg" alt="Рыба на решётке газового гриля, рядом лимон, лимонад и два бокала на нержавеющей столешнице" loading="lazy" width="800" height="1000"></figure>
       <time>18:00</time>
       <h3>Затопили гриль</h3>
-      <p>Свет под&nbsp;навесом уже&nbsp;горит, вода и&nbsp;газ подведены. Через десять минут рыба готова.</p>
+      <p>Через десять минут рыба готова.</p>
     </li>
     <li>
       <figure class="rv"><img src="img/e/match.jpg" alt="Телевизор на стене павильона, бокалы в подсвеченной нише, на столешнице рыба и два бокала вина, рядом горит гриль" loading="lazy" width="512" height="640"></figure>
       <time>19:30</time>
       <h3>Включили матч</h3>
-      <p>Телевизор на&nbsp;стене, бокалы в&nbsp;нише над&nbsp;столешницей. Икру и&nbsp;краба из&nbsp;набора дяди Лёши&nbsp;— на&nbsp;стол.</p>
+      <p>Икру и&nbsp;краба из&nbsp;набора&nbsp;— на&nbsp;стол.</p>
     </li>
     <li>
       <figure class="rv"><img src="img/e/fire.jpg" alt="Два кресла с пледами у костра в чаше, за ними светится кухня под поднятой крышкой" loading="lazy" width="800" height="1000"></figure>
       <time>21:00</time>
       <h3>Досиживаем у&nbsp;костра</h3>
-      <p>Крышку опустите, когда разойдутся гости. До&nbsp;утра посуда и&nbsp;техника под&nbsp;крышкой.</p>
+      <p>Гости разошлись&nbsp;— крышку вниз.</p>
     </li>
   </ol>
 </section>
